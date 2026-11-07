@@ -35,7 +35,7 @@ AI drafts; Alex reviews and KC approves. AI prompting hours include re-prompting
 
 ### Search targets (from the Nov 7 SEO audit)
 
-KC has no owned site ranking today. His footprint is third-party profiles (LoopNet, Showcase, Homes.com, TheBrokerList), and "Associate Auctions" has no web presence. The audit was a live-results review only; volumes are pending until keyword-data credits are topped up.
+In classic Google results KC barely shows; his footprint there is third-party profiles (LoopNet, Showcase, Homes.com, TheBrokerList). Associate Auctions does have a site (associateauctions.com), a Google Business Profile (5.0, one review) and a Facebook page; those surface in AI answers (below) more than in regular results. The audit was a live-results review only; volumes are pending until keyword-data credits are topped up.
 
 | Priority | Page to build | Target terms | Who ranks now | Difficulty |
 | --- | --- | --- | --- | --- |
@@ -47,11 +47,29 @@ KC has no owned site ranking today. His footprint is third-party profiles (LoopN
 
 Positioning against Elliot Paul (also a Stuart attorney-broker-auctioneer): lead with Florida State Bid Calling Champion, Florida Auctioneers Association board seat and the JD.
 
+### AI search check (Nov 7, Google AI Mode and ChatGPT; Perplexity needs a sign-in)
+
+| Question asked | Who the AI names | Is KC named? |
+| --- | --- | --- |
+| Best real estate auctioneers in Stuart | AI Mode: EP&C Auctions (Elliot Paul) first, Associate Auctions second, then Drew Pittman, Sterling Auction | Yes, #2 |
+| Probate property auction, Martin County | ChatGPT: Elliot Paul first, Associate Auctions second, Hartman Auction Group third. AI Mode: no auctioneer, only law and title firms (Lorenzo Law, Atlantic Title Firm, Florida Wills & Trusts Law) | ChatGPT yes, #2; AI Mode no |
+| Best commercial broker in Stuart | AI Mode: Cushman & Wakefield, SLC Commercial, NAI Southcoast, Florida Commercial RE, CMB Commercial | No |
+| Benefit auctioneer, Martin County / Palm Beach | AI Mode: Saffer & Co., Prime Auction Solutions, Generosity Auctions, Charity Dynamics, Hartman Auction Group | No |
+
+What it means for the build:
+
+- On auctions, AI already treats KC as the runner-up to Elliot Paul; the gap is evidence. ChatGPT picked Elliot Paul for "documented" results with attorneys, trusts and banks. The auction site needs a past-results page (property, appraised value, high bid, days to close) and named attorney/bank client types.
+- AI Mode answers the probate question with how-to content from law and title firms. The probate guide (Phase 2 lead magnet) should be a public page written for that question, with KC as the auctioneer who does step 6.
+- Commercial and benefit auctions are invisible today. Commercial: get KC into GBP, reviews and broker directories as Daniel Real Estate. Benefit: a dedicated page, past galas and charity names, and reviews on the Associate Auctions GBP.
+- Hartman Auction Group (Palm City) is a second local rival, showing up for both probate and benefit questions.
+- Associate Auctions' GBP has one review; asking past sellers and attorneys for reviews is the cheapest AI-visibility lever.
+
 Off-site, during Phase 0–1 (by hand, about 3 hrs):
 
 - Google Business Profiles for Associate Auctions and Daniel Real Estate
 - Rewrite the TheBrokerList boilerplate bio; point LoopNet, Showcase and Homes.com profiles to the new site
 - List KC on TheBash and AuctionZip
+- Ask past sellers, attorneys and charities for Google reviews on the Associate Auctions profile
 - Run the AI-search check: ask ChatGPT, Perplexity and Google AI Mode the target questions above, log who is named and which pages are cited, and repeat monthly
 
 ### 2. Seller newsletter + drip (16 hrs, 5 with AI)

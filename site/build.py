@@ -55,9 +55,19 @@ BROKERAGE_NAV = [
     ("/distressed/", "Distressed and transition"), ("/closed-transactions/", "Closed transactions"),
     ("/partners/", "For attorneys, CPAs and banks"), ("/about/", "About"), ("/contact/", "Contact"),
 ]
+SHORT_NAV = [("/listings/", "Listings"), ("/sell/", "Sell"), ("/lease/", "Lease"), ("/investors/", "Investors"), ("/about/", "About KC"), ("/contact/", "Contact")]
 DOORS = [("brokerage", "Brokerage", "/"), ("auctions", "Auctions", "/auctions/"), ("benefit", "Benefit auctions", "/benefit-auctions/")]
 ROLES = ["Property owner", "Buyer / investor", "Tenant", "Attorney", "CPA / fiduciary", "Bank / lender", "Broker", "Nonprofit"]
 
+
+import json
+JSONLD = json.dumps({
+    "@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Daniel Real Estate",
+    "telephone": PHONE, "address": {"@type": "PostalAddress", "streetAddress": "295 Florida Street, Penthouse",
+    "addressLocality": "Stuart", "addressRegion": "FL", "postalCode": "34994", "addressCountry": "US"},
+    "areaServed": ["Martin County, FL", "St. Lucie County, FL", "Palm Beach County, FL", "Indian River County, FL"],
+    "founder": {"@type": "Person", "name": "Karlin \"KC\" Daniel", "jobTitle": "Broker and auctioneer"},
+})
 
 # ---------------------------------------------------------------- building blocks
 def btn(label, href, variant="primary", size=""):
@@ -76,7 +86,7 @@ def section_header(title, eyebrow=None, lead=None, size="lg", tag=None, brass=Fa
     return out + "</header>"
 
 
-def form(title, interest, message_label, placeholder, button, default_role="", variant="primary", roles=ROLES):
+def form(title, interest, message_label, placeholder, button, default_role="", variant="primary", roles=ROLES, role=True):
     fid = interest.replace(":", "-")
     opts = "".join(f'<option{" selected" if r == default_role else ""}>{e(r)}</option>' for r in roles)
 
@@ -95,12 +105,57 @@ def form(title, interest, message_label, placeholder, button, default_role="", v
   <h2 class="dre-form__title">{e(title)}</h2>
   <input type="hidden" name="interest" value="{e(interest)}">
   <div class="dre-form__row dre-form__row--2">{field("name", "Name")}{field("email", "Email", "email")}</div>
-  <div class="dre-form__row dre-form__row--2">{field("phone", "Phone", "tel")}{field("role", "I am a", "select")}</div>
+  {('<div class="dre-form__row dre-form__row--2">' + field("phone", "Phone", "tel") + field("role", "I am a", "select") + '</div>') if role else (field("phone", "Phone", "tel") + f'<input type="hidden" name="role" value="{e(default_role)}">')}
   {field("message", message_label, "textarea", placeholder)}
   <div><button class="dre-btn dre-btn--{variant}" type="submit">{e(button)}</button></div>
   <p data-form-status role="status"></p>
+  <p class="trust">Goes to KC directly. We never sell or share your details.</p>
   <p class="dre-form__consent">By submitting you agree to receive property updates by email and SMS. Unsubscribe any time.</p>
 </form>"""
+
+
+def hero_form():
+    return f"""<form class="dre-form hero-form" data-inquiry novalidate>
+  <h2 class="dre-form__title">What is your property worth?</h2>
+  <p class="hero-form__sub">Get a price range and the best way to sell, in writing.</p>
+  <input type="hidden" name="interest" value="seller-hero"><input type="hidden" name="role" value="Property owner">
+  <div class="dre-field"><label for="hf-property">Property address</label><input id="hf-property" name="property" type="text" autocomplete="street-address"></div>
+  <div class="dre-form__row dre-form__row--2">
+    <div class="dre-field"><label for="hf-name">Name</label><input id="hf-name" name="name" type="text" autocomplete="name"></div>
+    <div class="dre-field"><label for="hf-phone">Phone</label><input id="hf-phone" name="phone" type="tel" autocomplete="tel"></div>
+  </div>
+  <div class="dre-field"><label for="hf-email">Email</label><input id="hf-email" name="email" type="email" autocomplete="email"></div>
+  <div><button class="dre-btn dre-btn--primary hero-form__btn" type="submit">Get my valuation</button></div>
+  <p data-form-status role="status"></p>
+  <p class="trust">KC calls within one business day. No obligation, no listing agreement.</p>
+  <p class="dre-form__consent">By submitting you agree to receive property updates by email and SMS. Unsubscribe any time.</p>
+</form>"""
+
+
+PROOF = [
+    ("17+ years", "in commercial and residential transactions"),
+    ("2nd generation", "auctioneer; past Florida State Bid Calling Champion"),
+    ("Board member", "Florida Auctioneers Association"),
+    ("J.D.", "Nova Southeastern; former Special Magistrate"),
+]
+
+
+def proof_strip():
+    items = "".join(f'<li><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b in PROOF)
+    return f'<section class="proof" aria-label="KC Daniel credentials"><div class="wrap"><ul>{items}</ul></div></section>'
+
+
+def faq(items):
+    qs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in items)
+    return f'<div class="faq">{qs}</div>'
+
+
+SELLER_FAQ = [
+    ("Does the valuation cost anything?", "No. You get a price range and a recommended way to sell, in writing, with no obligation."),
+    ("Do I have to sign anything to get it?", "No. Nothing is signed until you choose to list or auction, and only after you have seen the terms."),
+    ("How do I know whether to list or auction?", "List when you have time and the property will draw buyers on its own. Auction when it must sell by a date: an estate, a partnership split or a lender deadline. KC will recommend one and explain why."),
+    ("Who will I deal with?", "KC Daniel, from the first call through closing."),
+]
 
 
 def listing_card(l):
@@ -135,7 +190,7 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
     subnav = ""
     if door == "brokerage":
         items = "".join(
-            f'<li><a href="{h}"{CUR if h == path else ""}>{e(lbl)}</a></li>' for h, lbl in BROKERAGE_NAV)
+            f'<li><a href="{h}"{CUR if h == path else ""}>{e(lbl)}</a></li>' for h, lbl in SHORT_NAV)
         subnav = f'<nav class="subnav" aria-label="Brokerage"><ul>{items}</ul></nav>'
     sheet_links = "".join(f'<li><a href="{h}">{e(l)}</a></li>' for _, l, h in DOORS)
     sheet_links += "".join(f'<li><a href="{h}">{e(l)}</a></li>' for h, l in BROKERAGE_NAV)
@@ -191,6 +246,8 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
     <div class="legal">Daniel Real Estate and Marketing LLC. {e(LICENSE)}. KC Daniel is a broker affiliated with Chapman Commercial Real Estate, Stuart, Florida. KC holds a law degree; nothing on this site is legal advice or creates an attorney-client relationship.</div>
   </div>
 </footer>
+<div class="mobilebar"><a class="dre-btn dre-btn--secondary" href="tel:{PHONE_TEL}">Call KC</a><a class="dre-btn dre-btn--primary" href="/sell/#valuation">Get a valuation</a></div>
+<script type="application/ld+json">{JSONLD}</script>
 <script src="/assets/site.js"></script>
 </body>
 </html>
@@ -202,44 +259,49 @@ def home():
     cards = "".join(listing_card(l) for l in LISTINGS)
     return page("/", "Commercial real estate on the Treasure Coast | Daniel Real Estate",
         "Daniel Real Estate lists, auctions and works out commercial property in Martin, St. Lucie and Palm Beach counties. Broker, auctioneer, J.D.",
-        f"""<section class="hero"><div class="wrap">
-  {section_header("Commercial real estate on the Treasure Coast, with three ways to close.", "Stuart, Florida · Brokerage", "List it, auction it or work it out. One broker who can run the sale and read the contract.", "xl", brass=True)}
-  <div class="actions">{btn("Get a written valuation", "/sell/#valuation")}{btn("View listings", "/listings/", "secondary")}</div>
-  <p class="cta-note">A price range and the best way to sell, in writing. KC calls within one business day. No obligation.</p>
+        f"""<section class="hero"><div class="wrap hero__grid">
+  <div>
+    {section_header("Sell your commercial property the right way, on your timeline.", "Stuart, Florida · Treasure Coast", "List it, auction it or work it out. One broker who can run the sale and read the contract.", "xl", brass=True)}
+    <ul class="checks">
+      <li>Written price range and recommended exit</li>
+      <li>Office, industrial, flex, retail, specialty and land</li>
+      <li>Martin, St. Lucie and Palm Beach counties</li>
+    </ul>
+    <p class="hero__alt">Buying or leasing? <a href="/listings/">See listings</a> or <a href="/investors/">get deal sheets</a>.</p>
+  </div>
+  {hero_form()}
 </div></section>
+{proof_strip()}
 
 <section class="section"><div class="wrap stack">
-  {section_header("One broker, three exits", "How we sell", "Every property gets the exit that fits the owner's timeline, not the one we happen to sell.", "md")}
+  {section_header("Three ways to sell. One recommendation.", "How we sell", "We recommend the exit that fits your deadline, not the one that pays us best.", "md")}
   <div class="grid grid--3">
-    <div class="panel"><span class="panel__num">01</span><h3>List it</h3><p>Marketed to buyers and cooperating brokers on the open market. Right when time is on your side.</p>{btn("Sell with a listing", "/sell/", "quiet", "sm")}</div>
-    <div class="panel"><span class="panel__num">02</span><h3>Auction it</h3><p>Sold on a date you pick, with terms published before the first bid. Right for estates, partnerships and deadlines.</p>{btn("See how auctions work", "/auctions/", "quiet", "sm")}</div>
-    <div class="panel"><span class="panel__num">03</span><h3>Work it out</h3><p>REO, receivership, non-performing loans and distressed property, handled for lenders and fiduciaries.</p>{btn("Distressed and transition", "/distressed/", "quiet", "sm")}</div>
+    <div class="panel"><span class="panel__num">01</span><h3>List it</h3><p>Marketed to buyers and cooperating brokers on the open market. Right when time is on your side.</p></div>
+    <div class="panel"><span class="panel__num">02</span><h3>Auction it</h3><p>Sold on a date you pick, with terms published before the first bid. Right for estates, partnerships and deadlines.</p></div>
+    <div class="panel"><span class="panel__num">03</span><h3>Work it out</h3><p>REO, receivership, non-performing loans and distressed property, handled for lenders and fiduciaries.</p></div>
+  </div>
+  <p>{btn("Get my valuation", "/sell/#valuation")}</p>
+</div></section>
+
+<section class="section"><div class="wrap split split--about">
+  <div class="headshot"><div class="photo-pending">Photo of KC Daniel</div></div>
+  <div class="stack">
+    {section_header("Broker, auctioneer, J.D.", "Meet KC Daniel", None, "md")}
+    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He is a second-generation auctioneer, a past Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association.</p>
+    <p>He has served as a Special Magistrate and taught law at Indian River State College. That background shows up in the contract, not in a sales pitch.</p></div>
+    <p>{btn("Read KC's background", "/about/", "secondary")}</p>
   </div>
 </div></section>
 
 <section class="section"><div class="wrap stack">
-  {section_header("Current listings", "Brokerage", "Commercial property for sale and lease in Martin County.", "md")}
+  {section_header("Current listings", "For buyers and tenants", None, "md")}
   <div class="grid grid--3">{cards}</div>
   <p>{btn("All listings", "/listings/", "secondary")}</p>
 </div></section>
 
-<section class="section"><div class="wrap stack">
-  {section_header("Who we work for", None, None, "md")}
-  <div class="grid grid--3">
-    <div class="panel"><h3>Owners and landlords</h3><p>Small and mid-size office, industrial, flex, retail and specialty property in Martin, St. Lucie and Palm Beach counties.</p>{btn("Get a valuation", "/sell/#valuation", "quiet", "sm")}</div>
-    <div class="panel"><h3>Investors</h3><p>On-market, off-market and distressed opportunities, plus the auction calendar, sent as deal sheets.</p>{btn("Get deal sheets", "/investors/", "quiet", "sm")}</div>
-    <div class="panel"><h3>Tenants</h3><p>Office, flex and industrial space on the Treasure Coast, with the lease read before you sign.</p>{btn("Find space", "/lease/", "quiet", "sm")}</div>
-  </div>
-</div></section>
-
 <section class="section"><div class="wrap split">
-  <div class="stack">
-    {section_header("Broker, auctioneer, J.D.", "KC Daniel", None, "md")}
-    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He is a second-generation auctioneer, a past Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association.</p>
-    <p>He has served as a Special Magistrate and taught law at Indian River State College. That background shows up in the contract, not in a sales pitch.</p></div>
-    <p>{btn("About KC", "/about/", "secondary")}</p>
-  </div>
-  {form("Get deal sheets and market notes", "newsletter", "What are you interested in?", "Property type, county, size", "Subscribe", "Buyer / investor")}
+  <div class="stack">{section_header("Questions owners ask first", "Before you call", None, "md")}{faq(SELLER_FAQ)}</div>
+  <div class="cta-box"><h2>Ready when you are.</h2><p>Call <a href="tel:{PHONE_TEL}">{PHONE}</a> or send the address.</p>{btn("Get my valuation", "/sell/#valuation")}</div>
 </div></section>""")
 
 
@@ -308,8 +370,10 @@ def sell():
       <li><span><strong>We recommend an exit and a price range.</strong> In writing, with the reasoning.</span></li>
       <li><span><strong>You decide.</strong> No obligation until you sign a listing or auction agreement.</span></li>
     </ol>
+    <h2>Common questions</h2>
+    {faq(SELLER_FAQ)}
   </div>
-  <div id="valuation">{form("Get a written valuation", "seller", "Property and timing", "Address, property type, size, and when you want to sell", "Get my valuation", "Property owner")}</div>
+  <div id="valuation">{form("Get a written valuation", "seller", "Property address and timing", "Address, property type, size, and when you want to sell", "Get my valuation", "Property owner", role=False)}</div>
 </div></section>""")
 
 

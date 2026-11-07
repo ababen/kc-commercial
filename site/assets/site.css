@@ -127,3 +127,53 @@ img { max-width: 100%; display: block; }
 .footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--hairline); padding-top: var(--space-4); color: var(--ink-muted); font-size: 13px; line-height: 18px; }
 .cta-note { font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--ink-muted); margin: var(--space-3) 0 0; }
 [id] { scroll-margin-top: var(--space-5); }
+
+/* ---- Authority and conversion ---- */
+.hero__grid { display: grid; gap: var(--space-7); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 960px) { .hero__grid { grid-template-columns: 1.25fr 1fr; } }
+.checks { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: grid; gap: var(--space-2); font-family: var(--font-sans); font-size: 15px; line-height: 22px; }
+.checks li { display: flex; gap: var(--space-2); align-items: baseline; }
+.checks li::before { content: ""; flex: none; width: 10px; height: 6px; border-left: 2px solid var(--success); border-bottom: 2px solid var(--success); transform: rotate(-45deg) translateY(-3px); }
+.hero__alt { font-family: var(--font-sans); font-size: 14px; color: var(--ink-muted); margin: var(--space-5) 0 0; }
+.hero-form { max-width: none; border-top: 3px solid var(--brand); }
+.hero-form__sub { margin: calc(-1 * var(--space-2)) 0 0; font-size: 15px; line-height: 23px; color: var(--ink-muted); }
+.hero-form__btn { width: 100%; padding-top: 14px; padding-bottom: 14px; font-size: 15px; }
+.trust { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink); margin: 0; }
+[data-form-status]:empty { display: none; }
+
+.proof { background: var(--surface-raised); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.proof ul { list-style: none; margin: 0; padding: var(--space-5) 0; display: grid; gap: var(--space-4); grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) { .proof ul { grid-template-columns: repeat(4, 1fr); } }
+.proof li { display: grid; gap: 2px; }
+.proof strong { font-family: var(--font-serif); font-weight: 500; font-size: 22px; line-height: 28px; color: var(--brand); }
+.proof span { font-family: var(--font-sans); font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+.split--about { align-items: center; }
+@media (min-width: 900px) { .split--about { grid-template-columns: 1fr 1.4fr; } }
+.headshot { aspect-ratio: 4 / 5; max-width: 380px; width: 100%; background: var(--surface-tint); border-radius: var(--radius-lg); overflow: hidden; }
+
+.faq { display: grid; border-top: 1px solid var(--hairline); }
+.faq details { border-bottom: 1px solid var(--hairline); padding: var(--space-4) 0; }
+.faq summary { cursor: pointer; font-weight: 500; font-size: 18px; line-height: 26px; list-style: none; display: flex; justify-content: space-between; gap: var(--space-4); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--font-sans); color: var(--brand); font-size: 20px; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: var(--space-3) 0 0; color: var(--ink); max-width: 68ch; }
+.cta-box { background: var(--surface-raised); border: 1px solid var(--hairline); border-top: 3px solid var(--brand); border-radius: var(--radius-md); padding: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
+.cta-box h2 { margin: 0; font-weight: 500; font-size: 28px; line-height: 34px; }
+.cta-box p { margin: 0; }
+
+/* Forms come first on phones: the lead is the point of every page */
+@media (max-width: 899px) { .split > form, .split > [id] { order: -1; } }
+
+/* Sticky call / valuation bar on phones */
+.mobilebar { display: none; }
+@media (max-width: 760px) {
+  .mobilebar { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-2); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom)); background: var(--surface-raised); border-top: 1px solid var(--hairline); box-shadow: var(--shadow-float); }
+  .mobilebar .dre-btn { width: 100%; }
+  body { padding-bottom: 72px; }
+  .subnav { display: block; }
+  .subnav ul { gap: var(--space-4); }
+}
+@media (max-width: 760px) { .hero { padding: var(--space-6) 0 var(--space-6); } .headshot { max-width: 240px; } }

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Data" height=420 subtitle="per-auction terms, approved rows only" -->
+<div id="root" class="dre" style="padding:16px;background:var(--surface)"></div>
+<script>
+(function(){var R=window.React,D=window.ReactDOM,C=window.DanielRE,h=R.createElement;
+D.createRoot(document.getElementById('root')).render(h('div',{style:{maxWidth:'640px'}},h(C.TermsTable,{caption:'Terms of sale',rows:[
+ {label:'Auction date',value:'Thursday, Nov 20, 2026, 11:00 a.m. ET',note:'Live, on site. Online bidding via the auction platform.'},
+ {label:'Format',value:'Reserve auction'},
+ {label:"Buyer's premium",value:'10%',note:'Added to the high bid to form the contract price.'},
+ {label:'Deposit',value:'$25,000',note:'Certified funds at registration.'},
+ {label:'Qualification deadline',value:'Wed, Nov 19, 2026, 5:00 p.m. ET',deadline:true},
+ {label:'Closing',value:'30 days from contract'},
+ {label:'Broker participation',value:'2% to the registered cooperating broker'},
+ {label:'Reserve amount',value:''}],
+ note:'Terms shown are approved for this auction only. Registration on the auction platform is required to bid; an inquiry does not qualify a bidder.'})));})();
+</script>

@@ -1,0 +1,27 @@
+<!-- @dsCard height=288 -->
+<div class="dre" style="position:relative;width:960px;height:288px;background:var(--surface);overflow:hidden;font-family:var(--font-serif)">
+<!--
+blocks: brand 192×288 slab (space-8 × 3 tall, bleeds top and bottom) · surface-tint 232×144 (bleeds right) · brass 96×96 (space-9) · ink 120×128; corners radius-md 4px
+arrangement: one tall navy slab with three satellites stepping right and down, a firm's letterhead column
+pattern: editorial, serif, "borders not shadows" → four hairline rules at the space-7 pitch (48px) crossing the blocks; the only decoration the brand allows is a ruled page
+scales: space-7 pitch, space-8/space-9 block sides, radius-md corners, hairline at its own strength
+-->
+<style>
+.cv-brand{fill:var(--brand)} .cv-tint{fill:var(--surface-tint)} .cv-brass{fill:var(--brass)} .cv-ink{fill:var(--ink)} .cv-rule{stroke:var(--hairline);stroke-width:1}
+.cv-blk{rx:var(--radius-md)}
+</style>
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true" style="position:absolute;inset:0">
+  <rect class="cv-blk cv-tint" x="728" y="-4" width="240" height="148"/>
+  <rect class="cv-blk cv-brand" x="520" y="-4" width="192" height="296"/>
+  <rect class="cv-blk cv-brass" x="728" y="160" width="96" height="96"/>
+  <rect class="cv-blk cv-ink" x="840" y="160" width="128" height="132"/>
+  <line class="cv-rule" x1="480" y1="48" x2="960" y2="48"/>
+  <line class="cv-rule" x1="480" y1="96" x2="960" y2="96"/>
+  <line class="cv-rule" x1="480" y1="144" x2="960" y2="144"/>
+  <line class="cv-rule" x1="480" y1="192" x2="960" y2="192"/>
+</svg>
+<div style="position:absolute;left:48px;bottom:40px;max-width:440px">
+  <div style="font-size:72px;line-height:.95;font-weight:500;letter-spacing:-.01em;color:var(--ink)">Daniel Real<br>Estate</div>
+  <div style="font-family:var(--font-sans);font-size:13px;line-height:18px;color:var(--ink-muted);margin-top:16px">Treasure Coast real estate, sold on a date.</div>
+</div>
+</div>

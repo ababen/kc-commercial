@@ -1,0 +1,7 @@
+<!-- @dsCard group="Data" height=88 subtitle="the five auction states" -->
+<div id="root" class="dre" style="padding:16px;background:var(--surface)"></div>
+<script>
+(function(){var R=window.React,D=window.ReactDOM,C=window.DanielRE,h=R.createElement;
+D.createRoot(document.getElementById('root')).render(h('div',{style:{display:'flex',gap:'10px',flexWrap:'wrap'}},
+ h(C.StatusChip,{status:'upcoming'}),h(C.StatusChip,{status:'live'}),h(C.StatusChip,{status:'contract'}),h(C.StatusChip,{status:'sold'}),h(C.StatusChip,{status:'withdrawn'})));})();
+</script>

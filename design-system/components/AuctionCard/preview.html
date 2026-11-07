@@ -1,0 +1,8 @@
+<!-- @dsCard group="Data" height=520 subtitle="upcoming and sold" -->
+<div id="root" class="dre" style="padding:16px;background:var(--surface)"></div>
+<script>
+(function(){var R=window.React,D=window.ReactDOM,C=window.DanielRE,h=R.createElement;
+D.createRoot(document.getElementById('root')).render(h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(300px,1fr))',gap:'24px',maxWidth:'720px'}},
+ h(C.AuctionCard,{status:'upcoming',eyebrow:'Martin County · Commercial',title:'1001 S Kanner Hwy, Stuart',meta:'16,000 SF specialty building on 1.2 acres',date:'Thu, Nov 20, 2026, 11:00 a.m. ET',terms:"10% buyer's premium · $25,000 deposit",primaryAction:{label:'Register to bid',href:'#'},secondaryAction:{label:'Request the packet',href:'#'}}),
+ h(C.AuctionCard,{status:'sold',eyebrow:'Martin County · Land',title:'56.9 acres, SW Martin Hwy',meta:'Development parcel, agricultural zoning',soldDate:'Feb 18, 2021',secondaryAction:{label:'View results',href:'#'}})));})();
+</script>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=120 subtitle="primary · secondary · brass · quiet" -->
+<div id="root" class="dre" style="padding:16px;background:var(--surface)"></div>
+<script>
+(function(){var R=window.React,D=window.ReactDOM,C=window.DanielRE,h=R.createElement;
+D.createRoot(document.getElementById('root')).render(h('div',{style:{display:'flex',gap:'12px',flexWrap:'wrap',alignItems:'center'}},
+ h(C.Button,{variant:'primary'},'Discuss selling'),
+ h(C.Button,{variant:'secondary'},'Request the packet'),
+ h(C.Button,{variant:'brass'},'Register to bid'),
+ h(C.Button,{variant:'quiet'},'View terms'),
+ h(C.Button,{variant:'primary',size:'sm'},'Get alerts'),
+ h(C.Button,{variant:'primary',disabled:true},'Registration closed')));})();
+</script>

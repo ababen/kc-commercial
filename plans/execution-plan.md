@@ -30,7 +30,29 @@ AI drafts; Alex reviews and KC approves. AI prompting hours include re-prompting
 - Design mockups for homepage, listings and about pages (AI 2 hrs)
 - Build and deploy in this repo, using `design-system/` and `briefs/KC_Commercial_Brief.md` (AI 3 hrs)
 - SEO titles, meta tags and Google Business Profile copy (AI 1 hr)
+- Service pages mapped to the keyword targets below, each with an inquiry form (AI 2 hrs, inside the build hours)
 - By hand: KC photo and bio approval, listing data entry, lead form and GA4 setup
+
+### Search targets (from the Nov 7 SEO audit)
+
+KC has no owned site ranking today. His footprint is third-party profiles (LoopNet, Showcase, Homes.com, TheBrokerList), and "Associate Auctions" has no web presence. The audit was a live-results review only; volumes are pending until keyword-data credits are topped up.
+
+| Priority | Page to build | Target terms | Who ranks now | Difficulty |
+| --- | --- | --- | --- | --- |
+| 1 | Probate property auctions | probate property auction Martin County / Stuart / Treasure Coast | Generic national guides, no local auctioneer | Low, best fit with his deal flow |
+| 2 | Real estate auctions | real estate auction Stuart FL, property auction Treasure Coast | Listing aggregators and foreclosure sites; Elliot Paul & Co. is the one direct rival | Low to medium |
+| 3 | Attorney and bank asset sales | distressed property auction, bank-owned asset disposition Florida | Fisher Auction and statewide firms | Medium |
+| 4 | Commercial sales and leasing | industrial/flex for sale Stuart, commercial auction Florida | NAI Southcoast, SLC Commercial, LoopNet profiles | High on head terms; go long-tail |
+| 5 | Benefit auctions (Phase 3) | benefit auctioneer Palm Beach / Martin County, charity auctioneer | TheBash directory, Dukas, Saffer, Buster Cox | Medium |
+
+Positioning against Elliot Paul (also a Stuart attorney-broker-auctioneer): lead with Florida State Bid Calling Champion, Florida Auctioneers Association board seat and the JD.
+
+Off-site, during Phase 0–1 (by hand, about 3 hrs):
+
+- Google Business Profiles for Associate Auctions and Daniel Real Estate
+- Rewrite the TheBrokerList boilerplate bio; point LoopNet, Showcase and Homes.com profiles to the new site
+- List KC on TheBash and AuctionZip
+- Run the AI-search check: ask ChatGPT, Perplexity and Google AI Mode the target questions above, log who is named and which pages are cited, and repeat monthly
 
 ### 2. Seller newsletter + drip (16 hrs, 5 with AI)
 
@@ -73,4 +95,5 @@ Upkeep runs about 9 hours a month, 3.5 of them prompting AI.
 - [ ] Where does his contact list live today, and how many contacts are in it?
 - [ ] Who approves copy, and how fast can KC turn around reviews?
 - [ ] Is there a budget for ads, an email tool and a social scheduler?
+- [ ] Refill OpenRush credits (or upgrade Ahrefs to Brand Radar) to add search volumes and AI-citation data to the search targets
 - [ ] How many of the 20 weekly hours go to marketing versus assistant work?

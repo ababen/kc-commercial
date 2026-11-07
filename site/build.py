@@ -123,7 +123,7 @@ def partner_band():
       <h2 id="partner-h">When a client needs a property sold, leased or worked out, send them to one broker.</h2>
       <p>Estates, partnerships, receiverships and lender-owned property. We list it, auction it or work it out, and we report back to you.</p>
     </div>
-    <div>{btn("See how referrals work", "/partners/", "secondary")}</div>
+    <div>{btn("Refer a client", "/partners/#refer", "secondary")}</div>
   </div>
 </section>"""
 
@@ -162,7 +162,7 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
     <nav class="dre-header__doors" aria-label="Primary">{doors}</nav>
     <div class="dre-header__spacer"></div>
     <a class="dre-header__phone" href="tel:{PHONE_TEL}">{PHONE}</a>
-    {btn("Discuss selling", "/sell/", "primary", "sm")}
+    {btn("Get a valuation", "/sell/#valuation", "primary", "sm")}
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-sheet">Menu</button>
   </div>
 </header>
@@ -204,7 +204,8 @@ def home():
         "Daniel Real Estate lists, auctions and works out commercial property in Martin, St. Lucie and Palm Beach counties. Broker, auctioneer, J.D.",
         f"""<section class="hero"><div class="wrap">
   {section_header("Commercial real estate on the Treasure Coast, with three ways to close.", "Stuart, Florida · Brokerage", "List it, auction it or work it out. One broker who can run the sale and read the contract.", "xl", brass=True)}
-  <div class="actions">{btn("Discuss selling", "/sell/")}{btn("View listings", "/listings/", "secondary")}</div>
+  <div class="actions">{btn("Get a written valuation", "/sell/#valuation")}{btn("View listings", "/listings/", "secondary")}</div>
+  <p class="cta-note">A price range and the best way to sell, in writing. KC calls within one business day. No obligation.</p>
 </div></section>
 
 <section class="section"><div class="wrap stack">
@@ -225,7 +226,7 @@ def home():
 <section class="section"><div class="wrap stack">
   {section_header("Who we work for", None, None, "md")}
   <div class="grid grid--3">
-    <div class="panel"><h3>Owners and landlords</h3><p>Small and mid-size office, industrial, flex, retail and specialty property in Martin, St. Lucie and Palm Beach counties.</p>{btn("Request a valuation", "/sell/", "quiet", "sm")}</div>
+    <div class="panel"><h3>Owners and landlords</h3><p>Small and mid-size office, industrial, flex, retail and specialty property in Martin, St. Lucie and Palm Beach counties.</p>{btn("Get a valuation", "/sell/#valuation", "quiet", "sm")}</div>
     <div class="panel"><h3>Investors</h3><p>On-market, off-market and distressed opportunities, plus the auction calendar, sent as deal sheets.</p>{btn("Get deal sheets", "/investors/", "quiet", "sm")}</div>
     <div class="panel"><h3>Tenants</h3><p>Office, flex and industrial space on the Treasure Coast, with the lease read before you sign.</p>{btn("Find space", "/lease/", "quiet", "sm")}</div>
   </div>
@@ -308,7 +309,7 @@ def sell():
       <li><span><strong>You decide.</strong> No obligation until you sign a listing or auction agreement.</span></li>
     </ol>
   </div>
-  {form("Request a valuation", "seller", "Property and timing", "Address, property type, size, and when you want to sell", "Discuss selling", "Property owner")}
+  <div id="valuation">{form("Get a written valuation", "seller", "Property and timing", "Address, property type, size, and when you want to sell", "Get my valuation", "Property owner")}</div>
 </div></section>""")
 
 
@@ -409,7 +410,7 @@ def partners():
     <h2>Lunch-and-learn</h2>
     <p>KC presents a 30-minute session on auctions and distressed property for law firms, CPA firms and bank teams. Ask in the form.</p>
   </div>
-  {form("Refer a client or book a session", "partner", "The property and the deadline", "Property, client role (estate, trust, partnership, lender), and any deadline", "Send referral", "Attorney", roles=["Attorney", "CPA / fiduciary", "Bank / lender", "Broker", "Other"])}
+  <div id="refer">{form("Refer a client or book a session", "partner", "The property and the deadline", "Property, client role (estate, trust, partnership, lender), and any deadline", "Refer a client", "Attorney", roles=["Attorney", "CPA / fiduciary", "Bank / lender", "Broker", "Other"])}</div>
 </div></section>""", show_partner=False)
 
 

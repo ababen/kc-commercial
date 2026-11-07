@@ -18,7 +18,7 @@
     <nav class="dre-header__doors" aria-label="Primary"><a class="dre-header__door dre-header__door--active" href="/" aria-current="page">Brokerage</a><a class="dre-header__door" href="/auctions/">Auctions</a><a class="dre-header__door" href="/benefit-auctions/">Benefit auctions</a></nav>
     <div class="dre-header__spacer"></div>
     <a class="dre-header__phone" href="tel:+17723623788">(772) 362-3788</a>
-    <a class="dre-btn dre-btn--primary dre-btn--sm" href="/sell/">Discuss selling</a>
+    <a class="dre-btn dre-btn--primary dre-btn--sm" href="/sell/#valuation">Get a valuation</a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-sheet">Menu</button>
   </div>
 </header>
@@ -42,16 +42,16 @@
       <li><span><strong>You decide.</strong> No obligation until you sign a listing or auction agreement.</span></li>
     </ol>
   </div>
-  <form class="dre-form" data-inquiry novalidate>
-  <h2 class="dre-form__title">Request a valuation</h2>
+  <div id="valuation"><form class="dre-form" data-inquiry novalidate>
+  <h2 class="dre-form__title">Get a written valuation</h2>
   <input type="hidden" name="interest" value="seller">
   <div class="dre-form__row dre-form__row--2"><div class="dre-field"><label for="seller-name">Name</label><input id="seller-name" name="name" type="text" autocomplete="name"></div><div class="dre-field"><label for="seller-email">Email</label><input id="seller-email" name="email" type="email" autocomplete="email"></div></div>
   <div class="dre-form__row dre-form__row--2"><div class="dre-field"><label for="seller-phone">Phone</label><input id="seller-phone" name="phone" type="tel" autocomplete="tel"></div><div class="dre-field"><label for="seller-role">I am a</label><select id="seller-role" name="role"><option value="">Select one</option><option selected>Property owner</option><option>Buyer / investor</option><option>Tenant</option><option>Attorney</option><option>CPA / fiduciary</option><option>Bank / lender</option><option>Broker</option><option>Nonprofit</option></select></div></div>
   <div class="dre-field"><label for="seller-message">Property and timing</label><textarea id="seller-message" name="message" rows="4" placeholder="Address, property type, size, and when you want to sell"></textarea></div>
-  <div><button class="dre-btn dre-btn--primary" type="submit">Discuss selling</button></div>
+  <div><button class="dre-btn dre-btn--primary" type="submit">Get my valuation</button></div>
   <p data-form-status role="status"></p>
   <p class="dre-form__consent">By submitting you agree to receive property updates by email and SMS. Unsubscribe any time.</p>
-</form>
+</form></div>
 </div></section>
 </main>
 <section class="partner" aria-labelledby="partner-h">
@@ -61,7 +61,7 @@
       <h2 id="partner-h">When a client needs a property sold, leased or worked out, send them to one broker.</h2>
       <p>Estates, partnerships, receiverships and lender-owned property. We list it, auction it or work it out, and we report back to you.</p>
     </div>
-    <div><a class="dre-btn dre-btn--secondary" href="/partners/">See how referrals work</a></div>
+    <div><a class="dre-btn dre-btn--secondary" href="/partners/#refer">Refer a client</a></div>
   </div>
 </section>
 <footer class="footer">

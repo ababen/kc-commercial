@@ -5,7 +5,7 @@ Static site built from `briefs/KC_Commercial_Brief.md` and `design-system/`. No 
 - Edit content in `build.py` (listings in `LISTINGS`, one function per page). Styles in `assets/site.css`; component styles are copied from `design-system/components/bundle.css` at build time.
 - Build: `python3 site/build.py` → `site/dist/`
 - Preview: `cd site/dist && python3 -m http.server 8000`, then open http://localhost:8000
-- Deploy: upload `site/dist/` to any static host (Netlify, Cloudflare Pages, Vercel, GitHub Pages).
+- Deploy: Vercel builds from `vercel.json` at the repo root (`python3 site/build.py` → `site/dist`). Every push to `main` deploys to production; other branches get preview URLs.
 
 ## Before launch
 

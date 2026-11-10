@@ -6,6 +6,7 @@ Content lives in this file (LISTINGS, PAGES); layout in assets/site.css.
 Only verified facts go in here. Anything KC has not supplied shows an honest empty state.
 """
 import html
+import os
 import pathlib
 import shutil
 
@@ -19,6 +20,9 @@ ADDRESS = "295 Florida Street, Penthouse, Stuart, FL 34994"
 LICENSE = "Florida real estate broker license BK3435557"
 # Leave True until KC approves the copy and the domain is live.
 NOINDEX = True
+# Vercel preview builds (any branch but main) show a "draft" banner; production never does.
+DRAFT = os.environ.get("VERCEL_ENV") == "preview" or os.environ.get("DRE_DRAFT") == "1"
+LICENSE_LOOKUP = "https://www.myfloridalicense.com/wl11.asp"
 
 e = html.escape
 CUR = ' aria-current="page"'
@@ -50,12 +54,74 @@ LISTINGS = [
     },
 ]
 
-BROKERAGE_NAV = [
-    ("/listings/", "Listings"), ("/sell/", "Sell"), ("/lease/", "Lease"), ("/investors/", "Investors"),
-    ("/distressed/", "Distressed and transition"), ("/closed-transactions/", "Closed transactions"),
-    ("/partners/", "For attorneys, CPAs and banks"), ("/about/", "About"), ("/contact/", "Contact"),
+# ---------------------------------------------------------------- the three pillars
+# Local expertise · Marketing knowledge · Professionalism and integrity.
+# The site never prints those words as a slogan; each one is carried by a page and a proof.
+
+# Local: service area. Geography only; no market statistics until KC supplies them.
+COUNTIES = [
+    {
+        "slug": "martin-county", "name": "Martin County", "short": "Martin",
+        "towns": "Stuart, Palm City, Jensen Beach, Hobe Sound and Indiantown",
+        "corridors": [
+            ("Kanner Highway (SR 76)", "office, medical and specialty buildings between downtown Stuart and I-95"),
+            ("US-1 / Federal Highway", "retail, service and freestanding commercial through Stuart and Jensen Beach"),
+            ("Downtown Stuart", "small office and mixed-use near the courthouse and the St. Lucie River"),
+        ],
+        "lead": "Our home county. The office is on Florida Street in downtown Stuart, and both current listings are on Kanner Highway.",
+    },
+    {
+        "slug": "st-lucie-county", "name": "St. Lucie County", "short": "St. Lucie",
+        "towns": "Port St. Lucie, Fort Pierce, St. Lucie West and Tradition",
+        "corridors": [
+            ("Tradition and St. Lucie West", "flex, industrial and newer office west of I-95"),
+            ("US-1 through Port St. Lucie and Fort Pierce", "retail, service and older commercial ready for repositioning"),
+            ("Fort Pierce", "industrial, waterfront and downtown mixed-use"),
+        ],
+        "lead": "Port St. Lucie, Fort Pierce, and the newer flex and industrial space west of I-95.",
+    },
+    {
+        "slug": "palm-beach-county", "name": "Palm Beach County", "short": "Palm Beach",
+        "towns": "Jupiter, Tequesta, Palm Beach Gardens and the northern county",
+        "corridors": [
+            ("Indiantown Road, Jupiter", "retail and office serving Jupiter and Tequesta"),
+            ("PGA Boulevard", "office and retail in Palm Beach Gardens"),
+            ("US-1 north of PGA", "service commercial and small office"),
+        ],
+        "lead": "The northern end of the county, where Treasure Coast owners and buyers already do business.",
+    },
 ]
-SHORT_NAV = [("/listings/", "Listings"), ("/sell/", "Sell"), ("/lease/", "Lease"), ("/investors/", "Investors"), ("/about/", "About KC"), ("/contact/", "Contact")]
+
+# Marketing: the plan every seller gets. Confirm the steps with KC before launch.
+MARKETING_STEPS = [
+    ("Price and position it.", "KC reviews recent sales and leases on your corridor, sets a written price range, and names the buyer most likely to pay it: an owner-user, an investor or a developer."),
+    ("Build the package.", "Professional photos, a floor plan where one exists, a two-page flyer and a property page on this site. Aerial photos when the location sells the property."),
+    ("Put it in front of buyers.", "Commercial listing platforms, our buyer and broker email list, direct calls to nearby owners and active buyers, and signage. Cooperating brokers are paid, so they bring their buyers too."),
+    ("Run tours and qualify buyers.", "KC shows the property himself. Financials and leases go only to qualified buyers, under a confidentiality agreement."),
+    ("Report to you in writing.", "A short written update each week: inquiries, tours, feedback and offers. You see what we see."),
+    ("Negotiate and close.", "Offers compared side by side on price, terms and certainty of closing. KC stays on the file through closing."),
+]
+
+# Integrity: written commitments. Confirm the wording with KC before launch.
+COMMITMENTS = [
+    ("A written recommendation before you sign anything.", "Price range, the exit we recommend and why. Free, with no obligation."),
+    ("Fees in writing, up front.", "Our fee and any marketing costs are in the agreement you read before signing. No surprise charges at closing."),
+    ("We tell you when we are the wrong fit.", "If a listing will not work, or an auction is the wrong tool for your property, we say so."),
+    ("One point of contact.", "KC Daniel, from the first call through closing. Not a junior agent after the listing is signed."),
+    ("Weekly written updates.", "Inquiries, tours, feedback and offers, in writing, every week the property is on the market."),
+    ("Terms published before the first bid.", "For auctions: the deposit, buyer's premium, reserve status and closing terms are posted before marketing starts."),
+    ("Credentials you can check.", "Broker license, auctioneer license and education, with links to verify them."),
+]
+
+BROKERAGE_NAV = [
+    ("/listings/", "Listings"), ("/sell/", "Sell"), ("/marketing/", "How we market property"), ("/lease/", "Lease"),
+    ("/investors/", "Investors"), ("/distressed/", "Distressed and transition"),
+    ("/martin-county/", "Martin County"), ("/st-lucie-county/", "St. Lucie County"), ("/palm-beach-county/", "Palm Beach County"),
+    ("/closed-transactions/", "Closed transactions"), ("/partners/", "For attorneys, CPAs and banks"),
+    ("/how-we-work/", "How we work"), ("/about/", "About"), ("/contact/", "Contact"),
+]
+SHORT_NAV = [("/listings/", "Listings"), ("/sell/", "Sell"), ("/marketing/", "How we market"), ("/martin-county/", "Service area"),
+             ("/how-we-work/", "How we work"), ("/about/", "About KC"), ("/contact/", "Contact")]
 DOORS = [("brokerage", "Brokerage", "/"), ("auctions", "Auctions", "/auctions/"), ("benefit", "Benefit auctions", "/benefit-auctions/")]
 ROLES = ["Property owner", "Buyer / investor", "Tenant", "Attorney", "CPA / fiduciary", "Bank / lender", "Broker", "Nonprofit"]
 
@@ -133,10 +199,9 @@ def hero_form():
 
 
 PROOF = [
-    ("17+ years", "in commercial and residential transactions"),
-    ("2nd generation", "auctioneer; past Florida State Bid Calling Champion"),
-    ("Board member", "Florida Auctioneers Association"),
-    ("J.D.", "Nova Southeastern; former Special Magistrate"),
+    ("Stuart-based, 17+ years", "in commercial and residential transactions"),
+    ("2nd-generation auctioneer", "past Florida State Bid Calling Champion; marketing to a deadline is the family trade"),
+    ("J.D., former Special Magistrate", "terms read, written and explained before you sign"),
 ]
 
 
@@ -154,6 +219,8 @@ SELLER_FAQ = [
     ("Does the valuation cost anything?", "No. You get a price range and a recommended way to sell, in writing, with no obligation."),
     ("Do I have to sign anything to get it?", "No. Nothing is signed until you choose to list or auction, and only after you have seen the terms."),
     ("How do I know whether to list or auction?", "List when you have time and the property will draw buyers on its own. Auction when it must sell by a date: an estate, a partnership split or a lender deadline. KC will recommend one and explain why."),
+    ("How will you market my property?", "With a written plan you see before you sign: pricing, a professional package, listing platforms, our buyer and broker list, direct outreach and weekly written updates. The full plan is on the How we market page."),
+    ("What does it cost?", "It depends on the property and the exit. You get the fee and any marketing costs in writing, with the plan, before you sign anything."),
     ("Who will I deal with?", "KC Daniel, from the first call through closing."),
 ]
 
@@ -211,6 +278,7 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
 </head>
 <body class="dre">
 <a class="skip" href="#main">Skip to content</a>
+{'<div class="draft-banner" role="note">Draft for review. Copy marked for KC to confirm is not final.</div>' if DRAFT else ""}
 <header class="dre-header">
   <div class="dre-header__inner">
     <a class="dre-header__mark" href="/"><b>Daniel Real Estate</b><span>Real Estate · Auctions</span></a>
@@ -235,15 +303,15 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
       <p>{e(ADDRESS)}<br><a href="tel:{PHONE_TEL}">{PHONE}</a></p>
     </div>
     <div><h3>Brokerage</h3><ul>
-      <li><a href="/listings/">Listings</a></li><li><a href="/sell/">Sell</a></li><li><a href="/lease/">Lease</a></li>
-      <li><a href="/investors/">Investors</a></li><li><a href="/distressed/">Distressed and transition</a></li></ul></div>
-    <div><h3>Auctions</h3><ul>
-      <li><a href="/auctions/">Real estate auctions</a></li><li><a href="/benefit-auctions/">Benefit auctions</a></li>
-      <li><a href="/partners/">For attorneys, CPAs and banks</a></li></ul></div>
+      <li><a href="/listings/">Listings</a></li><li><a href="/sell/">Sell</a></li><li><a href="/marketing/">How we market property</a></li>
+      <li><a href="/lease/">Lease</a></li><li><a href="/investors/">Investors</a></li><li><a href="/distressed/">Distressed and transition</a></li></ul></div>
+    <div><h3>Service area</h3><ul>
+      {"".join(f'<li><a href="/{c["slug"]}/">{e(c["name"])}</a></li>' for c in COUNTIES)}
+      <li><a href="/auctions/">Real estate auctions</a></li><li><a href="/benefit-auctions/">Benefit auctions</a></li></ul></div>
     <div><h3>Firm</h3><ul>
-      <li><a href="/about/">About KC Daniel</a></li><li><a href="/closed-transactions/">Closed transactions</a></li>
-      <li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy and consent</a></li></ul></div>
-    <div class="legal">Daniel Real Estate and Marketing LLC. {e(LICENSE)}. KC Daniel is a broker affiliated with Chapman Commercial Real Estate, Stuart, Florida. KC holds a law degree; nothing on this site is legal advice or creates an attorney-client relationship.</div>
+      <li><a href="/about/">About KC Daniel</a></li><li><a href="/how-we-work/">How we work</a></li><li><a href="/closed-transactions/">Closed transactions</a></li>
+      <li><a href="/partners/">For attorneys, CPAs and banks</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy and consent</a></li></ul></div>
+    <div class="legal">Daniel Real Estate and Marketing LLC. {e(LICENSE)} (<a href="{LICENSE_LOOKUP}" rel="noopener">verify with the Florida DBPR</a>). KC Daniel is a broker affiliated with Chapman Commercial Real Estate, Stuart, Florida. KC holds a law degree; nothing on this site is legal advice or creates an attorney-client relationship.</div>
   </div>
 </footer>
 <div class="mobilebar"><a class="dre-btn dre-btn--secondary" href="tel:{PHONE_TEL}">Call KC</a><a class="dre-btn dre-btn--primary" href="/sell/#valuation">Get a valuation</a></div>
@@ -261,11 +329,11 @@ def home():
         "Daniel Real Estate lists, auctions and works out commercial property in Martin, St. Lucie and Palm Beach counties. Broker, auctioneer, J.D.",
         f"""<section class="hero"><div class="wrap hero__grid">
   <div>
-    {section_header("Sell your commercial property the right way, on your timeline.", "Stuart, Florida · Treasure Coast", "List it, auction it or work it out. One broker who can run the sale and read the contract.", "xl", brass=True)}
+    {section_header("Know the market. Market the property. Put it in writing.", "Stuart, Florida · Treasure Coast commercial real estate", "KC Daniel prices your property from what is selling on your road, markets it to the buyers who will pay for it, and puts every term in writing before you sign.", "xl", brass=True)}
     <ul class="checks">
-      <li>Written price range and recommended exit</li>
-      <li>Office, industrial, flex, retail, specialty and land</li>
-      <li>Martin, St. Lucie and Palm Beach counties</li>
+      <li>Stuart office; Martin, St. Lucie and northern Palm Beach counties</li>
+      <li>A written marketing plan, and a written update every week</li>
+      <li>Free written price range and recommended exit, no obligation</li>
     </ul>
     <p class="hero__alt">Buying or leasing? <a href="/listings/">See listings</a> or <a href="/investors/">get deal sheets</a>.</p>
   </div>
@@ -274,7 +342,27 @@ def home():
 {proof_strip()}
 
 <section class="section"><div class="wrap stack">
-  {section_header("Three ways to sell. One recommendation.", "How we sell", "We recommend the exit that fits your deadline, not the one that pays us best.", "md")}
+  {section_header("Why owners call KC", "Daniel Real Estate", None, "md")}
+  <div class="grid grid--3">
+    <div class="panel"><span class="panel__num">01</span><h3>He knows the corridor.</h3><p>More than 17 years of transactions, from an office in downtown Stuart. Your price comes from what is selling on your road, not a county average.</p>{btn("See the service area", "/martin-county/", "quiet", "sm")}</div>
+    <div class="panel"><span class="panel__num">02</span><h3>He markets it like an auction.</h3><p>Marketing is in the firm's name. A second-generation auctioneer builds a campaign with a plan, a buyer list and a deadline, then reports on it every week.</p>{btn("See the marketing plan", "/marketing/", "quiet", "sm")}</div>
+    <div class="panel"><span class="panel__num">03</span><h3>He puts it in writing.</h3><p>A J.D. and former Special Magistrate. The recommendation, the fee and the terms are written down and explained before you sign anything.</p>{btn("See how we work", "/how-we-work/", "quiet", "sm")}</div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap stack">
+  {section_header("How we market your property", "The plan", "Every seller gets this plan in writing before signing. Nothing goes on the market without it.", "md")}
+  <ol class="steps steps--grid">{"".join(f'<li><span><strong>{e(t)}</strong> {e(d)}</span></li>' for t, d in MARKETING_STEPS[:4])}</ol>
+  <p>{btn("See the full plan", "/marketing/", "secondary")}</p>
+</div></section>
+
+<section class="section"><div class="wrap stack">
+  {section_header("Where we work", "Service area", "Commercial property across the Treasure Coast, from an office in downtown Stuart.", "md")}
+  <div class="grid grid--3">{"".join(f'<a class="panel panel--link" href="/{c["slug"]}/"><h3>{e(c["name"])}</h3><p>{e(c["towns"])}.</p><span class="panel__more">Corridors and listings</span></a>' for c in COUNTIES)}</div>
+</div></section>
+
+<section class="section"><div class="wrap stack">
+  {section_header("Three ways to sell. One recommendation, in writing.", "How we sell", "We recommend the exit that fits your deadline, not the one that pays us best, and we put the reasoning in writing before you sign.", "md")}
   <div class="grid grid--3">
     <div class="panel"><span class="panel__num">01</span><h3>List it</h3><p>Marketed to buyers and cooperating brokers on the open market. Right when time is on your side.</p></div>
     <div class="panel"><span class="panel__num">02</span><h3>Auction it</h3><p>Sold on a date you pick, with terms published before the first bid. Right for estates, partnerships and deadlines.</p></div>
@@ -286,8 +374,9 @@ def home():
 <section class="section"><div class="wrap split split--about">
   <div class="headshot"><div class="photo-pending">Photo of KC Daniel</div></div>
   <div class="stack">
-    {section_header("Broker, auctioneer, J.D.", "Meet KC Daniel", None, "md")}
-    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He is a second-generation auctioneer, a past Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association.</p>
+    {section_header("Local broker. Auctioneer. J.D.", "Meet KC Daniel", None, "md")}
+    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He works from Stuart and covers the Treasure Coast.</p>
+    <p>He is a second-generation auctioneer, a past Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association. He brings an auctioneer's discipline to every listing: a plan, a buyer list and a date.</p>
     <p>He has served as a Special Magistrate and taught law at Indian River State College. That background shows up in the contract, not in a sales pitch.</p></div>
     <p>{btn("Read KC's background", "/about/", "secondary")}</p>
   </div>
@@ -365,10 +454,10 @@ def sell():
     <p><strong>Work it out</strong> when the property or the loan is in trouble. See <a href="/distressed/">distressed and transition</a>.</p>
     <h2>What happens next</h2>
     <ol class="steps">
-      <li><span><strong>You tell us about the property.</strong> Address, type, size and your timeline.</span></li>
-      <li><span><strong>KC reviews it.</strong> He calls you within one business day.</span></li>
-      <li><span><strong>We recommend an exit and a price range.</strong> In writing, with the reasoning.</span></li>
-      <li><span><strong>You decide.</strong> No obligation until you sign a listing or auction agreement.</span></li>
+      <li><span><strong>You tell us about the property.</strong> Address, type, size and your timeline. KC calls within one business day.</span></li>
+      <li><span><strong>We price it from your corridor.</strong> Recent sales and leases near you, not a county average. See our <a href="/martin-county/">service area</a>.</span></li>
+      <li><span><strong>You get the plan in writing.</strong> Price range, recommended exit, the <a href="/marketing/">marketing plan</a> and the fee, before you sign anything.</span></li>
+      <li><span><strong>You decide.</strong> No obligation until you sign a listing or auction agreement. Then you get a written update every week. See <a href="/how-we-work/">how we work</a>.</span></li>
     </ol>
     <h2>Common questions</h2>
     {faq(SELLER_FAQ)}
@@ -487,17 +576,21 @@ def about():
 <section class="section"><div class="wrap split">
   <div class="prose">
     <p>Karlin "KC" Daniel has more than 17 years of experience in commercial and residential transactions. He founded Daniel Real Estate and Marketing LLC and Associate Auctions, and is a broker affiliated with Chapman Commercial Real Estate in Stuart.</p>
-    <p>He is a second-generation auctioneer and a past Florida State Bid Calling Champion. He serves on the board of the Florida Auctioneers Association.</p>
-    <p>KC has served as a Special Magistrate, taught law at Indian River State College, and advised estate planning councils and nonprofit boards. His work centers on asset recovery, distressed property workouts and government relations.</p>
+    <h2>Rooted in Stuart</h2>
+    <p>KC works from an office in downtown Stuart and covers Martin, St. Lucie and northern Palm Beach counties, with Indian River second. He has advised estate planning councils and nonprofit boards in the region and teaches at Indian River State College.</p>
+    <p>See the <a href="/martin-county/">Martin</a>, <a href="/st-lucie-county/">St. Lucie</a> and <a href="/palm-beach-county/">Palm Beach</a> county pages for the corridors and property types he covers.</p>
+    <h2>Trained to sell to a deadline</h2>
+    <p>KC is a second-generation auctioneer, a past Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association. Marketing is in the firm's name: every listing gets a written plan, a buyer list and weekly reporting. See <a href="/marketing/">how we market property</a>.</p>
+    <h2>Grounded in law</h2>
+    <p>KC holds a J.D., has served as a Special Magistrate and taught law at Indian River State College. His work centers on asset recovery, distressed property workouts and government relations. He works alongside your counsel and does not replace it. See <a href="/how-we-work/">how we work</a>.</p>
     <h2>Credentials</h2>
     <ul>
-      <li>Florida real estate broker, license BK3435557</li>
+      <li>Florida real estate broker, license BK3435557 (<a href="{LICENSE_LOOKUP}" rel="noopener">verify</a>)</li>
       <li>Licensed auctioneer</li>
       <li>J.D., Nova Southeastern University</li>
       <li>B.S. in Finance and Real Estate, Florida Atlantic University</li>
+      <li>Board member, Florida Auctioneers Association</li>
     </ul>
-    <h2>Service area</h2>
-    <p>Martin, St. Lucie and Palm Beach counties first, Indian River second.</p>
   </div>
   {form("Contact KC", "about", "How can KC help?", "", "Send message")}
 </div></section>""")
@@ -564,13 +657,100 @@ def benefit():
 </div></section>""", door="benefit")
 
 
+def marketing():
+    steps = "".join(f'<li><span><strong>{e(t)}</strong> {e(d)}</span></li>' for t, d in MARKETING_STEPS)
+    return page("/marketing/", "How we market commercial property on the Treasure Coast",
+        "The written marketing plan every Daniel Real Estate seller gets: pricing, a professional package, buyer outreach, weekly written reports and closing.",
+        f"""<section class="hero"><div class="wrap">
+  {section_header("How we market your property.", "Brokerage · Marketing", "Marketing is in our name: Daniel Real Estate and Marketing. Every seller gets this plan in writing before signing, with a weekly report once the property is on the market.")}
+</div></section>
+<section class="section"><div class="wrap split">
+  <div class="prose">
+    <h2>The plan</h2>
+    <ol class="steps">{steps}</ol>
+    <h2>Why an auctioneer markets differently</h2>
+    <p>An auction has to bring buyers to one room on one day. That takes a campaign with a list, a schedule and a deadline. KC runs every listing the same way, even when there is no auction: a set launch, a known buyer list, and offers reviewed on a date instead of whenever they drift in.</p>
+    <h2>What you will see each week</h2>
+    <ul>
+      <li>How many inquiries came in, and from whom (owner-users, investors, brokers).</li>
+      <li>Tours held and the feedback from each one.</li>
+      <li>Offers received, compared on price, terms and certainty of closing.</li>
+      <li>What we will change next week if the market is telling us something.</li>
+    </ul>
+    <p class="caption">The plan is adjusted for each property. Marketing costs, if any, are agreed in writing before launch.</p>
+  </div>
+  <div id="plan">{form("Get a marketing plan for your property", "marketing-plan", "Property address and timing", "Address, property type, size, and when you want to sell", "Get my plan", "Property owner", role=False)}</div>
+</div></section>""")
+
+
+def how_we_work():
+    items = "".join(f'<li><span><strong>{e(t)}</strong> {e(d)}</span></li>' for t, d in COMMITMENTS)
+    return page("/how-we-work/", "How we work: commitments in writing",
+        "Daniel Real Estate's written commitments: a recommendation before you sign, fees up front, one point of contact, weekly written updates and credentials you can verify.",
+        f"""<section class="hero"><div class="wrap">
+  {section_header("How we work.", "Daniel Real Estate", "Seven commitments, in writing. If we miss one, call KC directly.")}
+</div></section>
+<section class="section"><div class="wrap split">
+  <div class="prose">
+    <h2>Our commitments</h2>
+    <ol class="steps">{items}</ol>
+    <h2>Check our credentials</h2>
+    <ul>
+      <li>{e(LICENSE)}: <a href="{LICENSE_LOOKUP}" rel="noopener">verify with the Florida Department of Business and Professional Regulation</a>.</li>
+      <li>Licensed Florida auctioneer, verifiable through the same DBPR lookup.</li>
+      <li>J.D., Nova Southeastern University. Former Special Magistrate.</li>
+      <li>Broker affiliated with Chapman Commercial Real Estate, Stuart.</li>
+    </ul>
+    <h2>Who we represent</h2>
+    <p>Florida law requires us to tell you in writing which brokerage relationship we have with you. You get that disclosure at the first meeting, before you share anything confidential.</p>
+    <p class="caption">KC holds a law degree. Nothing on this site is legal advice or creates an attorney-client relationship. We work alongside your counsel.</p>
+  </div>
+  {form("Ask KC a question", "how-we-work", "Your question", "", "Send question")}
+</div></section>""")
+
+
+def county(c):
+    mine = [l for l in LISTINGS if l["county"] == c["short"]]
+    cards = "".join(listing_card(l) for l in mine) if mine else f"""<div class="empty">
+    <h3>No listings in {e(c["name"])} right now.</h3>
+    <p>Tell us what you are looking for and you will hear about it first, or ask KC what your property would sell for.</p>
+    <p>{btn("Get deal alerts", "/investors/")} {btn("Get a valuation", "/sell/#valuation", "secondary")}</p>
+  </div>"""
+    corridors = "".join(f"<li><strong>{e(n)}.</strong> {e(d[0].upper() + d[1:])}.</li>" for n, d in c["corridors"])
+    others = " · ".join(f'<a href="/{o["slug"]}/">{e(o["name"])}</a>' for o in COUNTIES if o is not c)
+    return page(f"/{c['slug']}/", f"Commercial real estate in {c['name']}, Florida",
+        f"Commercial property sales, leasing and auctions in {c['towns']}. Daniel Real Estate, Stuart, Florida.",
+        f"""<section class="hero"><div class="wrap">
+  {section_header(f"Commercial real estate in {c['name']}.", "Service area", c["lead"])}
+</div></section>
+<section class="section"><div class="wrap split">
+  <div class="prose">
+    <h2>Where we work</h2>
+    <p>{e(c["towns"])}.</p>
+    <h2>Corridors and property types</h2>
+    <ul>{corridors}</ul>
+    <h2>What your property is worth here</h2>
+    <p>Prices in {e(c["name"])} vary block by block. KC prices from recent sales and leases on your corridor and puts the range in writing, free.</p>
+    <p class="muted">Monthly market notes for {e(c["name"])} are coming soon.</p>
+    <p>Also serving: {others}.</p>
+  </div>
+  {form(f"Ask about {c['name']}", "county:" + c["slug"], "Your property or what you are looking for", "Address and property type, or your search criteria", "Send", "Property owner")}
+</div></section>
+<section class="section"><div class="wrap stack">
+  {section_header(f"Listings in {c['name']}", "For buyers and tenants", None, "md")}
+  {f'<div class="grid grid--3">{cards}</div>' if mine else cards}
+</div></section>""")
+
+
 PAGES = {
     "index.html": home, "listings/index.html": listings_index, "sell/index.html": sell, "lease/index.html": lease,
     "investors/index.html": investors, "distressed/index.html": distressed,
     "closed-transactions/index.html": closed, "partners/index.html": partners, "about/index.html": about,
     "contact/index.html": contact, "privacy/index.html": privacy, "auctions/index.html": auctions,
-    "benefit-auctions/index.html": benefit,
+    "benefit-auctions/index.html": benefit, "marketing/index.html": marketing, "how-we-work/index.html": how_we_work,
 }
+for _c in COUNTIES:
+    PAGES[f"{_c['slug']}/index.html"] = lambda c=_c: county(c)
 
 
 def main():

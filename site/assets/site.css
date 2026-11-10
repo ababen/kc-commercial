@@ -177,3 +177,14 @@ img { max-width: 100%; display: block; }
   .subnav ul { gap: var(--space-4); }
 }
 @media (max-width: 760px) { .hero { padding: var(--space-6) 0 var(--space-6); } .headshot { max-width: 240px; } }
+
+/* Pillars draft: draft banner, linked panels, four-up plan steps */
+.draft-banner { background: var(--brass); color: var(--on-brass); font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 600; text-align: center; padding: var(--space-2) var(--space-4); }
+.panel--link { color: var(--ink); text-decoration: none; transition: border-color .12s; }
+.panel--link:hover { border-color: var(--brand); }
+.panel--link h3 { color: var(--brand); }
+.panel__more { margin-top: auto; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--brand); }
+.panel__more::after { content: " \2192"; }
+@media (min-width: 900px) { .steps--grid { grid-template-columns: repeat(2, 1fr); column-gap: var(--space-7); } }
+@media (min-width: 900px) { .proof ul { grid-template-columns: repeat(3, 1fr); } }
+.panel .dre-btn--quiet { padding-left: 0; }

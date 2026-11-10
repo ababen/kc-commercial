@@ -5,11 +5,16 @@
 /closed-transactions/
 /contact/
 /distressed/
+/how-we-work/
 /investors/
 /lease/
 /listings/
 /listings/1001-s-kanner-hwy-stuart/
 /listings/3240-se-kanner-hwy-stuart/
+/marketing/
+/martin-county/
+/palm-beach-county/
 /partners/
 /privacy/
 /sell/
+/st-lucie-county/

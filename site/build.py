@@ -208,7 +208,7 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/components.css">
 <link rel="stylesheet" href="/assets/site.css">
-</head>
+<script defer src="/_vercel/insights/script.js"></script></head>
 <body class="dre">
 <a class="skip" href="#main">Skip to content</a>
 <header class="dre-header">

@@ -13,8 +13,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 DS = ROOT.parent / "design-system" / "components" / "bundle.css"
 
-PHONE = "(772) 362-3788"
-PHONE_TEL = "+17723623788"
+PHONE = "(772) 732-0206"
+PHONE_TEL = "+17727320206"
 ADDRESS = "295 Florida Street, Penthouse, Stuart, FL 34994"
 LICENSE = "Florida real estate broker license BK3435557"
 # Leave True until KC approves the copy and the domain is live.

@@ -16,7 +16,7 @@ No Stuart competitor writes to either (Nov 18 audit: 11 sites, all "full service
 - Daniel Commercial | Chapman Commercial Real Estate. Chapman name same size or larger, every page (61J2-10.025 / 10.026).
 - KC (Karlin) Daniel, Broker Associate, BK3435557.
 - 100 SW Albany Ave, Suite 300, Stuart, FL 34994 — CONFIRM suite.
-- (772) 362-3788, a multi-ring line — CONFIRM number vs 772-263-1565, and which phones it rings.
+- (772) 732-0206, Daniel Commercial main line (confirmed Nov 18), a multi-ring line — CONFIRM which phones it rings.
 - 17+ years in commercial and residential transactions — CONFIRM vs 25+.
 - Second-generation auctioneer. Florida State Bid Calling Champion (2010 per auction brief). Board member, Florida Auctioneers Association. J.D., Nova Southeastern. Former Special Magistrate. Taught law at Indian River State College.
 - 10% buyer's premium on real estate auctions.
@@ -44,7 +44,7 @@ No Stuart competitor writes to either (Nov 18 audit: 11 sites, all "full service
 - Lanes: List it · Auction it · Work it out with the lender · Lease it
 - Lane notes: durations are `[PLACEHOLDER: KC's typical days from signing to close, per exit]`
 - Under the planner: You'll get one recommendation, in writing, with the date it gets you to.
-- CTA: Get a written price range · Call (772) 362-3788
+- CTA: Get a written price range · Call (772) 732-0206
 
 ## Concept B — The Plat
 
@@ -83,7 +83,7 @@ Goal: as simple as possible, built on KC's authority.
 - H1: Attorneys and banks call KC. (Source: KC's own words on where deals come from: "probate, attorneys, banks.")
 - Lead: When Treasure Coast commercial property has to sell, they send their clients to KC Daniel. [17+ CONFIRM] years in, he can list it, or sell it on a date at auction.
 - Subline: On your side of the table. Every time.
-- CTAs: Call KC · (772) 362-3788 · Get a written price range
+- CTAs: Call KC · (772) 732-0206 · Get a written price range
 - The record (h2): Earned at the auction podium and in the hearing room. Then: Florida State Bid Calling Champion, second-generation auctioneer, board member FAA, former Special Magistrate, J.D. Nova Southeastern, taught law at IRSC, broker associate Chapman (BK3435557). One button: Hear KC call an auction (mockup until recorded).
 - Call KC about: what it's worth (broker's opinion of value, not an appraisal) · selling · auctioning (10% buyer's premium, paid by the buyer) · distress and estates · leasing · buying, including 1031 replacement property.
 - How he works: the four client-first lines, in third person.

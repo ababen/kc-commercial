@@ -61,7 +61,8 @@ h1 { font: 400 clamp(56px, 8vw, 108px)/.98 var(--display); color: var(--navy); m
 .lead { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.55; margin: 0 0 12px; max-width: 34em; }
 .side { font: 400 italic 19px/1.4 var(--serif); color: var(--gray); margin: 0 0 32px; }
 .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-.portrait { aspect-ratio: 4 / 5; max-width: 100%; background: #e7e3db; display: grid; place-items: center; padding: 24px; text-align: center; border-bottom: 4px solid var(--brass); }
+.portrait { margin: 0; aspect-ratio: 4 / 5; max-width: 100%; background: #2e2f31; border-bottom: 4px solid var(--brass); overflow: hidden; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 
 /* The record */
 .band { background: var(--navy-deep); color: var(--on-navy); padding-block: 88px; }
@@ -144,7 +145,7 @@ footer a { color: var(--on-navy-muted); }
           <a class="btn" href="#contact">Get a written price range</a>
         </div>
       </div>
-      <div class="portrait"><span class="ph">PLACEHOLDER: KC at the auction podium, mid-call. Real photo only.</span></div>
+      <figure class="portrait"><img src="kc-daniel.jpg" alt="KC Daniel, broker associate with Chapman Commercial Real Estate" width="960" height="1200"></figure>
     </div>
   </section>
 
@@ -155,7 +156,7 @@ footer a { color: var(--on-navy-muted); }
         <p>A legal background means the terms get the same scrutiny as the price.</p>
       </div>
       <ul class="record">
-        <li><span class="what">Florida State Bid Calling Champion</span><span class="detail"><span class="ph">CONFIRM year</span></span></li>
+        <li><span class="what">Florida State Bid Calling Champion</span><span class="detail">2010</span></li>
         <li><span class="what">Second-generation auctioneer</span><span class="detail">Real estate auctions with published terms</span></li>
         <li><span class="what">Board member, Florida Auctioneers Association</span><span class="detail">Statewide</span></li>
         <li><span class="what">Former Special Magistrate</span><span class="detail">Presided over hearings</span></li>

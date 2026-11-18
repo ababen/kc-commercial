@@ -134,7 +134,7 @@ def hero_form():
 
 PROOF = [
     ("17+ years", "in commercial and residential transactions"),
-    ("2nd generation", "auctioneer; past Florida State Bid Calling Champion"),
+    ("2nd generation", "auctioneer; 2010 Florida State Bid Calling Champion"),
     ("Board member", "Florida Auctioneers Association"),
     ("J.D.", "Nova Southeastern; former Special Magistrate"),
 ]
@@ -287,7 +287,7 @@ def home():
   <div class="headshot"><div class="photo-pending">Photo of KC Daniel</div></div>
   <div class="stack">
     {section_header("Broker, auctioneer, J.D.", "Meet KC Daniel", None, "md")}
-    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He is a second-generation auctioneer, a past Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association.</p>
+    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He is a second-generation auctioneer, a 2010 Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association.</p>
     <p>He has served as a Special Magistrate and taught law at Indian River State College. That background shows up in the contract, not in a sales pitch.</p></div>
     <p>{btn("Read KC's background", "/about/", "secondary")}</p>
   </div>
@@ -487,7 +487,7 @@ def about():
 <section class="section"><div class="wrap split">
   <div class="prose">
     <p>Karlin "KC" Daniel has more than 17 years of experience in commercial and residential transactions. He founded Daniel Real Estate and Marketing LLC and Associate Auctions, and is a broker affiliated with Chapman Commercial Real Estate in Stuart.</p>
-    <p>He is a second-generation auctioneer and a past Florida State Bid Calling Champion. He serves on the board of the Florida Auctioneers Association.</p>
+    <p>He is a second-generation auctioneer and a 2010 Florida State Bid Calling Champion. He serves on the board of the Florida Auctioneers Association.</p>
     <p>KC has served as a Special Magistrate, taught law at Indian River State College, and advised estate planning councils and nonprofit boards. His work centers on asset recovery, distressed property workouts and government relations.</p>
     <h2>Credentials</h2>
     <ul>
@@ -546,9 +546,9 @@ def auctions():
 
 def benefit():
     return page("/benefit-auctions/", "Benefit auctioneer for galas and fundraisers",
-        "Book KC Daniel, a past Florida State Bid Calling Champion, to run the live auction at your gala or fundraiser.",
+        "Book KC Daniel, a 2010 Florida State Bid Calling Champion, to run the live auction at your gala or fundraiser.",
         f"""<section class="hero"><div class="wrap">
-  {section_header("Book KC for your gala.", "Benefit auctions", "A past Florida State Bid Calling Champion to run your live auction and paddle raise.", "lg", brass=True)}
+  {section_header("Book KC for your gala.", "Benefit auctions", "A 2010 Florida State Bid Calling Champion to run your live auction and paddle raise.", "lg", brass=True)}
 </div></section>
 <section class="section"><div class="wrap split">
   <div class="prose">
@@ -585,7 +585,8 @@ def main():
     if lander.exists():
         (DIST / "lander").mkdir()
         shutil.copy(lander, DIST / "lander" / "index.html")
-        shutil.copy(lander.parent / "aerial-commerce-ave.jpg", DIST / "lander" / "aerial-commerce-ave.jpg")
+        for asset in ("aerial-commerce-ave.jpg", "kc-daniel.jpg"):
+            shutil.copy(lander.parent / asset, DIST / "lander" / asset)
     out = dict(PAGES)
     for l in LISTINGS:
         out[f"listings/{l['slug']}/index.html"] = lambda l=l: listing_detail(l)

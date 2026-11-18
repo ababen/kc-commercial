@@ -18,7 +18,7 @@ No Stuart competitor writes to either (Nov 18 audit: 11 sites, all "full service
 - 100 SW Albany Ave, Suite 300, Stuart, FL 34994 — CONFIRM suite.
 - (772) 732-0206, Daniel Commercial main line (confirmed Nov 18), a multi-ring line — CONFIRM which phones it rings.
 - 17+ years in commercial and residential transactions (confirmed Nov 18).
-- Second-generation auctioneer. Florida State Bid Calling Champion (2010 per auction brief). Board member, Florida Auctioneers Association. J.D., Nova Southeastern. Former Special Magistrate. Taught law at Indian River State College.
+- Second-generation auctioneer. Florida State Bid Calling Champion, 2010 (confirmed Nov 18; FAA 2010 convention, Stuart). Board member, Florida Auctioneers Association. J.D., Nova Southeastern. Former Special Magistrate. Taught law at Indian River State College.
 - 10% buyer's premium on real estate auctions.
 - Listing: 2201 SE Commerce Ave, Stuart. 8 acres, CPUD, $10,000,000 — CONFIRM acreage (9.43?) and price.
 - Coverage: Martin County; Palm Beach, Broward, Miami-Dade. St. Lucie — CONFIRM.
@@ -69,7 +69,7 @@ No Stuart competitor writes to either (Nov 18 audit: 11 sites, all "full service
 
 1. Team name "Daniel Commercial" — Chapman to approve under 61J2-10.026; Chapman name same size or larger in every header.
 2. Auctioneer advertising — Florida requires the auctioneer (AU) and auction business (AB) license numbers in auction advertising. `[PLACEHOLDER]` in every footer and the auction block.
-3. "Florida State Bid Calling Champion" — verify year (2010) and title as awarded.
+3. "Florida State Bid Calling Champion" — 2010 confirmed (FAA 2010 convention, Stuart). Keep the source article or plaque on file.
 4. J.D. / former Special Magistrate / law instructor — factual credentials only. No "expert," "specialist," "legal advice" or "your attorney." If KC is an active Florida Bar member, confirm with Bar ethics counsel that the site doesn't advertise legal services.
 5. Client-first lines — match the brokerage relationship disclosed in Chapman's paperwork (single agent vs. transaction broker). Don't promise fiduciary duties the relationship doesn't carry.
 6. Results and case studies — none shown. Placeholders only, until written client approval.

@@ -247,7 +247,7 @@ footer a { color: var(--on-navy-muted); }
     data.sms_consent = form.querySelector('#f-sms').checked;
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; out.hidden = false; out.textContent = 'Sending\u2026';
-    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    fetch('/api/lead/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function () {
         form.innerHTML = '<h3>Received.</h3><p class="done">Thanks. KC\u2019s office has your request and will reach you at the number you gave. For anything urgent, call ' + PHONE + '.</p>';

@@ -17,7 +17,7 @@ No Stuart competitor writes to either (Nov 18 audit: 11 sites, all "full service
 - KC (Karlin) Daniel, Broker Associate, BK3435557.
 - 100 SW Albany Ave, Suite 300, Stuart, FL 34994 — CONFIRM suite.
 - (772) 732-0206, Daniel Commercial main line (confirmed Nov 18), a multi-ring line — CONFIRM which phones it rings.
-- 17+ years in commercial and residential transactions — CONFIRM vs 25+.
+- 17+ years in commercial and residential transactions (confirmed Nov 18).
 - Second-generation auctioneer. Florida State Bid Calling Champion (2010 per auction brief). Board member, Florida Auctioneers Association. J.D., Nova Southeastern. Former Special Magistrate. Taught law at Indian River State College.
 - 10% buyer's premium on real estate auctions.
 - Listing: 2201 SE Commerce Ave, Stuart. 8 acres, CPUD, $10,000,000 — CONFIRM acreage (9.43?) and price.
@@ -81,7 +81,7 @@ No Stuart competitor writes to either (Nov 18 audit: 11 sites, all "full service
 Goal: as simple as possible, built on KC's authority.
 
 - H1: Attorneys and banks call KC. (Source: KC's own words on where deals come from: "probate, attorneys, banks.")
-- Lead: When Treasure Coast commercial property has to sell, they send their clients to KC Daniel. [17+ CONFIRM] years in, he can list it, or sell it on a date at auction.
+- Lead: When Treasure Coast commercial property has to sell, they send their clients to KC Daniel. 17+ years in, he can list it, or sell it on a date at auction.
 - Subline: On your side of the table. Every time.
 - CTAs: Call KC · (772) 732-0206 · Get a written price range
 - The record (h2): Earned at the auction podium and in the hearing room. Then: Florida State Bid Calling Champion, second-generation auctioneer, board member FAA, former Special Magistrate, J.D. Nova Southeastern, taught law at IRSC, broker associate Chapman (BK3435557). One button: Hear KC call an auction (mockup until recorded).

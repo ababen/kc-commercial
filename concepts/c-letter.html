@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept C · The Letter</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one letter on letterhead. A narrow reading column, margin notes beside it, enclosures after the signature. */
+:root {
+  --sheet: #fbfaf7;
+  --desk: #eceae4;
+  --navy: #1f3a5f;
+  --ink: #23272d;
+  --gray: #8a8378;
+  --gray-text: #6a645b;
+  --rule: #ddd8cf;
+  --brass: #b58a2c;
+  --brass-text: #85631a;
+  --display: "Gloock", "Libre Caslon Display", Georgia, serif;
+  --serif: "Literata", Georgia, serif;
+  --ui: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--desk); color: var(--ink); font: 400 18px/1.7 var(--serif); }
+a { color: var(--navy); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.ph { font: 500 12px/1.4 var(--ui); color: var(--brass-text); background: rgba(181,138,44,.1); border: 1px dashed rgba(181,138,44,.6); padding: 2px 6px; border-radius: 2px; font-style: normal; }
+
+.page { max-width: 1120px; margin: 0 auto; background: var(--sheet); min-height: 100vh; box-shadow: 0 0 0 1px var(--rule); }
+.pad { padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 760px) { .pad { padding-inline: 72px; } }
+
+.masthead { display: grid; grid-template-columns: 1fr auto; gap: 24px; padding-block: 44px 22px; border-bottom: 1px solid var(--brass); align-items: end; }
+.mark { font: 400 clamp(22px, 2.6vw, 30px)/1.15 var(--display); color: var(--navy); margin: 0; }
+.mark span { display: block; }
+.addr { font: 400 13px/1.6 var(--ui); color: var(--gray-text); text-align: right; }
+.addr a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px; }
+nav.main { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 500 13px/1 var(--ui); padding-block: 14px; color: var(--gray-text); }
+nav.main a { color: inherit; text-decoration: none; }
+nav.main a:hover { color: var(--navy); }
+nav.main .cta { margin-left: auto; color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .masthead { grid-template-columns: 1fr; } .addr { text-align: left; } nav.main a:not(.cta) { display: none; } nav.main .cta { margin-left: 0; } }
+
+.reading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 4px; padding-block: 26px 0; font: 500 14px/1.4 var(--ui); }
+.reading > span { color: var(--gray-text); margin-right: 8px; }
+.reading button { font: inherit; background: none; border: 0; padding: 6px 10px; color: var(--gray-text); cursor: pointer; border-bottom: 1.5px solid transparent; }
+.reading button[aria-pressed="true"] { color: var(--navy); border-bottom-color: var(--brass); font-weight: 600; }
+.reading button:hover { color: var(--navy); }
+
+.letter { display: grid; grid-template-columns: minmax(0, 38rem) 1fr; gap: 64px; padding-block: 40px 80px; }
+@media (max-width: 900px) { .letter { grid-template-columns: 1fr; gap: 40px; } }
+.body { min-width: 0; }
+.date { font: 400 15px/1 var(--ui); color: var(--gray-text); margin: 0 0 44px; }
+.salutation { font: 400 clamp(44px, 6vw, 76px)/1 var(--display); color: var(--navy); margin: 0 0 28px; letter-spacing: -.01em; }
+.opener { font-size: clamp(20px, 1.9vw, 23px); line-height: 1.55; margin: 0 0 28px; }
+.swap { transition: opacity .35s ease, transform .35s ease; }
+.swap.out { opacity: 0; transform: translateY(6px); }
+@media (prefers-reduced-motion: reduce) { .swap { transition: none; } }
+.body p { margin: 0 0 22px; }
+.commit { margin: 8px 0 30px; padding: 0; list-style: none; border-left: 1px solid var(--brass); }
+.commit li { padding: 4px 0 4px 22px; margin-bottom: 10px; }
+.sign { margin-top: 40px; }
+.sign .script { font: 400 italic 38px/1 var(--serif); color: var(--brass-text); margin: 0 0 10px; }
+.sign .who { font: 400 14px/1.6 var(--ui); color: var(--gray-text); margin: 0; }
+
+aside.margin { font: 400 14px/1.55 var(--ui); color: var(--gray-text); display: flex; flex-direction: column; gap: 30px; padding-top: 108px; }
+@media (max-width: 900px) { aside.margin { padding-top: 0; border-top: 1px solid var(--rule); padding-top: 28px; } }
+.note h4 { font: 600 11px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--brass-text); margin: 0 0 10px; }
+.note p { margin: 0 0 6px; }
+.note .big { font: 400 26px/1.15 var(--display); color: var(--navy); }
+.note .big a { text-decoration: none; }
+.note ul { margin: 0; padding: 0; list-style: none; }
+.note li { padding: 5px 0; border-bottom: 1px solid var(--rule); }
+
+.encl { border-top: 1px solid var(--rule); padding-block: 56px 72px; }
+.encl-head { font: 600 12px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gray-text); margin: 0 0 28px; }
+.encl-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 40px; }
+@media (max-width: 900px) { .encl-grid { grid-template-columns: 1fr; } }
+.encl-item h3 { font: 400 24px/1.2 var(--display); color: var(--navy); margin: 6px 0 14px; }
+.encl-item .n { font: 500 13px/1 var(--ui); color: var(--brass-text); }
+.encl-item p { font-size: 16px; margin: 0 0 14px; }
+form.range { display: grid; gap: 10px; }
+form.range label { font: 500 13px/1.2 var(--ui); color: var(--gray-text); }
+form.range input, form.range select { font: 400 16px/1.2 var(--ui); padding: 11px 12px; border: 1px solid #cfc9be; background: #fff; color: var(--ink); border-radius: 2px; width: 100%; min-width: 0; }
+form.range .consent { display: flex; gap: 10px; font: 400 13px/1.45 var(--ui); color: var(--gray-text); }
+form.range .consent input { width: auto; accent-color: var(--navy); margin-top: 3px; }
+.btn { font: 600 15px/1 var(--ui); background: var(--navy); color: #fff; border: 0; padding: 14px 18px; border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn:hover { background: #172d4a; }
+.photo { aspect-ratio: 3/2; max-width: 100%; background: var(--desk); display: grid; place-items: center; padding: 16px; text-align: center; margin-bottom: 14px; }
+.facts { font: 500 14px/1.6 var(--ui); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+footer { border-top: 1px solid var(--brass); padding-block: 28px 40px; font: 400 12px/1.7 var(--ui); color: var(--gray-text); display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+footer nav { display: flex; flex-direction: column; gap: 4px; }
+footer a { color: var(--gray-text); }
+@media (max-width: 720px) { footer { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pad">
+    <div class="masthead">
+      <p class="mark"><span>Daniel Commercial</span><span>Chapman Commercial Real Estate</span></p>
+      <div class="addr">100 SW Albany Ave, Suite 300 · Stuart, Florida 34994<br><a href="tel:+17723623788">(772) 362-3788</a></div>
+    </div>
+    <nav class="main" aria-label="Main"><a href="#encl">Sell</a><a href="#encl">Buy &amp; Invest</a><a href="#encl">Lease</a><a href="#auction">Auctions</a><a href="#encl">Listings</a><a href="#about">About KC</a><a href="#encl">For Attorneys &amp; Lenders</a><a class="cta" href="#encl">Get a price range</a></nav>
+  </header>
+
+  <main class="pad">
+    <div class="reading" role="group" aria-label="Who is reading">
+      <span>Reading as</span>
+      <button type="button" data-role="executor" aria-pressed="true">Executor</button>
+      <button type="button" data-role="partner" aria-pressed="false">Business partner</button>
+      <button type="button" data-role="lender" aria-pressed="false">Lender</button>
+      <button type="button" data-role="advisor" aria-pressed="false">Attorney or CPA</button>
+      <button type="button" data-role="buyer" aria-pressed="false">Buyer</button>
+    </div>
+
+    <div class="letter">
+      <article class="body">
+        <p class="date" id="today">November 18, 2026</p>
+        <h1 class="salutation swap" id="sal">Dear executor,</h1>
+        <p class="opener swap" id="open">You've been handed a commercial building along with everything else in the estate. The heirs want a number, and you want it off your plate. I'll give you a price range and a recommendation in writing before you sign anything with me.</p>
+
+        <p>Estates, partnership splits, lender deadlines. When a property has to sell by a date, there are four ways to get there: list it, auction it, work it out, or lease it. Here's how I'll handle yours.</p>
+        <ul class="commit">
+          <li>I'll recommend the exit that fits your deadline, not the one that pays me best.</li>
+          <li>If listing beats auction for you, I'll tell you, even when the auction pays me more.</li>
+          <li>You'll see every offer, every term and every fee in writing before you decide.</li>
+          <li>If the deal isn't right for you, I'll say so and walk away with you.</li>
+        </ul>
+        <p id="about">I've worked commercial and residential transactions on the Treasure Coast for <span class="ph">CONFIRM 17+ or 25+</span> years, and I'm a second-generation auctioneer. A legal background means the terms get the same scrutiny as the price.</p>
+        <p>The quickest way to reach me is <a href="tel:+17723623788">(772) 362-3788</a>. <span class="ph">CONFIRM: number + which phones the multi-ring reaches</span></p>
+
+        <div class="sign">
+          <p class="script">KC Daniel</p>
+          <p class="who">Karlin "KC" Daniel · Broker Associate, BK3435557<br>Chapman Commercial Real Estate</p>
+          <p style="margin-top:18px"><span class="ph">DRAFT: KC to rewrite in his own words before launch. Client-first lines must match the disclosed brokerage relationship.</span></p>
+        </div>
+      </article>
+
+      <aside class="margin" aria-label="Notes">
+        <div class="note">
+          <h4>Call</h4>
+          <p class="big"><a href="tel:+17723623788">(772) 362-3788</a></p>
+          <p>One number for the whole team.</p>
+        </div>
+        <div class="note">
+          <h4>KC Daniel</h4>
+          <ul>
+            <li>Broker associate, Chapman CRE</li>
+            <li>Second-generation auctioneer</li>
+            <li>Florida State Bid Calling Champion <span class="ph">CONFIRM year</span></li>
+            <li>Board, Florida Auctioneers Association</li>
+            <li>J.D., Nova Southeastern</li>
+            <li>Former Special Magistrate</li>
+          </ul>
+        </div>
+        <div class="note" id="auction">
+          <h4>Auctions</h4>
+          <p>None scheduled right now. A 10% buyer's premium applies to every auction.</p>
+          <p><span class="ph">PLACEHOLDER: AU / AB license numbers</span></p>
+        </div>
+        <div class="note">
+          <h4>Covers</h4>
+          <p>Martin County first. Palm Beach, Broward and Miami-Dade. <span class="ph">CONFIRM St. Lucie</span></p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="encl" id="encl">
+      <p class="encl-head">Enclosures</p>
+      <div class="encl-grid">
+        <div class="encl-item">
+          <span class="n">Encl. 1</span>
+          <h3>A written price range for your property</h3>
+          <form class="range" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Received (concept only, nothing sent)';">
+            <label for="c-addr">Property address</label><input id="c-addr" type="text" autocomplete="street-address">
+            <label for="c-name">Your name</label><input id="c-name" type="text" autocomplete="name">
+            <label for="c-phone">Phone</label><input id="c-phone" type="tel" autocomplete="tel">
+            <label for="c-role">I am</label>
+            <select id="c-role"><option>The owner</option><option>Executor or trustee</option><option>A partner</option><option>Lender</option><option>Attorney</option><option>CPA or fiduciary</option><option>Broker</option></select>
+            <label class="consent"><input type="checkbox" id="c-sms"> Text me about this request. Optional. Reply STOP to opt out.</label>
+            <button class="btn" type="submit">Send it to KC</button>
+          </form>
+        </div>
+        <div class="encl-item">
+          <span class="n">Encl. 2 · For attorneys, CPAs and lenders</span>
+          <h3>Selling commercial property in an estate, trust or receivership</h3>
+          <p>One page on what to expect, in order. Process, not legal advice.</p>
+          <p><span class="ph">PLACEHOLDER: KC writes or approves the guide. Gated: name, email, firm, role.</span></p>
+          <p><a href="#encl">Book a lunch-and-learn</a> <span class="ph">TODO: KC's calendar link</span></p>
+        </div>
+        <div class="encl-item">
+          <span class="n">Encl. 3 · Current listing</span>
+          <div class="photo"><span class="ph">PLACEHOLDER: photo</span></div>
+          <h3 style="font-size:21px">2201 SE Commerce Ave, Stuart</h3>
+          <p class="facts">8 acres · CPUD · $10,000,000 <span class="ph">CONFIRM</span></p>
+          <p><a href="#encl">Request the flyer</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Chapman Commercial Real Estate, licensed Florida real estate brokerage. <span class="ph">PLACEHOLDER: brokerage license #</span><br>Daniel Commercial is a team at Chapman Commercial Real Estate. KC Daniel, Broker Associate, BK3435557. 100 SW Albany Ave, Suite 300, Stuart, FL 34994 <span class="ph">CONFIRM suite</span>. Auctions: <span class="ph">PLACEHOLDER: AU / AB #</span></div>
+      <nav aria-label="Footer"><a href="#">Benefit Auctions</a><a href="#">Privacy</a><a href="#">SMS terms</a></nav>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var copy = {
+    executor: ["Dear executor,", "You've been handed a commercial building along with everything else in the estate. The heirs want a number, and you want it off your plate. I'll give you a price range and a recommendation in writing before you sign anything with me."],
+    partner: ["Dear partner,", "When a partnership splits, the building is usually the last thing anyone agrees on. A sale on a set date, with terms everyone sees ahead of time, takes the argument out of the price. If listing it works better for you, I'll say that instead."],
+    lender: ["Dear lender,", "You have a loan that isn't performing and a date you need it resolved by. A sale, a workout and an auction each take a different amount of time. I'll lay them side by side and put my recommendation in writing."],
+    advisor: ["Dear counsel,", "Your client has a property that has to sell, lease or be worked out by a date. They'll get one written recommendation from me, and you'll know what it says and why."],
+    buyer: ["Dear buyer,", "Representing you means negotiating for you, not just opening doors. Tell me the county, the size, the price range and whether it's a 1031, and I'll tell you what fits."]
+  };
+  var sal = document.getElementById('sal'), open = document.getElementById('open');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.reading button'));
+  var d = new Date();
+  document.getElementById('today').textContent = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  function set(role, animate) {
+    if (!copy[role]) role = 'executor';
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.role === role)); });
+    function apply() { sal.textContent = copy[role][0]; open.textContent = copy[role][1]; sal.classList.remove('out'); open.classList.remove('out'); }
+    if (!animate) return apply();
+    sal.classList.add('out'); open.classList.add('out');
+    setTimeout(apply, 260);
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.role, true); try { history.replaceState(null, '', '#' + b.dataset.role); } catch (e) {} }); });
+  var fromQuery = new URLSearchParams(location.search).get('for');
+  set((location.hash || '').slice(1) || fromQuery || 'executor', false);
+})();
+</script>
+</body>
+</html>

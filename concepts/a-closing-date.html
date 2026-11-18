@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept A · The Closing Date</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap">
+<style>
+/* Layout: a navy ground; the deadline is the largest thing on the page; every exit is a lane drawn against it. */
+:root {
+  --navy-deep: #13263f;
+  --navy: #1f3a5f;
+  --navy-line: #36557d;
+  --paper: #eef1f4;
+  --paper-muted: #a9b6c6;
+  --brass: #b58a2c;
+  --brass-bright: #d4a845;
+  --deadline: #e0644f;
+  --white: #ffffff;
+  --ink: #16202c;
+  --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--navy-deep); color: var(--paper); font: 400 17px/1.6 var(--sans); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+.ph { font: 500 12px/1.4 var(--mono); color: var(--brass-bright); background: rgba(181,138,44,.12); border: 1px dashed rgba(212,168,69,.55); padding: 2px 6px; border-radius: 2px; white-space: normal; }
+
+/* Header: Chapman at equal size (61J2-10.026) */
+header.site { border-bottom: 1px solid var(--navy-line); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; flex-wrap: wrap; }
+.names { display: flex; align-items: baseline; gap: 12px; font: 600 15px/1.2 var(--sans); letter-spacing: .01em; flex-wrap: wrap; }
+.names .sep { color: var(--paper-muted); font-weight: 400; }
+nav.main { display: flex; gap: 18px; font: 500 14px/1 var(--sans); color: var(--paper-muted); flex-wrap: wrap; }
+nav.main a { text-decoration: none; }
+nav.main a:hover { color: var(--paper); }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 var(--sans); padding: 13px 18px; border-radius: 3px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn-brass { background: var(--brass); color: var(--ink); }
+.btn-brass:hover { background: var(--brass-bright); }
+.btn-line { border-color: var(--navy-line); color: var(--paper); background: transparent; }
+@media (max-width: 1240px) { nav.main { display: none; } }
+
+/* Hero */
+.hero { padding-block: 72px 32px; }
+.eyebrow { font: 500 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--brass-bright); margin: 0 0 28px; }
+h1 { font: 400 clamp(44px, 7.4vw, 104px)/1.02 var(--display); margin: 0; letter-spacing: -.01em; max-width: 14ch; text-wrap: balance; }
+.datefield { display: inline-block; position: relative; color: var(--brass-bright); border-bottom: 3px solid var(--brass); cursor: pointer; }
+.datefield input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; border: 0; font-size: 16px; }
+.datefield:focus-within { outline: 2px solid var(--brass-bright); outline-offset: 6px; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); max-width: 52ch; color: var(--paper); margin: 32px 0 0; }
+.side { font: 400 italic clamp(20px, 2vw, 26px)/1.3 var(--display); color: var(--paper-muted); margin: 18px 0 0; }
+
+/* Planner — the signature */
+.planner { margin-top: 48px; border-top: 1px solid var(--navy-line); }
+.axis { display: grid; grid-template-columns: 210px 1fr; gap: 0 24px; font: 500 12px/1 var(--mono); color: var(--paper-muted); padding-block: 14px 6px; }
+.axis .scale { display: flex; justify-content: space-between; }
+.lane { display: grid; grid-template-columns: 210px 1fr; gap: 6px 24px; padding-block: 22px; border-bottom: 1px solid var(--navy-line); align-items: center; }
+.lane h3 { font: 600 18px/1.2 var(--sans); margin: 0 0 4px; }
+.lane .what { font-size: 14px; color: var(--paper-muted); margin: 0; line-height: 1.45; }
+.track { position: relative; height: 44px; }
+.track .rail { position: absolute; left: 0; right: 0; top: 21px; height: 1px; background: var(--navy-line); }
+.bar { position: absolute; left: 0; top: 12px; height: 20px; background: var(--brass); width: 0; transition: width .9s cubic-bezier(.2,.7,.2,1), background-color .3s; border-radius: 1px; }
+.bar.miss { background: repeating-linear-gradient(135deg, var(--deadline) 0 6px, #b8473a 6px 12px); }
+.deadline { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--paper); transition: left .9s cubic-bezier(.2,.7,.2,1); }
+.verdict { position: absolute; top: 36px; left: 0; font: 500 13px/1.2 var(--mono); white-space: nowrap; }
+.verdict.ok { color: var(--brass-bright); }
+.verdict.no { color: var(--deadline); }
+.planner-foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: 22px 0; font-size: 14px; color: var(--paper-muted); }
+.deadline-key { display: flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); }
+.deadline-key i { display: inline-block; width: 2px; height: 16px; background: var(--paper); }
+@media (max-width: 720px) {
+  .axis { grid-template-columns: 1fr; }
+  .axis > span:first-child { display: none; }
+  .lane { grid-template-columns: 1fr; }
+  .track { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar, .deadline { transition: none; } }
+
+.promise { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 40px; padding: 28px; background: var(--navy); border-left: 4px solid var(--brass); }
+.promise p { margin: 0; font: 400 clamp(22px, 2.4vw, 30px)/1.25 var(--display); max-width: 30ch; }
+.promise .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Sections */
+section.band { padding-block: 96px; }
+section.band.paper { background: var(--paper); color: var(--ink); }
+section.band.paper .muted { color: #4b5867; }
+h2 { font: 400 clamp(32px, 4vw, 52px)/1.08 var(--display); margin: 0 0 40px; max-width: 20ch; text-wrap: balance; }
+.muted { color: var(--paper-muted); }
+.terms { display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.terms div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding-block: 22px; border-bottom: 1px solid #c9d0d8; }
+.terms dt { font: 500 13px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--navy); }
+.terms dd { margin: 0; font: 400 clamp(20px, 2vw, 26px)/1.3 var(--display); }
+@media (max-width: 720px) { .terms div { grid-template-columns: 1fr; gap: 6px; } }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+.photo { aspect-ratio: 4 / 3; max-width: 100%; background: repeating-linear-gradient(45deg, #24456e 0 2px, transparent 2px 14px), var(--navy); display: grid; place-items: center; padding: 20px; text-align: center; }
+.listing h3 { font: 400 32px/1.1 var(--display); margin: 22px 0 8px; }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 28px; font: 500 15px/1.4 var(--mono); margin: 16px 0 20px; }
+.facts span { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-muted); }
+
+table.results { width: 100%; border-collapse: collapse; font: 400 14px/1.4 var(--mono); }
+.table-scroll { overflow-x: auto; }
+table.results th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-muted); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--navy-line); }
+table.results td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--navy-line); color: var(--paper-muted); }
+.empty { padding: 26px; border: 1px dashed var(--navy-line); margin-bottom: 26px; }
+.empty strong { display: block; font: 400 26px/1.2 var(--display); color: var(--paper); margin-bottom: 6px; }
+form.notify { display: grid; gap: 12px; margin-top: 18px; }
+form.notify .row { display: flex; gap: 10px; flex-wrap: wrap; }
+input[type=email], input[type=text], input[type=tel] { font: 400 16px/1 var(--sans); padding: 13px 14px; border-radius: 3px; border: 1px solid var(--navy-line); background: var(--navy); color: var(--paper); min-width: 0; flex: 1 1 220px; }
+label.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--paper-muted); line-height: 1.45; }
+label.consent input { margin-top: 3px; accent-color: var(--brass); }
+.disclosure { font: 500 13px/1.5 var(--mono); color: var(--brass-bright); margin: 0 0 18px; }
+
+.creds { display: flex; flex-wrap: wrap; gap: 10px 0; font: 500 14px/1.5 var(--mono); color: var(--navy); margin: 0 0 32px; padding: 0; list-style: none; }
+.creds li:not(:last-child)::after { content: "·"; margin: 0 12px; color: #8a96a4; }
+.quote { font: 400 clamp(26px, 3vw, 40px)/1.2 var(--display); max-width: 24ch; margin: 0; }
+.portrait { aspect-ratio: 4/5; max-width: 100%; background: #dfe4ea; display: grid; place-items: center; padding: 20px; text-align: center; }
+.portrait .ph { color: var(--navy); background: rgba(31,58,95,.06); border-color: rgba(31,58,95,.4); }
+
+.call { padding-block: 88px; border-top: 1px solid var(--navy-line); }
+.call .num { font: 400 clamp(44px, 8vw, 112px)/1 var(--display); color: var(--paper); text-decoration: none; display: inline-block; margin: 8px 0 18px; }
+.call .num:hover { color: var(--brass-bright); }
+
+footer { background: #0d1b2e; padding-block: 40px; font-size: 13px; color: var(--paper-muted); line-height: 1.6; }
+footer .wrap { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
+footer strong { color: var(--paper); font-weight: 600; }
+footer nav { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 720px) { footer .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="names"><span>Daniel Commercial</span><span class="sep">|</span><span>Chapman Commercial Real Estate</span></div>
+    <nav class="main" aria-label="Main">
+      <a href="#exits">Sell</a><a href="#buy">Buy &amp; Invest</a><a href="#exits">Lease</a><a href="#auctions">Auctions</a><a href="#listing">Listings</a><a href="#about">About KC</a><a href="#partners">For Attorneys &amp; Lenders</a>
+    </nav>
+    <a class="btn btn-brass" href="#call">Get a price range</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">For owners who have to sell by a date</p>
+      <h1>It has to close by <label class="datefield"><span id="dateText">March 27, 2027</span><input type="date" id="deadline" aria-label="Date it has to close by"></label>.</h1>
+      <p class="lead">Estates, partnership splits, lender deadlines. Change the date and each way out is drawn against it, so you can see which ones make it.</p>
+      <p class="side">On your side of the table. Every time.</p>
+
+      <div class="planner" id="exits" aria-live="polite">
+        <div class="axis"><span>Way out</span><div class="scale"><span>Today</span><span id="axisEnd"></span></div></div>
+
+        <div class="lane" data-days="150">
+          <div><h3>List it</h3><p class="what">On the open market with a broker. Usually the highest price when time allows.</p></div>
+          <div class="track"><div class="rail"></div><div class="bar"></div><div class="deadline"></div><div class="verdict"></div></div>
+        </div>
+        <div class="lane" data-days="60">
+          <div><h3>Auction it</h3><p class="what">Sold on a date you pick. Terms published before the first bid.</p></div>
+          <div class="track"><div class="rail"></div><div class="bar"></div><div class="deadline"></div><div class="verdict"></div></div>
+        </div>
+        <div class="lane" data-days="90">
+          <div><h3>Work it out</h3><p class="what">With the lender, the partners or the receiver, when a sale isn't the first answer.</p></div>
+          <div class="track"><div class="rail"></div><div class="bar"></div><div class="deadline"></div><div class="verdict"></div></div>
+        </div>
+        <div class="lane" data-days="120">
+          <div><h3>Lease it</h3><p class="what">Keep the building and put a tenant in it. For landlords and tenants.</p></div>
+          <div class="track"><div class="rail"></div><div class="bar"></div><div class="deadline"></div><div class="verdict"></div></div>
+        </div>
+
+        <div class="planner-foot">
+          <span class="deadline-key"><i></i> Your date</span>
+          <span class="ph">PLACEHOLDER durations: KC to supply typical days from signing to close for each exit. Bars are illustrative.</span>
+        </div>
+      </div>
+
+      <div class="promise">
+        <p>You get one recommendation, in writing, with the date it gets you to.</p>
+        <div class="ctas"><a class="btn btn-brass" href="#call">Get a written price range</a><a class="btn btn-line" href="#call">Call (772) 362-3788</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap">
+      <h2>How KC works for you</h2>
+      <dl class="terms">
+        <div><dt>The recommendation</dt><dd>We recommend the exit that fits your deadline, not the one that pays us best.</dd></div>
+        <div><dt>List vs. auction</dt><dd>If listing beats auction for you, we'll tell you, even when the auction pays us more.</dd></div>
+        <div><dt>Offers and fees</dt><dd>You see every offer, every term and every fee in writing before you decide.</dd></div>
+        <div><dt>Walking away</dt><dd>If the deal isn't right for you, we'll say so and walk away with you.</dd></div>
+      </dl>
+      <p class="muted" style="margin-top:20px;font-size:13px"><span class="ph" style="color:#7a5a12">CONFIRM with Chapman: wording matches the brokerage relationship disclosed (single agent vs. transaction broker).</span></p>
+    </div>
+  </section>
+
+  <section class="band" id="auctions">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Auctions</p>
+        <h2>Sold on a date you pick.</h2>
+        <p class="disclosure">A 10% buyer's premium applies to every auction. <span class="ph">PLACEHOLDER: AU / AB license numbers</span></p>
+        <div class="empty"><strong>No auction is scheduled right now.</strong>When one is, it shows here with the property, the date, the terms and the preview times.</div>
+        <form class="notify" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Added. Concept only, nothing was sent.';">
+          <label for="a-email" style="font-weight:600">Get the next auction date by email</label>
+          <div class="row"><input type="email" id="a-email" placeholder="you@firm.com" required><button class="btn btn-brass" type="submit">Notify me</button></div>
+          <label class="consent"><input type="checkbox" id="a-sms"> Text me too. Optional. Message and data rates may apply; reply STOP to opt out.</label>
+        </form>
+      </div>
+      <div>
+        <p class="eyebrow">Results, 2024 to 2026</p>
+        <div class="table-scroll">
+          <table class="results">
+            <thead><tr><th>Property type</th><th>County</th><th>Signing to sale</th><th>vs. written valuation</th></tr></thead>
+            <tbody>
+              <tr><td>[PLACEHOLDER]</td><td>[—]</td><td>[— days]</td><td>[—]</td></tr>
+              <tr><td>[PLACEHOLDER]</td><td>[—]</td><td>[— days]</td><td>[—]</td></tr>
+              <tr><td>[PLACEHOLDER]</td><td>[—]</td><td>[— days]</td><td>[—]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:14px">KC is supplying 2024–2026 results. Nothing shows until each is confirmed and approved for publication.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="listing" style="padding-top:0">
+    <div class="wrap split">
+      <div class="photo"><span class="ph">PLACEHOLDER: photo of 2201 SE Commerce Ave</span></div>
+      <div class="listing">
+        <p class="eyebrow">Listed by KC Daniel · Martin County</p>
+        <h3>2201 SE Commerce Ave, Stuart</h3>
+        <div class="facts"><div><span>Land</span>8 acres</div><div><span>Zoning</span>CPUD</div><div><span>Price</span>$10,000,000</div></div>
+        <p class="muted" style="font-size:14px"><span class="ph">CONFIRM acreage (8 vs 9.43) and price before publishing</span></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-line" href="#call">Request the flyer</a><a class="btn btn-line" href="#call">Schedule a tour</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper" id="about">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" style="color:#7a5a12">About KC</p>
+        <ul class="creds">
+          <li>Broker associate, BK3435557</li><li>Second-generation auctioneer</li><li>Florida State Bid Calling Champion</li><li>Board, Florida Auctioneers Association</li><li>J.D., Nova Southeastern</li><li>Former Special Magistrate</li>
+        </ul>
+        <p class="quote">A legal background means the terms get the same scrutiny as the price.</p>
+        <p class="muted" style="margin-top:24px;max-width:48ch">KC Daniel has worked commercial and residential transactions on the Treasure Coast for <span class="ph" style="color:#7a5a12">CONFIRM 17+ or 25+</span> years. He's a broker associate with Chapman Commercial Real Estate in Stuart.</p>
+      </div>
+      <div class="portrait"><span class="ph">PLACEHOLDER: KC on the block, mid-call. Real photo only.</span></div>
+    </div>
+  </section>
+
+  <section class="call" id="call">
+    <div class="wrap">
+      <p class="eyebrow">Talk to KC</p>
+      <a class="num" href="tel:+17723623788">(772) 362-3788</a>
+      <p class="muted" style="max-width:56ch;margin:0">One number. It rings through to KC and his team at the same time. <span class="ph">CONFIRM: number, and which phones the multi-ring reaches</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Chapman Commercial Real Estate</strong>, licensed Florida real estate brokerage. <span class="ph">PLACEHOLDER: brokerage license #</span><br>
+      Daniel Commercial is a team at Chapman Commercial Real Estate. KC Daniel, Broker Associate, BK3435557.<br>
+      100 SW Albany Ave, Suite 300, Stuart, FL 34994 <span class="ph">CONFIRM suite</span><br>
+      Auctions: <span class="ph">PLACEHOLDER: AU and AB license numbers</span>
+    </div>
+    <nav aria-label="Footer"><a href="#">Benefit Auctions</a><a href="#">Privacy</a><a href="#">SMS terms</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var input = document.getElementById('deadline');
+  var text = document.getElementById('dateText');
+  var axisEnd = document.getElementById('axisEnd');
+  var lanes = Array.prototype.slice.call(document.querySelectorAll('.lane'));
+  var DAY = 86400000;
+  var today = new Date(); today.setHours(0,0,0,0);
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  var start = new Date(today.getTime() + 105 * DAY);
+  input.min = iso(new Date(today.getTime() + DAY));
+  input.value = iso(start);
+  var fmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  var shortFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+
+  function draw() {
+    var parts = input.value.split('-');
+    if (parts.length !== 3) return;
+    var d = new Date(+parts[0], +parts[1]-1, +parts[2]);
+    var avail = Math.max(1, Math.round((d - today) / DAY));
+    text.textContent = fmt.format(d);
+    var longest = Math.max.apply(null, lanes.map(function (l) { return +l.dataset.days; }));
+    var span = Math.max(avail, longest) * 1.08;
+    axisEnd.textContent = shortFmt.format(new Date(today.getTime() + span * DAY));
+    lanes.forEach(function (lane) {
+      var days = +lane.dataset.days;
+      var bar = lane.querySelector('.bar'), line = lane.querySelector('.deadline'), v = lane.querySelector('.verdict');
+      bar.style.width = (days / span * 100) + '%';
+      line.style.left = (avail / span * 100) + '%';
+      var fits = days <= avail;
+      bar.classList.toggle('miss', !fits);
+      v.className = 'verdict ' + (fits ? 'ok' : 'no');
+      v.textContent = fits ? 'Makes it · ' + (avail - days) + ' days to spare' : 'Misses by ' + (days - avail) + ' days';
+    });
+  }
+  input.addEventListener('change', draw);
+  input.addEventListener('input', draw);
+  requestAnimationFrame(function () { requestAnimationFrame(draw); });
+})();
+</script>
+</body>
+</html>

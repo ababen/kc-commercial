@@ -75,3 +75,22 @@ No Stuart competitor writes to either (Nov 18 audit: 11 sites, all "full service
 6. Results and case studies — none shown. Placeholders only, until written client approval.
 7. SMS consent — separate, unchecked checkbox on every form.
 8. Buyer's premium — 10% disclosed wherever auctions appear. KC to confirm wording.
+
+## Combined lander (`lander.html`, served at `/lander/` on the Vercel preview)
+
+One idea per concept, one visual system (Concept C's letterhead type and palette):
+- From C: "Reading as" opener. Roles: Owner, Executor, Business partner, Lender, Attorney or CPA, Investor or 1031. The main button changes per role.
+- From A: "It has to close by [date]" planner on a navy band.
+- From B: the listing from the air, with the Florida DOR parcel outline.
+
+New copy:
+- H1 (SEO): Commercial real estate, auctions and 1031 purchases · Stuart, Florida
+- Owner: You want to know what your building is worth and the best way to sell it. I'll put a price range and a recommendation in writing before you sign anything with me.
+- Investor: If you're in a 1031 exchange, your clock started the day the sale closed. Tell me what you need to buy, and I'll search inside your 45 days, listed and off-market.
+- What KC handles: Price it · Sell it · Auction it · Work it out · Lease it · Buy it.
+- Price it: What your property is worth, in writing. A broker's opinion of value, not an appraisal.
+- 1031 clock: IRS day-45 identification and day-180 closing deadlines (or the tax return due date, if earlier). Not tax advice; QI and CPA run the exchange.
+
+Added compliance flags:
+- Florida broker price opinion disclosure wording, and whether the price range is free (brief says free).
+- 1031 copy: KC finds and closes property only; no tax advice.

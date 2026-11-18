@@ -580,6 +580,12 @@ def main():
     shutil.copy(DS, DIST / "assets" / "components.css")
     for f in ("site.css", "site.js"):
         shutil.copy(ROOT / "assets" / f, DIST / "assets" / f)
+    # Temporary one-page lander (source: concepts/lander.html), served at /lander/
+    lander = ROOT.parent / "concepts" / "lander.html"
+    if lander.exists():
+        (DIST / "lander").mkdir()
+        shutil.copy(lander, DIST / "lander" / "index.html")
+        shutil.copy(lander.parent / "aerial-commerce-ave.jpg", DIST / "lander" / "aerial-commerce-ave.jpg")
     out = dict(PAGES)
     for l in LISTINGS:
         out[f"listings/{l['slug']}/index.html"] = lambda l=l: listing_detail(l)

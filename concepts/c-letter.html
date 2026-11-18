@@ -94,6 +94,38 @@ form.range .consent input { width: auto; accent-color: var(--navy); margin-top: 
 .photo { aspect-ratio: 3/2; max-width: 100%; background: var(--desk); display: grid; place-items: center; padding: 16px; text-align: center; margin-bottom: 14px; }
 .facts { font: 500 14px/1.6 var(--ui); color: var(--ink); font-variant-numeric: tabular-nums; }
 
+/* Bid-call player (shell) */
+.bidcall { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; margin-top: 26px; padding: 16px 18px; border: 1px solid var(--rule); background: #fff; max-width: 34rem; }
+.bidcall button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--navy); cursor: pointer; display: grid; place-items: center; }
+.bidcall button::before { content: ""; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.bidcall .t { font: 600 15px/1.3 var(--ui); color: var(--ink); }
+.bidcall .t small { display: block; font: 400 13px/1.4 var(--ui); color: var(--gray-text); }
+.bidcall svg { width: 100%; height: 34px; display: block; margin-top: 6px; }
+.bidcall .len { font: 500 13px/1 var(--ui); color: var(--gray-text); font-variant-numeric: tabular-nums; }
+.bidcall .msg { grid-column: 1 / -1; margin: 0; font: 400 13px/1.5 var(--ui); color: var(--brass-text); }
+
+/* Role video greeting (mockup) */
+.greet { position: relative; aspect-ratio: 4 / 5; max-width: 100%; background: #e7e3db; overflow: hidden; }
+.greet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.greet .play { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; border: 0; background: var(--navy); cursor: pointer; display: grid; place-items: center; }
+.greet .play::before { content: ""; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.greet .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 14px; background: rgba(31,58,95,.92); color: #fff; font: 400 13px/1.4 var(--ui); }
+.greet .cap b { display: block; font-weight: 600; font-size: 12px; letter-spacing: .06em; color: #e3c27a; margin-bottom: 3px; }
+
+/* Sample written recommendation (mockup) */
+.encl-wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--rule); align-items: start; }
+@media (max-width: 900px) { .encl-wide { grid-template-columns: 1fr; } }
+.doc { position: relative; background: #fff; border: 1px solid var(--rule); box-shadow: 0 18px 40px -24px rgba(31,58,95,.35); padding: 34px 36px; font: 400 14px/1.6 var(--serif); transform: rotate(-.6deg); overflow: hidden; }
+.doc .lh { font: 400 16px/1.2 var(--display); color: var(--navy); border-bottom: 1px solid var(--brass); padding-bottom: 10px; margin-bottom: 18px; }
+.doc h4 { font: 400 22px/1.2 var(--display); color: var(--navy); margin: 0 0 14px; }
+.doc dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 14px; margin: 0 0 16px; font-size: 13px; }
+.doc dt { font: 500 12px/1.6 var(--ui); color: var(--gray-text); }
+.doc dd { margin: 0; font-variant-numeric: tabular-nums; }
+.doc .bar { height: 8px; background: #ece9e2; margin: 7px 0; border-radius: 1px; }
+.doc .sig { font: 400 italic 24px/1 var(--serif); color: var(--brass-text); margin-top: 18px; }
+.doc .wm { position: absolute; right: -40px; top: 40%; transform: rotate(-28deg); font: 600 34px/1 var(--ui); letter-spacing: .2em; color: rgba(181,138,44,.16); pointer-events: none; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .doc { transform: none; } }
+
 footer { border-top: 1px solid var(--brass); padding-block: 28px 40px; font: 400 12px/1.7 var(--ui); color: var(--gray-text); display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
 footer nav { display: flex; flex-direction: column; gap: 4px; }
 footer a { color: var(--gray-text); }
@@ -139,11 +171,29 @@ footer a { color: var(--gray-text); }
         <div class="sign">
           <p class="script">KC Daniel</p>
           <p class="who">Karlin "KC" Daniel · Broker Associate, BK3435557<br>Chapman Commercial Real Estate</p>
+          <div class="bidcall" id="bidcall">
+            <button type="button" aria-label="Play KC's bid call"></button>
+            <div class="t">Hear KC call an auction<small>10 seconds from a real sale, by a Florida State Bid Calling Champion.</small><svg id="wave" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+            <span class="len">0:10</span>
+            <p class="msg" id="bidMsg" hidden></p>
+          </div>
           <p style="margin-top:18px"><span class="ph">DRAFT: KC to rewrite in his own words before launch. Client-first lines must match the disclosed brokerage relationship.</span></p>
         </div>
       </article>
 
       <aside class="margin" aria-label="Notes">
+        <div class="note">
+          <h4 id="greetTitle">A word to executors</h4>
+          <div class="greet">
+            <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+              <g stroke="#d3cec4" stroke-width="1"><line x1="133" y1="0" x2="133" y2="500"/><line x1="267" y1="0" x2="267" y2="500"/><line x1="0" y1="167" x2="400" y2="167"/><line x1="0" y1="333" x2="400" y2="333"/></g>
+              <g fill="none" stroke="#a59d90" stroke-width="2.5" stroke-linecap="round"><circle cx="200" cy="160" r="44"/><path d="M100 420 C 106 300, 145 248, 200 246 C 255 248, 294 300, 300 420"/><line x1="0" y1="440" x2="400" y2="440"/></g>
+            </svg>
+            <button class="play" type="button" aria-label="Play greeting (mockup)" onclick="document.getElementById('greetCap').innerHTML='<b>MOCKUP</b>No footage yet. On the live site KC speaks this greeting, captions on.'"></button>
+            <div class="cap" id="greetCap"><b>0:20 · captions on</b><span id="greetLine">"If you're handling an estate with a building in it, call me before you list it anywhere."</span></div>
+          </div>
+          <p style="margin-top:8px"><span class="ph">MOCKUP: one 20-second clip per role, filmed in one sitting. Lines are drafts for KC.</span></p>
+        </div>
         <div class="note">
           <h4>Call</h4>
           <p class="big"><a href="tel:+17723623788">(772) 362-3788</a></p>
@@ -203,6 +253,31 @@ footer a { color: var(--gray-text); }
           <p><a href="#encl">Request the flyer</a></p>
         </div>
       </div>
+      <div class="encl-wide">
+        <div class="doc" aria-label="Sample layout of a written price range and recommendation">
+          <span class="wm" aria-hidden="true">SAMPLE LAYOUT</span>
+          <div class="lh">Daniel Commercial · Chapman Commercial Real Estate</div>
+          <h4>Written price range and recommendation</h4>
+          <dl>
+            <dt>Property</dt><dd>[Address], [County]</dd>
+            <dt>Prepared for</dt><dd>[Name], [executor / owner / lender]</dd>
+            <dt>Must close by</dt><dd>[Date]</dd>
+            <dt>Price range</dt><dd>$[—] to $[—]</dd>
+            <dt>Recommended</dt><dd>[Auction / List / Work it out / Lease], target [date]</dd>
+            <dt>Also considered</dt><dd>[Other exits, with days to close]</dd>
+            <dt>Fees</dt><dd>Commission [—]%. Auction: 10% buyer's premium, paid by the buyer.</dd>
+          </dl>
+          <div class="bar" style="width:96%"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:92%"></div><div class="bar" style="width:60%"></div>
+          <div class="sig">KC Daniel</div>
+        </div>
+        <div class="encl-item">
+          <span class="n">Encl. 4 · What arrives in writing</span>
+          <h3>The page you get before you sign anything</h3>
+          <p>Your price range, the exit KC recommends, the date it gets you to, and the exits he ruled out. The fees are on the same page.</p>
+          <p>Attorneys and lenders can see exactly what their client will receive.</p>
+          <p><span class="ph">MOCKUP: layout only, no real figures. KC and Chapman approve the template. Any real example shown later needs the client's written approval and redaction.</span></p>
+        </div>
+      </div>
     </section>
 
     <footer>
@@ -221,6 +296,24 @@ footer a { color: var(--gray-text); }
     advisor: ["Dear counsel,", "Your client has a property that has to sell, lease or be worked out by a date. They'll get one written recommendation from me, and you'll know what it says and why."],
     buyer: ["Dear buyer,", "Representing you means negotiating for you, not just opening doors. Tell me the county, the size, the price range and whether it's a 1031, and I'll tell you what fits."]
   };
+  var greet = {
+    executor: ["A word to executors", "\"If you're handling an estate with a building in it, call me before you list it anywhere.\""],
+    partner: ["A word to partners", "\"When partners split, I put the sale on a date both sides can see coming.\""],
+    lender: ["A word to lenders", "\"Give me the date you need it resolved by, and I'll show you which exits get there.\""],
+    advisor: ["A word to attorneys and CPAs", "\"Send me the client and the deadline. You'll see my recommendation when they do.\""],
+    buyer: ["A word to buyers", "\"Tell me the county, the size and the budget. I'll tell you what fits.\""]
+  };
+  var gT = document.getElementById('greetTitle'), gL = document.getElementById('greetLine');
+  // decorative waveform for the bid-call player shell
+  (function () {
+    var w = document.getElementById('wave'), h = '', seed = 7;
+    for (var i = 0; i < 60; i++) { seed = (seed * 9301 + 49297) % 233280; var v = 6 + (seed / 233280) * 22 * (0.55 + 0.45 * Math.sin(i / 4)); h += '<rect x="' + (i * 5) + '" y="' + (17 - v / 2).toFixed(1) + '" width="3" height="' + v.toFixed(1) + '" fill="#c9c2b6"/>'; }
+    w.innerHTML = h;
+  })();
+  document.querySelector('#bidcall button').addEventListener('click', function () {
+    var m = document.getElementById('bidMsg'); m.hidden = false;
+    m.textContent = 'Mockup: no recording yet. On the live site this plays 10 seconds of KC calling a real auction, recorded with the room\'s consent.';
+  });
   var sal = document.getElementById('sal'), open = document.getElementById('open');
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.reading button'));
   var d = new Date();
@@ -228,7 +321,7 @@ footer a { color: var(--gray-text); }
   function set(role, animate) {
     if (!copy[role]) role = 'executor';
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.role === role)); });
-    function apply() { sal.textContent = copy[role][0]; open.textContent = copy[role][1]; sal.classList.remove('out'); open.classList.remove('out'); }
+    function apply() { sal.textContent = copy[role][0]; open.textContent = copy[role][1]; gT.textContent = greet[role][0]; gL.textContent = greet[role][1]; sal.classList.remove('out'); open.classList.remove('out'); }
     if (!animate) return apply();
     sal.classList.add('out'); open.classList.add('out');
     setTimeout(apply, 260);

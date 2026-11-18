@@ -44,6 +44,11 @@ h1 { font: 700 clamp(34px, 5vw, 60px)/1.02 var(--display); letter-spacing: -.02e
 .sw { display: flex; gap: 6px; flex-wrap: wrap; }
 .sw i { width: 22px; height: 22px; border-radius: 2px; border: 1px solid var(--rule); display: inline-block; }
 .open { margin-top: auto; font: 600 15px/1 var(--body); color: var(--navy); padding-top: 8px; }
+.added { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 6px; font-size: 14px; }
+.added div { display: grid; grid-template-columns: 74px 1fr; gap: 10px; }
+.chip { font: 600 10px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 4px 6px; border-radius: 2px; align-self: start; text-align: center; margin-top: 2px; }
+.chip.work { background: var(--navy); color: var(--card); }
+.chip.mock { border: 1px dashed var(--brass); color: var(--brass); }
 .pick { display: inline-block; font: 600 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--card); background: var(--brass); padding: 5px 8px; border-radius: 2px; margin-left: 8px; vertical-align: 3px; }
 .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--rule); }
 @media (max-width: 800px) { .notes { grid-template-columns: 1fr; } }
@@ -58,7 +63,7 @@ h1 { font: 700 clamp(34px, 5vw, 60px)/1.02 var(--display); letter-spacing: -.02e
       <p class="kicker">DanielCommercial.com · homepage concepts · Nov 18, 2026</p>
       <h1>Three ways to show KC Daniel to an owner with a deadline</h1>
     </div>
-    <p>Each concept is a working homepage built from brief v2 and the Stuart competitor audit. Real facts only; anything unconfirmed is marked in gold. Click a concept to open it.</p>
+    <p>Each concept is a working homepage built from brief v2 and the Stuart competitor audit. Real facts only; anything unconfirmed is marked in gold. Working pieces run now; mockups show where footage KC hasn't shot yet will go. Click a concept to open it.</p>
   </header>
 
   <div class="concepts">
@@ -74,6 +79,11 @@ h1 { font: 700 clamp(34px, 5vw, 60px)/1.02 var(--display); letter-spacing: -.02e
           <dt>Palette</dt><dd class="sw"><i style="background:#13263f"></i><i style="background:#1f3a5f"></i><i style="background:#b58a2c"></i><i style="background:#e0644f"></i><i style="background:#eef1f4"></i></dd>
           <dt>Best for</dt><dd>Executors and partners on a clock</dd>
         </dl>
+        <div class="added">
+          <div><span class="chip work">Working</span><span>"Email me this plan" under the planner</span></div>
+          <div><span class="chip work">Working</span><span>Cost-of-waiting calculator: holding costs per month, per exit</span></div>
+          <div><span class="chip mock">Mockup</span><span>KC's 75-second explainer video, with a shot list</span></div>
+        </div>
         <span class="open">Open concept A →</span>
       </div>
     </a>
@@ -90,6 +100,10 @@ h1 { font: 700 clamp(34px, 5vw, 60px)/1.02 var(--display); letter-spacing: -.02e
           <dt>Palette</dt><dd class="sw"><i style="background:#e8ebe6"></i><i style="background:#1f3a5f"></i><i style="background:#b58a2c"></i><i style="background:#2b2f33"></i><i style="background:#6f7f6a"></i></dd>
           <dt>Best for</dt><dd>Google discovery and county pages</dd>
         </dl>
+        <div class="added">
+          <div><span class="chip work">Working</span><span>Real parcel outline from Florida's 2025 state parcel data, drawn on scroll</span></div>
+          <div><span class="chip mock">Mockup</span><span>USGS aerial standing in for a commissioned drone still</span></div>
+        </div>
         <span class="open">Open concept B →</span>
       </div>
     </a>
@@ -106,6 +120,11 @@ h1 { font: 700 clamp(34px, 5vw, 60px)/1.02 var(--display); letter-spacing: -.02e
           <dt>Palette</dt><dd class="sw"><i style="background:#fbfaf7"></i><i style="background:#1f3a5f"></i><i style="background:#b58a2c"></i><i style="background:#8a8378"></i></dd>
           <dt>Best for</dt><dd>Referral authority and the client-first message</dd>
         </dl>
+        <div class="added">
+          <div><span class="chip work">Working</span><span>Bid-call player and per-role greetings switch with "Reading as"</span></div>
+          <div><span class="chip mock">Mockup</span><span>Recording of KC's bid call; 20-second video greeting per role</span></div>
+          <div><span class="chip mock">Mockup</span><span>Sample of the written price range and recommendation</span></div>
+        </div>
         <span class="open">Open concept C →</span>
       </div>
     </a>
@@ -131,6 +150,8 @@ h1 { font: 700 clamp(34px, 5vw, 60px)/1.02 var(--display); letter-spacing: -.02e
         <li>Typical days to close per exit, for concept A's planner.</li>
         <li>Auction results 2024–2026 and three approved case studies.</li>
         <li>Who the multi-ring line reaches, so the call button can say what happens.</li>
+        <li>To shoot: KC calling a live auction (releases from anyone identifiable), a drone pass of Commerce Ave (FAA Part 107 pilot), the 75-second explainer, five 20-second greetings.</li>
+        <li>Confirm the outlined parcel (38-38-41-002-108-00000-3, 7.82 ac) is KC's listing.</li>
       </ul>
     </div>
   </section>

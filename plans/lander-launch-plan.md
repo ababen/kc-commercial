@@ -31,7 +31,7 @@ As of 2026-11-18. Covers the lander at `/lander/` (source: `concepts/lander.html
 
 Code is done: forms post to `/api/lead` (Vercel Function, `api/lead.js`), which validates, drops honeypot spam and forwards JSON to the URL in `GHL_WEBHOOK_URL`. Until that variable is set the endpoint answers 503 and the form tells visitors to call.
 
-Payload: `name, phone, email, property_address, role, form, page, message, sms_consent, source, submitted_at, tags[], fields{}`.
+Payload and step-by-step GHL setup: `plans/ghl-webhook-handoff.md`.
 
 Steps:
 1. GoHighLevel, location 3ReKgV0SjvjeXuZ6EJq6: Automation > Workflows > Create workflow > trigger **Inbound Webhook**. Copy its URL.

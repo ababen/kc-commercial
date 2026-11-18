@@ -27,9 +27,9 @@ module.exports = async function handler(req, res) {
     name: clean(body.name, 120),
     phone: clean(body.phone, 40),
     email: clean(body.email, 160),
-    property_address: clean(body.property_address, 240),
+    property_address: clean(body.property_address || body.property, 240),
     role: clean(body.role, 60),
-    form: clean(body.form, 60) || "Website form",
+    form: clean(body.form, 60) || clean(body.interest, 60) || "Website form",
     page: clean(body.page, 200),
     message: clean(body.message, 2000),
     sms_consent: body.sms_consent === true || body.sms_consent === "yes" || body.sms_consent === "on",
@@ -37,7 +37,7 @@ module.exports = async function handler(req, res) {
     submitted_at: new Date().toISOString(),
   };
   // Keep any other form fields (older site forms send extra ones) under "fields".
-  const known = new Set(Object.keys(lead).concat(["company_website", "submitted_at"]));
+  const known = new Set(Object.keys(lead).concat(["company_website", "submitted_at", "property", "interest"]));
   lead.fields = {};
   Object.keys(body).slice(0, 40).forEach((k) => { if (!known.has(k)) lead.fields[clean(k, 60)] = clean(String(body[k]), 1000); });
   lead.tags = ["Website lead", "Form: " + lead.form].concat(lead.role ? ["Role: " + lead.role] : []);

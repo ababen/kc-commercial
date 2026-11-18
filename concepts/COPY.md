@@ -90,3 +90,7 @@ Goal: as simple as possible, built on KC's authority.
 - Now listed: 2201 SE Commerce Ave. Contact: phone, one short form.
 
 Removed for simplicity: role selector, deadline planner, 1031 clock, aerial, FAQ, partner section, multiple forms. They remain in the three concept pages.
+
+## Nov 18 decisions applied to the lander
+
+Suite PH · St. Lucie in coverage · no "who it rings" line · Chapman headshot · bid-call button removed · team name approved · Chapman CQ1067433 and KC AU3602 in the footer (DBPR) · brokerage relationship not disclosed · buyer's premium removed · BPO disclaimer added under the form, with no mention of cost. Form posts to /api/lead, which forwards to GoHighLevel. See plans/lander-launch-plan.md.

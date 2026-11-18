@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Work+Sans:wght@400;500;600&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RealEstateAgent","name":"KC Daniel, Daniel Commercial","parentOrganization":{"@type":"RealEstateAgent","name":"Chapman Commercial Real Estate"},"address":{"@type":"PostalAddress","streetAddress":"100 SW Albany Ave, Suite 300","addressLocality":"Stuart","addressRegion":"FL","postalCode":"34994","addressCountry":"US"},"telephone":"+1-772-732-0206","areaServed":["Martin County, FL","Palm Beach County, FL","Broward County, FL","Miami-Dade County, FL"]}
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":"KC Daniel, Daniel Commercial","parentOrganization":{"@type":"RealEstateAgent","name":"Chapman Commercial Real Estate"},"address":{"@type":"PostalAddress","streetAddress":"100 SW Albany Ave, Suite PH","addressLocality":"Stuart","addressRegion":"FL","postalCode":"34994","addressCountry":"US"},"telephone":"+1-772-732-0206","areaServed":["Martin County, FL","St. Lucie County, FL","Palm Beach County, FL","Broward County, FL","Miami-Dade County, FL"]}
 </script>
 <style>
 /* Layout: one headline, one photo, the record, one list, one phone number. Letterhead white with a single navy band for the record. */
@@ -75,12 +75,6 @@ h1 { font: 400 clamp(56px, 8vw, 108px)/.98 var(--display); color: var(--navy); m
 .record .what { font: 400 clamp(24px, 2.9vw, 36px)/1.15 var(--display); }
 .record .detail { font: 500 14px/1.4 var(--ui); color: var(--on-navy-muted); text-align: right; }
 @media (max-width: 600px) { .record li { grid-template-columns: 1fr; gap: 4px; } .record .detail { text-align: left; } }
-.bidcall { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
-.bidcall button { display: inline-flex; align-items: center; gap: 14px; background: var(--brass); color: #1a1a1a; border: 0; border-radius: 40px; padding: 12px 22px 12px 14px; font: 600 16px/1 var(--ui); cursor: pointer; }
-.bidcall button:hover { background: var(--brass-bright); }
-.bidcall button i { width: 34px; height: 34px; border-radius: 50%; background: #1a1a1a; display: grid; place-items: center; }
-.bidcall button i::before { content: ""; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent var(--brass-bright); margin-left: 3px; }
-.bidcall .msg { font: 400 14px/1.5 var(--ui); color: var(--on-navy-muted); margin: 0; flex-basis: 100%; }
 
 /* What to call about */
 section.plain { padding-block: 88px; }
@@ -117,6 +111,8 @@ form input, form select { font: 400 16px/1.2 var(--ui); padding: 12px; border: 1
 form .consent { display: flex; gap: 10px; align-items: flex-start; font: 400 13px/1.45 var(--ui); color: var(--gray); }
 form .consent input { width: auto; margin-top: 3px; accent-color: var(--navy); }
 form .done { font: 500 13px/1.5 var(--ui); color: var(--brass-text); margin: 0; }
+form .disclaimer { font: 400 12px/1.5 var(--ui); color: var(--gray); margin: 0; }
+form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 footer { background: #0e1d31; color: var(--on-navy-muted); padding-block: 36px; font: 400 13px/1.7 var(--ui); }
 footer strong { color: var(--on-navy); font-weight: 600; }
@@ -164,10 +160,7 @@ footer a { color: var(--on-navy-muted); }
         <li><span class="what">Taught law</span><span class="detail">Indian River State College</span></li>
         <li><span class="what">Broker associate</span><span class="detail">Chapman Commercial Real Estate · BK3435557</span></li>
       </ul>
-      <div class="bidcall">
-        <button type="button" id="bidBtn"><i aria-hidden="true"></i>Hear KC call an auction · 0:10</button>
-        <p class="msg" id="bidMsg" hidden>Mockup: no recording yet. On the live site this plays ten seconds of KC calling a real sale, recorded with the room's consent.</p>
-      </div>
+
     </div>
   </section>
 
@@ -178,12 +171,12 @@ footer a { color: var(--on-navy-muted); }
       <ul class="calls">
         <li><b>What it's worth</b><span>A price range in writing. A broker's opinion of value, not an appraisal.</span></li>
         <li><b>Selling it</b><span>On the open market, or privately under NDA.</span></li>
-        <li><b>Auctioning it</b><span>Sold on a date you pick. 10% buyer's premium, paid by the buyer.</span></li>
+        <li><b>Auctioning it</b><span>Sold on a date you pick, with terms published before the first bid.</span></li>
         <li><b>Distress and estates</b><span>REO, receivership, loan workouts, probate and trusts.</span></li>
         <li><b>Leasing it</b><span>Landlord and tenant representation.</span></li>
         <li><b>Buying</b><span>Including replacement property for a 1031 exchange.</span></li>
       </ul>
-      <p class="where">Industrial and flex, office, retail, land, marinas and waterfront. Martin County first, plus Palm Beach, Broward and Miami-Dade. <span class="ph">CONFIRM St. Lucie</span></p>
+      <p class="where">Industrial and flex, office, retail, land, marinas and waterfront. Martin and St. Lucie counties first, plus Palm Beach, Broward and Miami-Dade.</p>
     </div>
   </section>
 
@@ -197,7 +190,6 @@ footer a { color: var(--on-navy-muted); }
             <li>You see every offer, every term and every fee in writing before you decide.</li>
             <li>If the deal isn't right for you, he'll say so and walk away with you.</li>
           </ul>
-          <p class="where"><span class="ph">CONFIRM with Chapman: matches the disclosed brokerage relationship</span></p>
         </div>
     </div>
   </section>
@@ -214,18 +206,20 @@ footer a { color: var(--on-navy-muted); }
       <div>
         <p class="eyebrow">Talk to KC</p>
         <a class="num" href="tel:+17727320206">(772) 732-0206</a>
-        <p class="small">One number. It rings KC and his team at the same time. <span class="ph">CONFIRM who it reaches</span></p>
         <p class="small">Attorneys, CPAs and lenders: send the property and the deadline.</p>
-        <p class="small">100 SW Albany Ave, Suite 300, Stuart, FL 34994 <span class="ph">CONFIRM suite</span></p>
+        <p class="small">100 SW Albany Ave, Suite PH, Stuart, FL 34994</p>
       </div>
       <form id="priceForm">
         <h3>Get a written price range</h3>
-        <label for="f-addr">Property address<input id="f-addr" type="text" autocomplete="street-address" required></label>
-        <label for="f-name">Your name<input id="f-name" type="text" autocomplete="name" required></label>
-        <label for="f-phone">Phone<input id="f-phone" type="tel" autocomplete="tel" required></label>
-        <label for="f-role">I am<select id="f-role"><option>The owner</option><option>Executor or trustee</option><option>A partner</option><option>Lender</option><option>Attorney</option><option>CPA or fiduciary</option><option>Buyer or 1031 investor</option></select></label>
-        <label class="consent"><input type="checkbox" id="f-sms"> Text me about this request. Optional. Reply STOP to opt out.</label>
+        <label for="f-addr">Property address<input id="f-addr" name="property_address" type="text" autocomplete="street-address" required></label>
+        <label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+        <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
+        <label for="f-email">Email (optional)<input id="f-email" name="email" type="email" autocomplete="email"></label>
+        <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="f-role">I am<select id="f-role" name="role"><option>The owner</option><option>Executor or trustee</option><option>A partner</option><option>Lender</option><option>Attorney</option><option>CPA or fiduciary</option><option>Buyer or 1031 investor</option></select></label>
+        <label class="consent"><input type="checkbox" id="f-sms" name="sms_consent" value="yes"> Text me about this request. Optional. Reply STOP to opt out.</label>
         <button class="btn btn-navy" type="submit">Send it to KC</button>
+        <p class="disclaimer">A written price range is a broker price opinion of value. It is not an appraisal and was not prepared by a licensed appraiser.</p>
         <p class="done" aria-live="polite" hidden></p>
       </form>
     </div>
@@ -234,19 +228,37 @@ footer a { color: var(--on-navy-muted); }
 
 <footer>
   <div class="wrap">
-    <strong>Chapman Commercial Real Estate</strong>, licensed Florida real estate brokerage. <span class="ph">PLACEHOLDER: brokerage license #</span><br>
-    Daniel Commercial is a team at Chapman Commercial Real Estate. KC Daniel, Broker Associate, BK3435557. Auctions: <span class="ph">PLACEHOLDER: AU and AB license numbers</span><br>
+    <strong>Chapman Commercial Real Estate, Inc.</strong>, licensed Florida real estate brokerage, CQ1067433. 100 SW Albany Ave, Suite PH, Stuart, FL 34994.<br>
+    Daniel Commercial is a team at Chapman Commercial Real Estate. KC Daniel, Broker Associate, BK3435557. Auctioneer, AU3602.<br>
     Price ranges are broker opinions of value, not appraisals. Nothing on this page is legal or tax advice. <a href="#">Privacy</a> · <a href="#">SMS terms</a> · <a href="#">Benefit Auctions</a>
   </div>
 </footer>
 
 <script>
-document.getElementById('bidBtn').addEventListener('click', function () { document.getElementById('bidMsg').hidden = false; });
-document.getElementById('priceForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var out = this.querySelector('.done'); out.hidden = false;
-  out.textContent = 'Preview only, nothing was sent. On launch this goes to KC’s pipeline in GoHighLevel with an instant email reply. Call (772) 732-0206 in the meantime.';
-});
+// Leads go to /api/lead (Vercel Function), which forwards them to GoHighLevel.
+(function () {
+  var form = document.getElementById('priceForm');
+  var out = form.querySelector('.done');
+  var PHONE = '(772) 732-0206';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = { form: 'Price range request', page: location.pathname };
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    data.sms_consent = form.querySelector('#f-sms').checked;
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; out.hidden = false; out.textContent = 'Sending\u2026';
+    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function () {
+        form.innerHTML = '<h3>Received.</h3><p class="done">Thanks. KC\u2019s office has your request and will reach you at the number you gave. For anything urgent, call ' + PHONE + '.</p>';
+        if (window.gtag) gtag('event', 'generate_lead', { form_name: 'price_range' });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        out.textContent = 'That didn\u2019t go through. Please call ' + PHONE + '.';
+      });
+  });
+})();
 </script>
 </body>
 </html>

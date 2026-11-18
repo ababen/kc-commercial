@@ -1,6 +1,6 @@
 # DanielCommercial.com lander — launch plan
 
-As of 2026-11-18. Covers the lander at `/lander/` (source: `concepts/lander.html`).
+As of 2026-11-18. Covers the lander, now the homepage at `/` (source: `concepts/lander.html`).
 
 ## Decisions made (Nov 18)
 
@@ -62,5 +62,5 @@ Steps:
 ## 4. Before the domain goes live
 
 - Set `NOINDEX = False` in `site/build.py` and drop the lander's `noindex` meta (production only).
-- Decide whether the lander replaces the current homepage or stays at `/lander/`.
+- Done Nov 18: the lander is the homepage (`/`); `/lander/` redirects to `/`.
 - The existing site (`site/build.py`) still uses the old "Daniel Real Estate" name and 295 Florida Street address; rebrand it or retire it before the domain points here.

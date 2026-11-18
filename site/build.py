@@ -565,7 +565,7 @@ def benefit():
 
 
 PAGES = {
-    "index.html": home, "listings/index.html": listings_index, "sell/index.html": sell, "lease/index.html": lease,
+    "listings/index.html": listings_index, "sell/index.html": sell, "lease/index.html": lease,
     "investors/index.html": investors, "distressed/index.html": distressed,
     "closed-transactions/index.html": closed, "partners/index.html": partners, "about/index.html": about,
     "contact/index.html": contact, "privacy/index.html": privacy, "auctions/index.html": auctions,
@@ -580,13 +580,11 @@ def main():
     shutil.copy(DS, DIST / "assets" / "components.css")
     for f in ("site.css", "site.js"):
         shutil.copy(ROOT / "assets" / f, DIST / "assets" / f)
-    # Temporary one-page lander (source: concepts/lander.html), served at /lander/
+    # Homepage: the one-page lander (source: concepts/lander.html). /lander/ redirects here (vercel.json).
     lander = ROOT.parent / "concepts" / "lander.html"
-    if lander.exists():
-        (DIST / "lander").mkdir()
-        shutil.copy(lander, DIST / "lander" / "index.html")
-        for asset in ("aerial-commerce-ave.jpg", "kc-daniel.jpg"):
-            shutil.copy(lander.parent / asset, DIST / "lander" / asset)
+    shutil.copy(lander, DIST / "index.html")
+    for asset in ("kc-daniel.jpg",):
+        shutil.copy(lander.parent / asset, DIST / asset)
     out = dict(PAGES)
     for l in LISTINGS:
         out[f"listings/{l['slug']}/index.html"] = lambda l=l: listing_detail(l)
@@ -594,7 +592,7 @@ def main():
         p = DIST / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(fn(), encoding="utf-8")
-    urls = sorted("/" + r[: -len("index.html")] for r in out)
+    urls = sorted(["/"] + ["/" + r[: -len("index.html")] for r in out])
     (DIST / "sitemap.txt").write_text("\n".join(urls) + "\n")
     (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX else "User-agent: *\nAllow: /\n")
     print(f"Built {len(out)} pages into {DIST}")

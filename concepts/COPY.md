@@ -76,21 +76,17 @@ No Stuart competitor writes to either (Nov 18 audit: 11 sites, all "full service
 7. SMS consent — separate, unchecked checkbox on every form.
 8. Buyer's premium — 10% disclosed wherever auctions appear. KC to confirm wording.
 
-## Combined lander (`lander.html`, served at `/lander/` on the Vercel preview)
+## Lander (`lander.html`, served at `/lander/`), simplified Nov 18
 
-One idea per concept, one visual system (Concept C's letterhead type and palette):
-- From C: "Reading as" opener. Roles: Owner, Executor, Business partner, Lender, Attorney or CPA, Investor or 1031. The main button changes per role.
-- From A: "It has to close by [date]" planner on a navy band.
-- From B: the listing from the air, with the Florida DOR parcel outline.
+Goal: as simple as possible, built on KC's authority.
 
-New copy:
-- H1 (SEO): Commercial real estate, auctions and 1031 purchases · Stuart, Florida
-- Owner: You want to know what your building is worth and the best way to sell it. I'll put a price range and a recommendation in writing before you sign anything with me.
-- Investor: If you're in a 1031 exchange, your clock started the day the sale closed. Tell me what you need to buy, and I'll search inside your 45 days, listed and off-market.
-- What KC handles: Price it · Sell it · Auction it · Work it out · Lease it · Buy it.
-- Price it: What your property is worth, in writing. A broker's opinion of value, not an appraisal.
-- 1031 clock: IRS day-45 identification and day-180 closing deadlines (or the tax return due date, if earlier). Not tax advice; QI and CPA run the exchange.
+- H1: Attorneys, banks and estates call KC Daniel when commercial property has to sell. (Source: KC's own words on where deals come from: "probate, attorneys, banks.")
+- Lead: He's sold commercial property on the Treasure Coast for [17+ CONFIRM] years. When the calendar matters, he can sell it on a date, at auction.
+- Subline: On your side of the table. Every time.
+- CTAs: Call KC · (772) 362-3788 · Get a written price range
+- The record (h2): Earned at the auction podium and in the hearing room. Then: Florida State Bid Calling Champion, second-generation auctioneer, board member FAA, former Special Magistrate, J.D. Nova Southeastern, taught law at IRSC, broker associate Chapman (BK3435557). One button: Hear KC call an auction (mockup until recorded).
+- Call KC about: what it's worth (broker's opinion of value, not an appraisal) · selling · auctioning (10% buyer's premium, paid by the buyer) · distress and estates · leasing · buying, including 1031 replacement property.
+- How he works: the four client-first lines, in third person.
+- Now listed: 2201 SE Commerce Ave. Contact: phone, one short form.
 
-Added compliance flags:
-- Florida broker price opinion disclosure wording, and whether the price range is free (brief says free).
-- 1031 copy: KC finds and closes property only; no tax advice.
+Removed for simplicity: role selector, deadline planner, 1031 clock, aerial, FAQ, partner section, multiple forms. They remain in the three concept pages.

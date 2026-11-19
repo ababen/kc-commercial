@@ -4,5 +4,17 @@
   "installCommand": "",
   "buildCommand": "python3 site/build.py",
   "outputDirectory": "site/dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/lander",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/lander/",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }

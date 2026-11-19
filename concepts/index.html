@@ -1,0 +1,177 @@
+<title>Daniel Commercial Concepts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Layout: a studio review sheet. Three concepts stacked, each a screenshot on one side and its spec on the other. */
+:root {
+  --bg: #f1f2ef;
+  --card: #ffffff;
+  --fg: #1c2127;
+  --muted: #5c6670;
+  --rule: #d9dcd6;
+  --navy: #1f3a5f;
+  --brass: #8a6618;
+  --display: "Bricolage Grotesque", "Hanken Grotesk", Arial, sans-serif;
+  --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #14181d; --card: #1c2229; --fg: #e8ebee; --muted: #9aa4ae; --rule: #2e3740; --navy: #9db8dc; --brass: #d4a845; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #14181d; --card: #1c2229; --fg: #e8ebee; --muted: #9aa4ae; --rule: #2e3740; --navy: #9db8dc; --brass: #d4a845; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--body); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 56px 72px; }
+.top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; border-bottom: 1px solid var(--rule); padding-bottom: 32px; margin-bottom: 40px; }
+@media (max-width: 800px) { .top { grid-template-columns: 1fr; gap: 16px; } }
+.kicker { font: 600 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin: 0 0 14px; }
+h1 { font: 700 clamp(34px, 5vw, 60px)/1.02 var(--display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.top p { margin: 0; color: var(--muted); max-width: 46ch; }
+.concepts { display: grid; gap: 28px; }
+.concept { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; color: inherit; text-decoration: none; }
+.concept:hover .shot img { transform: scale(1.015); }
+.concept:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+@media (max-width: 860px) { .concept { grid-template-columns: 1fr; } }
+.shot { background: var(--rule); overflow: hidden; aspect-ratio: 1280 / 860; max-width: 100%; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s ease; }
+@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } }
+.spec { padding: 28px 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.spec .letter { font: 600 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.spec h2 { font: 700 30px/1.05 var(--display); margin: 0; letter-spacing: -.01em; }
+.spec .line { margin: 0; font-size: 17px; }
+.spec dl { margin: 0; display: grid; grid-template-columns: 92px 1fr; gap: 8px 14px; font-size: 14px; }
+.spec dt { color: var(--muted); }
+.spec dd { margin: 0; min-width: 0; }
+.sw { display: flex; gap: 6px; flex-wrap: wrap; }
+.sw i { width: 22px; height: 22px; border-radius: 2px; border: 1px solid var(--rule); display: inline-block; }
+.open { margin-top: auto; font: 600 15px/1 var(--body); color: var(--navy); padding-top: 8px; }
+.added { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 6px; font-size: 14px; }
+.added div { display: grid; grid-template-columns: 74px 1fr; gap: 10px; }
+.chip { font: 600 10px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 4px 6px; border-radius: 2px; align-self: start; text-align: center; margin-top: 2px; }
+.chip.work { background: var(--navy); color: var(--card); }
+.chip.mock { border: 1px dashed var(--brass); color: var(--brass); }
+.pick { display: inline-block; font: 600 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--card); background: var(--brass); padding: 5px 8px; border-radius: 2px; margin-left: 8px; vertical-align: 3px; }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--rule); }
+@media (max-width: 800px) { .notes { grid-template-columns: 1fr; } }
+.notes h3 { font: 700 20px/1.2 var(--display); margin: 0 0 12px; }
+.notes ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.notes li { margin-bottom: 6px; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="kicker">DanielCommercial.com · homepage concepts · Nov 18, 2026</p>
+      <h1>Three ways to show KC Daniel to an owner with a deadline</h1>
+    </div>
+    <p>Each concept is a working homepage built from brief v2 and the Stuart competitor audit. Real facts only; anything unconfirmed is marked in gold. Working pieces run now; mockups show where footage KC hasn't shot yet will go. Click a concept to open it.</p>
+  </header>
+
+  <div class="concepts">
+    <a class="concept" href="lander.html" style="border-color:var(--brass)">
+      <div class="shot"><img src="thumb-lander.jpg" alt="Simplified lander: headline 'Attorneys and banks call KC.' beside a portrait placeholder."></div>
+      <div class="spec">
+        <span class="letter">Temporary one-page lander <span class="pick">Simplified</span></span>
+        <h2>KC's authority, on one page</h2>
+        <p class="line">One headline, his record, what to call him about, one phone number.</p>
+        <dl>
+          <dt>Hero</dt><dd>Who calls him (attorneys, banks, estates, in KC's own words) and a real photo of him at the podium</dd>
+          <dt>Proof</dt><dd>The record: Bid Calling Champion, second-generation auctioneer, FAA board, former Special Magistrate, J.D., law instructor, broker associate</dd>
+          <dt>Covers</dt><dd>Pricing, selling, auctions, distress and estates, leasing, buying and 1031</dd>
+          <dt>Actions</dt><dd>Call KC, or one short price-range form</dd>
+        </dl>
+        <div class="added">
+          <div><span class="chip mock">Mockup</span><span>"Hear KC call an auction" until the recording exists</span></div>
+        </div>
+        <span class="open">Open the lander →</span>
+      </div>
+    </a>
+
+    <a class="concept" href="a-closing-date.html">
+      <div class="shot"><img src="thumb-a-closing-date.jpg" alt="Concept A homepage: the headline 'It has to close by March 3, 2027' over four timeline lanes on navy."></div>
+      <div class="spec">
+        <span class="letter">Concept A</span>
+        <h2>The Closing Date</h2>
+        <p class="line">A site built around the date the owner has to close by.</p>
+        <dl>
+          <dt>Signature</dt><dd>Change the date in the headline; list, auction, workout and lease redraw against it.</dd>
+          <dt>Type</dt><dd>Libre Caslon Display, IBM Plex Sans, Plex Mono</dd>
+          <dt>Palette</dt><dd class="sw"><i style="background:#13263f"></i><i style="background:#1f3a5f"></i><i style="background:#b58a2c"></i><i style="background:#e0644f"></i><i style="background:#eef1f4"></i></dd>
+          <dt>Best for</dt><dd>Executors and partners on a clock</dd>
+        </dl>
+        <div class="added">
+          <div><span class="chip work">Working</span><span>"Email me this plan" under the planner</span></div>
+          <div><span class="chip work">Working</span><span>Cost-of-waiting calculator: holding costs per month, per exit</span></div>
+          <div><span class="chip mock">Mockup</span><span>KC's 75-second explainer video, with a shot list</span></div>
+        </div>
+        <span class="open">Open concept A →</span>
+      </div>
+    </a>
+
+    <a class="concept" href="b-plat.html">
+      <div class="shot"><img src="thumb-b-plat.jpg" alt="Concept B homepage: an expanded uppercase headline beside a survey title block, over a line map of Martin County."></div>
+      <div class="spec">
+        <span class="letter">Concept B</span>
+        <h2>The Plat</h2>
+        <p class="line">KC's market drawn the way a surveyor would draw it.</p>
+        <dl>
+          <dt>Signature</dt><dd>A schematic plat of the St. Lucie River, US-1 and Kanner Hwy that draws itself on load, with KC's office and listing pinned.</dd>
+          <dt>Type</dt><dd>Archivo Expanded, Newsreader</dd>
+          <dt>Palette</dt><dd class="sw"><i style="background:#e8ebe6"></i><i style="background:#1f3a5f"></i><i style="background:#b58a2c"></i><i style="background:#2b2f33"></i><i style="background:#6f7f6a"></i></dd>
+          <dt>Best for</dt><dd>Google discovery and county pages</dd>
+        </dl>
+        <div class="added">
+          <div><span class="chip work">Working</span><span>Real parcel outline from Florida's 2025 state parcel data, drawn on scroll</span></div>
+          <div><span class="chip mock">Mockup</span><span>USGS aerial standing in for a commissioned drone still</span></div>
+        </div>
+        <span class="open">Open concept B →</span>
+      </div>
+    </a>
+
+    <a class="concept" href="c-letter.html">
+      <div class="shot"><img src="thumb-c-letter.jpg" alt="Concept C homepage: a letter on letterhead opening 'Dear executor,' with a Reading as selector above it."></div>
+      <div class="spec">
+        <span class="letter">Concept C <span class="pick">My pick</span></span>
+        <h2>The Letter</h2>
+        <p class="line">The homepage is a letter from KC, addressed to the reader's own situation.</p>
+        <dl>
+          <dt>Signature</dt><dd>"Reading as" rewrites the greeting and opening for executors, partners, lenders, attorneys and buyers. Attorneys can forward a link such as c-letter.html#executor.</dd>
+          <dt>Type</dt><dd>Gloock, Literata, Work Sans</dd>
+          <dt>Palette</dt><dd class="sw"><i style="background:#fbfaf7"></i><i style="background:#1f3a5f"></i><i style="background:#b58a2c"></i><i style="background:#8a8378"></i></dd>
+          <dt>Best for</dt><dd>Referral authority and the client-first message</dd>
+        </dl>
+        <div class="added">
+          <div><span class="chip work">Working</span><span>Bid-call player and per-role greetings switch with "Reading as"</span></div>
+          <div><span class="chip mock">Mockup</span><span>Recording of KC's bid call; 20-second video greeting per role</span></div>
+          <div><span class="chip mock">Mockup</span><span>Sample of the written price range and recommendation</span></div>
+        </div>
+        <span class="open">Open concept C →</span>
+      </div>
+    </a>
+  </div>
+
+  <section class="notes">
+    <div>
+      <h3>Before any of these launch</h3>
+      <ul>
+        <li>Chapman approves "Daniel Commercial" as the team name. Its name already sits in every header at equal size.</li>
+        <li>Auctioneer (AU) and auction business (AB) license numbers go wherever auctions are advertised.</li>
+        <li>Suite number; St. Lucie coverage.</li>
+        <li>Client-first lines checked against the disclosed brokerage relationship.</li>
+        <li>J.D. and Special Magistrate shown as credentials only. If KC is an active Florida Bar member, ethics counsel confirms the site doesn't advertise legal services.</li>
+        <li>2201 SE Commerce Ave acreage and price.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Still missing</h3>
+      <ul>
+        <li>Real photos: KC calling an auction, the listing, the office. No stock or AI images will be used.</li>
+        <li>KC's own voice (a call or an email) to rewrite concept C's letter.</li>
+        <li>Typical days to close per exit, for concept A's planner.</li>
+        <li>Auction results 2024–2026 and three approved case studies.</li>
+        <li>Who the multi-ring line reaches, so the call button can say what happens.</li>
+        <li>To shoot: KC calling a live auction (releases from anyone identifiable), a drone pass of Commerce Ave (FAA Part 107 pilot), the 75-second explainer, five 20-second greetings.</li>
+        <li>Confirm the outlined parcel (38-38-41-002-108-00000-3, 7.82 ac) is KC's listing.</li>
+      </ul>
+    </div>
+  </section>
+</div>

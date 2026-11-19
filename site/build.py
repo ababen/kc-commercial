@@ -13,8 +13,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 DS = ROOT.parent / "design-system" / "components" / "bundle.css"
 
-PHONE = "(772) 362-3788"
-PHONE_TEL = "+17723623788"
+PHONE = "(772) 732-0206"
+PHONE_TEL = "+17727320206"
 ADDRESS = "295 Florida Street, Penthouse, Stuart, FL 34994"
 LICENSE = "Florida real estate broker license BK3435557"
 # Leave True until KC approves the copy and the domain is live.
@@ -134,7 +134,7 @@ def hero_form():
 
 PROOF = [
     ("17+ years", "in commercial and residential transactions"),
-    ("2nd generation", "auctioneer; past Florida State Bid Calling Champion"),
+    ("2nd generation", "auctioneer; 2010 Florida State Bid Calling Champion"),
     ("Board member", "Florida Auctioneers Association"),
     ("J.D.", "Nova Southeastern; former Special Magistrate"),
 ]
@@ -287,7 +287,7 @@ def home():
   <div class="headshot"><div class="photo-pending">Photo of KC Daniel</div></div>
   <div class="stack">
     {section_header("Broker, auctioneer, J.D.", "Meet KC Daniel", None, "md")}
-    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He is a second-generation auctioneer, a past Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association.</p>
+    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He is a second-generation auctioneer, a 2010 Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association.</p>
     <p>He has served as a Special Magistrate and taught law at Indian River State College. That background shows up in the contract, not in a sales pitch.</p></div>
     <p>{btn("Read KC's background", "/about/", "secondary")}</p>
   </div>
@@ -487,7 +487,7 @@ def about():
 <section class="section"><div class="wrap split">
   <div class="prose">
     <p>Karlin "KC" Daniel has more than 17 years of experience in commercial and residential transactions. He founded Daniel Real Estate and Marketing LLC and Associate Auctions, and is a broker affiliated with Chapman Commercial Real Estate in Stuart.</p>
-    <p>He is a second-generation auctioneer and a past Florida State Bid Calling Champion. He serves on the board of the Florida Auctioneers Association.</p>
+    <p>He is a second-generation auctioneer and a 2010 Florida State Bid Calling Champion. He serves on the board of the Florida Auctioneers Association.</p>
     <p>KC has served as a Special Magistrate, taught law at Indian River State College, and advised estate planning councils and nonprofit boards. His work centers on asset recovery, distressed property workouts and government relations.</p>
     <h2>Credentials</h2>
     <ul>
@@ -546,9 +546,9 @@ def auctions():
 
 def benefit():
     return page("/benefit-auctions/", "Benefit auctioneer for galas and fundraisers",
-        "Book KC Daniel, a past Florida State Bid Calling Champion, to run the live auction at your gala or fundraiser.",
+        "Book KC Daniel, a 2010 Florida State Bid Calling Champion, to run the live auction at your gala or fundraiser.",
         f"""<section class="hero"><div class="wrap">
-  {section_header("Book KC for your gala.", "Benefit auctions", "A past Florida State Bid Calling Champion to run your live auction and paddle raise.", "lg", brass=True)}
+  {section_header("Book KC for your gala.", "Benefit auctions", "A 2010 Florida State Bid Calling Champion to run your live auction and paddle raise.", "lg", brass=True)}
 </div></section>
 <section class="section"><div class="wrap split">
   <div class="prose">
@@ -565,7 +565,7 @@ def benefit():
 
 
 PAGES = {
-    "index.html": home, "listings/index.html": listings_index, "sell/index.html": sell, "lease/index.html": lease,
+    "listings/index.html": listings_index, "sell/index.html": sell, "lease/index.html": lease,
     "investors/index.html": investors, "distressed/index.html": distressed,
     "closed-transactions/index.html": closed, "partners/index.html": partners, "about/index.html": about,
     "contact/index.html": contact, "privacy/index.html": privacy, "auctions/index.html": auctions,
@@ -580,6 +580,11 @@ def main():
     shutil.copy(DS, DIST / "assets" / "components.css")
     for f in ("site.css", "site.js"):
         shutil.copy(ROOT / "assets" / f, DIST / "assets" / f)
+    # Homepage: the one-page lander (source: concepts/lander.html). /lander/ redirects here (vercel.json).
+    lander = ROOT.parent / "concepts" / "lander.html"
+    shutil.copy(lander, DIST / "index.html")
+    for asset in ("kc-daniel.jpg",):
+        shutil.copy(lander.parent / asset, DIST / asset)
     out = dict(PAGES)
     for l in LISTINGS:
         out[f"listings/{l['slug']}/index.html"] = lambda l=l: listing_detail(l)
@@ -587,7 +592,7 @@ def main():
         p = DIST / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(fn(), encoding="utf-8")
-    urls = sorted("/" + r[: -len("index.html")] for r in out)
+    urls = sorted(["/"] + ["/" + r[: -len("index.html")] for r in out])
     (DIST / "sitemap.txt").write_text("\n".join(urls) + "\n")
     (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX else "User-agent: *\nAllow: /\n")
     print(f"Built {len(out)} pages into {DIST}")

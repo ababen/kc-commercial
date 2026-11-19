@@ -1,7 +1,7 @@
 // Daniel Real Estate — form handling and mobile nav. No dependencies.
-// Set FORM_ENDPOINT to the GoHighLevel inbound webhook before launch.
-// Until it is set, forms do not pretend to send: they tell the visitor to call.
-window.DRE_CONFIG = window.DRE_CONFIG || { FORM_ENDPOINT: "", PHONE: "(772) 362-3788" };
+// Forms post to /api/lead (Vercel Function), which forwards to the GoHighLevel webhook in GHL_WEBHOOK_URL.
+// If the endpoint is unreachable or not configured, the form tells the visitor to call.
+window.DRE_CONFIG = window.DRE_CONFIG || { FORM_ENDPOINT: "/api/lead/", PHONE: "(772) 732-0206" };
 
 (function () {
   var cfg = window.DRE_CONFIG;

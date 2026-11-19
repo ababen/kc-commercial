@@ -2,135 +2,263 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commercial real estate on the Treasure Coast | Daniel Real Estate</title>
-<meta name="description" content="Daniel Real Estate lists, auctions and works out commercial property in Martin, St. Lucie and Palm Beach counties. Broker, auctioneer, J.D.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KC Daniel | Commercial Real Estate Broker &amp; Auctioneer, Stuart FL | Chapman Commercial Real Estate</title>
+<meta name="description" content="KC Daniel prices, sells, auctions and leases commercial property on the Treasure Coast. Florida State Bid Calling Champion, J.D., former Special Magistrate. Broker associate, Chapman Commercial Real Estate, Stuart, FL.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/assets/components.css">
-<link rel="stylesheet" href="/assets/site.css">
-<script defer src="/_vercel/insights/script.js"></script></head>
-<body class="dre">
-<a class="skip" href="#main">Skip to content</a>
-<header class="dre-header">
-  <div class="dre-header__inner">
-    <a class="dre-header__mark" href="/"><b>Daniel Real Estate</b><span>Real Estate · Auctions</span></a>
-    <nav class="dre-header__doors" aria-label="Primary"><a class="dre-header__door dre-header__door--active" href="/" aria-current="page">Brokerage</a><a class="dre-header__door" href="/auctions/">Auctions</a><a class="dre-header__door" href="/benefit-auctions/">Benefit auctions</a></nav>
-    <div class="dre-header__spacer"></div>
-    <a class="dre-header__phone" href="tel:+17723623788">(772) 362-3788</a>
-    <a class="dre-btn dre-btn--primary dre-btn--sm" href="/sell/#valuation">Get a valuation</a>
-    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-sheet">Menu</button>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Work+Sans:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":"KC Daniel, Daniel Commercial","parentOrganization":{"@type":"RealEstateAgent","name":"Chapman Commercial Real Estate"},"address":{"@type":"PostalAddress","streetAddress":"100 SW Albany Ave, Suite PH","addressLocality":"Stuart","addressRegion":"FL","postalCode":"34994","addressCountry":"US"},"telephone":"+1-772-732-0206","areaServed":["Martin County, FL","St. Lucie County, FL","Palm Beach County, FL","Broward County, FL","Miami-Dade County, FL"]}
+</script>
+<style>
+/* Layout: one headline, one photo, the record, one list, one phone number. Letterhead white with a single navy band for the record. */
+:root {
+  --sheet: #fbfaf7;
+  --navy: #1f3a5f;
+  --navy-deep: #142a45;
+  --navy-line: #34527a;
+  --ink: #22262c;
+  --gray: #6a645b;
+  --rule: #ddd8cf;
+  --brass: #b58a2c;
+  --brass-text: #85631a;
+  --brass-bright: #e0b85a;
+  --on-navy: #eef1f5;
+  --on-navy-muted: #a9b6c6;
+  --display: "Gloock", Georgia, serif;
+  --serif: "Literata", Georgia, serif;
+  --ui: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--sheet); color: var(--ink); font: 400 18px/1.65 var(--serif); }
+a { color: var(--navy); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.ph { font: 500 12px/1.4 var(--ui); font-style: normal; color: var(--brass-text); background: rgba(181,138,44,.1); border: 1px dashed rgba(181,138,44,.6); padding: 2px 6px; border-radius: 2px; }
+.band .ph { color: var(--brass-bright); background: rgba(181,138,44,.14); border-color: rgba(224,184,90,.55); }
+.eyebrow { font: 600 12px/1.2 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--brass-text); margin: 0 0 18px; }
+.band .eyebrow { color: var(--brass-bright); }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 16px/1 var(--ui); padding: 16px 20px; border-radius: 2px; text-decoration: none; border: 1.5px solid var(--navy); color: var(--navy); background: transparent; cursor: pointer; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-deep); }
+
+header.site { border-bottom: 1px solid var(--brass); }
+header.site .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 16px; }
+.mark { font: 400 18px/1.15 var(--display); color: var(--navy); margin: 0; }
+.mark span { display: block; }
+.head-phone { font: 600 16px/1 var(--ui); color: var(--ink); text-decoration: none; white-space: nowrap; }
+
+/* Hero */
+.hero { padding-block: 64px 80px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+@media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .hero { padding-block: 40px 56px; } }
+h1 { font: 400 clamp(56px, 8vw, 108px)/.98 var(--display); color: var(--navy); margin: 0 0 26px; letter-spacing: -.015em; text-wrap: balance; }
+.lead { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.55; margin: 0 0 12px; max-width: 34em; }
+.side { font: 400 italic 19px/1.4 var(--serif); color: var(--gray); margin: 0 0 32px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.portrait { margin: 0; aspect-ratio: 4 / 5; max-width: 100%; background: #2e2f31; border-bottom: 4px solid var(--brass); overflow: hidden; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+/* The record */
+.band { background: var(--navy-deep); color: var(--on-navy); padding-block: 88px; }
+.record-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 36px; }
+@media (max-width: 880px) { .record-head { grid-template-columns: 1fr; gap: 16px; } }
+.record-head h2 { font: 400 clamp(34px, 4.4vw, 56px)/1.05 var(--display); margin: 0; color: var(--on-navy); }
+.record-head p { margin: 0; font: 400 italic clamp(20px, 2vw, 25px)/1.4 var(--serif); color: var(--on-navy-muted); }
+.record { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--brass); }
+.record li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--navy-line); }
+.record .what { font: 400 clamp(24px, 2.9vw, 36px)/1.15 var(--display); }
+.record .detail { font: 500 14px/1.4 var(--ui); color: var(--on-navy-muted); text-align: right; }
+@media (max-width: 600px) { .record li { grid-template-columns: 1fr; gap: 4px; } .record .detail { text-align: left; } }
+
+/* What to call about */
+section.plain { padding-block: 88px; }
+h2.plain-h { font: 400 clamp(32px, 4vw, 48px)/1.08 var(--display); color: var(--navy); margin: 0 0 30px; }
+.calls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; border-top: 2px solid var(--navy); }
+.calls li { padding-block: 18px; border-bottom: 1px solid var(--rule); }
+.calls b { display: block; font: 400 24px/1.2 var(--display); color: var(--navy); margin-bottom: 4px; }
+.calls span { font-size: 16px; color: var(--gray); }
+@media (max-width: 760px) { .calls { grid-template-columns: 1fr; } }
+.where { margin: 22px 0 0; font: 400 15px/1.6 var(--ui); color: var(--gray); }
+
+.promise { padding-top: 0; }
+.promise-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; }
+@media (max-width: 860px) { .promise-grid { grid-template-columns: 1fr; gap: 18px; } }
+.promise ul { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 2px solid var(--brass); }
+.promise li { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.4; margin-bottom: 16px; }
+
+.listing { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-block: 22px; font: 500 16px/1.5 var(--ui); }
+.listing strong { font: 400 24px/1.2 var(--display); color: var(--navy); display: block; }
+
+/* Contact */
+.contact { background: #f2efe8; padding-block: 88px; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+@media (max-width: 880px) { .contact-grid { grid-template-columns: 1fr; gap: 36px; } }
+.num { display: inline-block; white-space: nowrap; font: 400 clamp(40px, 5.6vw, 72px)/1 var(--display); color: var(--navy); text-decoration: none; margin: 4px 0 16px; }
+.num:hover { color: var(--brass-text); }
+.contact p { margin: 0 0 10px; }
+.contact .small { font: 400 15px/1.6 var(--ui); color: var(--gray); }
+form { background: #fff; border: 1px solid var(--rule); padding: 28px; display: grid; gap: 14px; }
+@media (max-width: 520px) { form { padding: 20px; } }
+form h3 { font: 400 26px/1.15 var(--display); color: var(--navy); margin: 0; }
+form label { display: grid; gap: 6px; font: 500 13px/1.2 var(--ui); color: var(--gray); }
+form input, form select { font: 400 16px/1.2 var(--ui); padding: 12px; border: 1px solid #cfc9be; border-radius: 2px; background: #fff; color: var(--ink); width: 100%; min-width: 0; }
+form .consent { display: flex; gap: 10px; align-items: flex-start; font: 400 13px/1.45 var(--ui); color: var(--gray); }
+form .consent input { width: auto; margin-top: 3px; accent-color: var(--navy); }
+form .done { font: 500 13px/1.5 var(--ui); color: var(--brass-text); margin: 0; }
+form .disclaimer { font: 400 12px/1.5 var(--ui); color: var(--gray); margin: 0; }
+form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+footer { background: #0e1d31; color: var(--on-navy-muted); padding-block: 36px; font: 400 13px/1.7 var(--ui); }
+footer strong { color: var(--on-navy); font-weight: 600; }
+footer a { color: var(--on-navy-muted); }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <p class="mark"><span>Daniel Commercial</span><span>Chapman Commercial Real Estate</span></p>
+    <a class="head-phone" href="tel:+17727320206">(772) 732-0206</a>
   </div>
 </header>
-<div class="nav-sheet" id="nav-sheet" hidden><ul><li><a href="/">Brokerage</a></li><li><a href="/auctions/">Auctions</a></li><li><a href="/benefit-auctions/">Benefit auctions</a></li><li><a href="/listings/">Listings</a></li><li><a href="/sell/">Sell</a></li><li><a href="/lease/">Lease</a></li><li><a href="/investors/">Investors</a></li><li><a href="/distressed/">Distressed and transition</a></li><li><a href="/closed-transactions/">Closed transactions</a></li><li><a href="/partners/">For attorneys, CPAs and banks</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="tel:+17723623788">Call (772) 362-3788</a></li></ul></div>
-<nav class="subnav" aria-label="Brokerage"><ul><li><a href="/listings/">Listings</a></li><li><a href="/sell/">Sell</a></li><li><a href="/lease/">Lease</a></li><li><a href="/investors/">Investors</a></li><li><a href="/about/">About KC</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
-<main id="main">
-<section class="hero"><div class="wrap hero__grid">
-  <div>
-    <header class="dre-sh"><p class="dre-sh__eyebrow dre-sh__eyebrow--brass">Stuart, Florida · Treasure Coast</p><h1 class="dre-sh__title dre-sh__title--xl">Sell your commercial property the right way, on your timeline.</h1><p class="dre-sh__lead">List it, auction it or work it out. One broker who can run the sale and read the contract.</p></header>
-    <ul class="checks">
-      <li>Written price range and recommended exit</li>
-      <li>Office, industrial, flex, retail, specialty and land</li>
-      <li>Martin, St. Lucie and Palm Beach counties</li>
-    </ul>
-    <p class="hero__alt">Buying or leasing? <a href="/listings/">See listings</a> or <a href="/investors/">get deal sheets</a>.</p>
-  </div>
-  <form class="dre-form hero-form" data-inquiry novalidate>
-  <h2 class="dre-form__title">What is your property worth?</h2>
-  <p class="hero-form__sub">Get a price range and the best way to sell, in writing.</p>
-  <input type="hidden" name="interest" value="seller-hero"><input type="hidden" name="role" value="Property owner">
-  <div class="dre-field"><label for="hf-property">Property address</label><input id="hf-property" name="property" type="text" autocomplete="street-address"></div>
-  <div class="dre-form__row dre-form__row--2">
-    <div class="dre-field"><label for="hf-name">Name</label><input id="hf-name" name="name" type="text" autocomplete="name"></div>
-    <div class="dre-field"><label for="hf-phone">Phone</label><input id="hf-phone" name="phone" type="tel" autocomplete="tel"></div>
-  </div>
-  <div class="dre-field"><label for="hf-email">Email</label><input id="hf-email" name="email" type="email" autocomplete="email"></div>
-  <div><button class="dre-btn dre-btn--primary hero-form__btn" type="submit">Get my valuation</button></div>
-  <p data-form-status role="status"></p>
-  <p class="trust">KC calls within one business day. No obligation, no listing agreement.</p>
-  <p class="dre-form__consent">By submitting you agree to receive property updates by email and SMS. Unsubscribe any time.</p>
-</form>
-</div></section>
-<section class="proof" aria-label="KC Daniel credentials"><div class="wrap"><ul><li><strong>17+ years</strong><span>in commercial and residential transactions</span></li><li><strong>2nd generation</strong><span>auctioneer; past Florida State Bid Calling Champion</span></li><li><strong>Board member</strong><span>Florida Auctioneers Association</span></li><li><strong>J.D.</strong><span>Nova Southeastern; former Special Magistrate</span></li></ul></div></section>
 
-<section class="section"><div class="wrap stack">
-  <header class="dre-sh"><p class="dre-sh__eyebrow">How we sell</p><h2 class="dre-sh__title dre-sh__title--md">Three ways to sell. One recommendation.</h2><p class="dre-sh__lead">We recommend the exit that fits your deadline, not the one that pays us best.</p></header>
-  <div class="grid grid--3">
-    <div class="panel"><span class="panel__num">01</span><h3>List it</h3><p>Marketed to buyers and cooperating brokers on the open market. Right when time is on your side.</p></div>
-    <div class="panel"><span class="panel__num">02</span><h3>Auction it</h3><p>Sold on a date you pick, with terms published before the first bid. Right for estates, partnerships and deadlines.</p></div>
-    <div class="panel"><span class="panel__num">03</span><h3>Work it out</h3><p>REO, receivership, non-performing loans and distressed property, handled for lenders and fiduciaries.</p></div>
-  </div>
-  <p><a class="dre-btn dre-btn--primary" href="/sell/#valuation">Get my valuation</a></p>
-</div></section>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Commercial real estate · Stuart, Florida</p>
+        <h1>Attorneys and banks call KC.</h1>
+        <p class="lead">When Treasure Coast commercial property has to sell, they send their clients to KC Daniel. 17+ years in, he can list it, or sell it on a date at auction.</p>
+        <p class="side">On your side of the table. Every time.</p>
+        <div class="ctas">
+          <a class="btn btn-navy" href="tel:+17727320206">Call KC · (772) 732-0206</a>
+          <a class="btn" href="#contact">Get a written price range</a>
+        </div>
+      </div>
+      <figure class="portrait"><img src="kc-daniel.jpg" alt="KC Daniel, broker associate with Chapman Commercial Real Estate" width="960" height="1200"></figure>
+    </div>
+  </section>
 
-<section class="section"><div class="wrap split split--about">
-  <div class="headshot"><div class="photo-pending">Photo of KC Daniel</div></div>
-  <div class="stack">
-    <header class="dre-sh"><p class="dre-sh__eyebrow">Meet KC Daniel</p><h2 class="dre-sh__title dre-sh__title--md">Broker, auctioneer, J.D.</h2></header>
-    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He is a second-generation auctioneer, a past Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association.</p>
-    <p>He has served as a Special Magistrate and taught law at Indian River State College. That background shows up in the contract, not in a sales pitch.</p></div>
-    <p><a class="dre-btn dre-btn--secondary" href="/about/">Read KC&#x27;s background</a></p>
-  </div>
-</div></section>
+  <section class="band" id="record">
+    <div class="wrap">
+      <div class="record-head">
+        <div><p class="eyebrow">The record</p><h2>Earned at the auction podium and in the hearing room.</h2></div>
+        <p>A legal background means the terms get the same scrutiny as the price.</p>
+      </div>
+      <ul class="record">
+        <li><span class="what">Florida State Bid Calling Champion</span><span class="detail">2010</span></li>
+        <li><span class="what">Second-generation auctioneer</span><span class="detail">Real estate auctions with published terms</span></li>
+        <li><span class="what">Board member, Florida Auctioneers Association</span><span class="detail">Statewide</span></li>
+        <li><span class="what">Former Special Magistrate</span><span class="detail">Presided over hearings</span></li>
+        <li><span class="what">Juris Doctor</span><span class="detail">Nova Southeastern University</span></li>
+        <li><span class="what">Taught law</span><span class="detail">Indian River State College</span></li>
+        <li><span class="what">Broker associate</span><span class="detail">Chapman Commercial Real Estate · BK3435557</span></li>
+      </ul>
 
-<section class="section"><div class="wrap stack">
-  <header class="dre-sh"><p class="dre-sh__eyebrow">For buyers and tenants</p><h2 class="dre-sh__title dre-sh__title--md">Current listings</h2></header>
-  <div class="grid grid--3"><article class="dre-card" data-listing data-type="Office" data-deal="For sale" data-county="Martin">
-  <div class="dre-card__media"><div class="photo-pending">Photos coming</div></div>
-  <div class="dre-card__body">
-    <div class="dre-card__eyebrow">FOR SALE · MARTIN COUNTY · OFFICE</div>
-    <h3 class="dre-card__title"><a href="/listings/3240-se-kanner-hwy-stuart/" style="color:inherit;text-decoration:none">3240 SE Kanner Hwy, Stuart</a></h3>
-    <p class="dre-card__meta">1,100 SF office · $675,000</p>
-    <div class="dre-card__actions"><a class="dre-btn dre-btn--primary dre-btn--sm" href="/listings/3240-se-kanner-hwy-stuart/">View listing</a></div>
-  </div>
-</article><article class="dre-card" data-listing data-type="Specialty" data-deal="For sale" data-county="Martin">
-  <div class="dre-card__media"><div class="photo-pending">Photos coming</div></div>
-  <div class="dre-card__body">
-    <div class="dre-card__eyebrow">FOR SALE · MARTIN COUNTY · SPECIALTY</div>
-    <h3 class="dre-card__title"><a href="/listings/1001-s-kanner-hwy-stuart/" style="color:inherit;text-decoration:none">1001 S Kanner Hwy, Stuart</a></h3>
-    <p class="dre-card__meta">16,000 SF specialty · Price on request</p>
-    <div class="dre-card__actions"><a class="dre-btn dre-btn--primary dre-btn--sm" href="/listings/1001-s-kanner-hwy-stuart/">View listing</a></div>
-  </div>
-</article></div>
-  <p><a class="dre-btn dre-btn--secondary" href="/listings/">All listings</a></p>
-</div></section>
+    </div>
+  </section>
 
-<section class="section"><div class="wrap split">
-  <div class="stack"><header class="dre-sh"><p class="dre-sh__eyebrow">Before you call</p><h2 class="dre-sh__title dre-sh__title--md">Questions owners ask first</h2></header><div class="faq"><details><summary>Does the valuation cost anything?</summary><p>No. You get a price range and a recommended way to sell, in writing, with no obligation.</p></details><details><summary>Do I have to sign anything to get it?</summary><p>No. Nothing is signed until you choose to list or auction, and only after you have seen the terms.</p></details><details><summary>How do I know whether to list or auction?</summary><p>List when you have time and the property will draw buyers on its own. Auction when it must sell by a date: an estate, a partnership split or a lender deadline. KC will recommend one and explain why.</p></details><details><summary>Who will I deal with?</summary><p>KC Daniel, from the first call through closing.</p></details></div></div>
-  <div class="cta-box"><h2>Ready when you are.</h2><p>Call <a href="tel:+17723623788">(772) 362-3788</a> or send the address.</p><a class="dre-btn dre-btn--primary" href="/sell/#valuation">Get my valuation</a></div>
-</div></section>
+  <section class="plain">
+    <div class="wrap">
+      <p class="eyebrow">Call KC about</p>
+      <h2 class="plain-h">Any commercial property that has to be priced, sold, leased or bought.</h2>
+      <ul class="calls">
+        <li><b>What it's worth</b><span>A price range in writing. A broker's opinion of value, not an appraisal.</span></li>
+        <li><b>Selling it</b><span>On the open market, or privately under NDA.</span></li>
+        <li><b>Auctioning it</b><span>Sold on a date you pick, with terms published before the first bid.</span></li>
+        <li><b>Distress and estates</b><span>REO, receivership, loan workouts, probate and trusts.</span></li>
+        <li><b>Leasing it</b><span>Landlord and tenant representation.</span></li>
+        <li><b>Buying</b><span>Including replacement property for a 1031 exchange.</span></li>
+      </ul>
+      <p class="where">Industrial and flex, office, retail, land, marinas and waterfront. Martin and St. Lucie counties first, plus Palm Beach, Broward and Miami-Dade.</p>
+    </div>
+  </section>
+
+  <section class="plain promise">
+    <div class="wrap promise-grid">
+        <div><p class="eyebrow">How he works</p><h2 class="plain-h" style="margin:0">Your side of the table.</h2></div>
+        <div>
+          <ul>
+            <li>He recommends the exit that fits your deadline, not the one that pays him best.</li>
+            <li>If listing beats auction for you, he'll tell you, even when the auction pays him more.</li>
+            <li>You see every offer, every term and every fee in writing before you decide.</li>
+            <li>If the deal isn't right for you, he'll say so and walk away with you.</li>
+          </ul>
+        </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-bottom:88px">
+    <div class="listing">
+      <div><span class="eyebrow" style="margin:0">Now listed</span><strong>2201 SE Commerce Ave, Stuart</strong>8 acres · CPUD · $10,000,000</div>
+      <a class="btn" href="tel:+17727320206">Request the flyer</a>
+    </div>
+  </div>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Talk to KC</p>
+        <a class="num" href="tel:+17727320206">(772) 732-0206</a>
+        <p class="small">Attorneys, CPAs and lenders: send the property and the deadline.</p>
+        <p class="small">100 SW Albany Ave, Suite PH, Stuart, FL 34994</p>
+      </div>
+      <form id="priceForm">
+        <h3>Get a written price range</h3>
+        <label for="f-addr">Property address<input id="f-addr" name="property_address" type="text" autocomplete="street-address" required></label>
+        <label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+        <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
+        <label for="f-email">Email (optional)<input id="f-email" name="email" type="email" autocomplete="email"></label>
+        <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="f-role">I am<select id="f-role" name="role"><option>The owner</option><option>Executor or trustee</option><option>A partner</option><option>Lender</option><option>Attorney</option><option>CPA or fiduciary</option><option>Buyer or 1031 investor</option></select></label>
+        <label class="consent"><input type="checkbox" id="f-sms" name="sms_consent" value="yes"> Text me about this request. Optional. Reply STOP to opt out.</label>
+        <button class="btn btn-navy" type="submit">Send it to KC</button>
+        <p class="disclaimer">A written price range is a broker price opinion of value. It is not an appraisal and was not prepared by a licensed appraiser.</p>
+        <p class="done" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
 </main>
-<section class="partner" aria-labelledby="partner-h">
+
+<footer>
   <div class="wrap">
-    <div>
-      <p class="eyebrow">For attorneys, CPAs and banks</p>
-      <h2 id="partner-h">When a client needs a property sold, leased or worked out, send them to one broker.</h2>
-      <p>Estates, partnerships, receiverships and lender-owned property. We list it, auction it or work it out, and we report back to you.</p>
-    </div>
-    <div><a class="dre-btn dre-btn--secondary" href="/partners/#refer">Refer a client</a></div>
-  </div>
-</section>
-<footer class="footer">
-  <div class="wrap">
-    <div>
-      <h2>Daniel Real Estate</h2>
-      <p>Commercial real estate on the Treasure Coast. List it, auction it or work it out.</p>
-      <p>295 Florida Street, Penthouse, Stuart, FL 34994<br><a href="tel:+17723623788">(772) 362-3788</a></p>
-    </div>
-    <div><h3>Brokerage</h3><ul>
-      <li><a href="/listings/">Listings</a></li><li><a href="/sell/">Sell</a></li><li><a href="/lease/">Lease</a></li>
-      <li><a href="/investors/">Investors</a></li><li><a href="/distressed/">Distressed and transition</a></li></ul></div>
-    <div><h3>Auctions</h3><ul>
-      <li><a href="/auctions/">Real estate auctions</a></li><li><a href="/benefit-auctions/">Benefit auctions</a></li>
-      <li><a href="/partners/">For attorneys, CPAs and banks</a></li></ul></div>
-    <div><h3>Firm</h3><ul>
-      <li><a href="/about/">About KC Daniel</a></li><li><a href="/closed-transactions/">Closed transactions</a></li>
-      <li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy and consent</a></li></ul></div>
-    <div class="legal">Daniel Real Estate and Marketing LLC. Florida real estate broker license BK3435557. KC Daniel is a broker affiliated with Chapman Commercial Real Estate, Stuart, Florida. KC holds a law degree; nothing on this site is legal advice or creates an attorney-client relationship.</div>
+    <strong>Chapman Commercial Real Estate, Inc.</strong>, licensed Florida real estate brokerage, CQ1067433. 100 SW Albany Ave, Suite PH, Stuart, FL 34994.<br>
+    Daniel Commercial is a team at Chapman Commercial Real Estate. KC Daniel, Broker Associate, BK3435557. Auctioneer, AU3602.<br>
+    Price ranges are broker opinions of value, not appraisals. Nothing on this page is legal or tax advice. <a href="#">Privacy</a> · <a href="#">SMS terms</a> · <a href="#">Benefit Auctions</a>
   </div>
 </footer>
-<div class="mobilebar"><a class="dre-btn dre-btn--secondary" href="tel:+17723623788">Call KC</a><a class="dre-btn dre-btn--primary" href="/sell/#valuation">Get a valuation</a></div>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Daniel Real Estate", "telephone": "(772) 362-3788", "address": {"@type": "PostalAddress", "streetAddress": "295 Florida Street, Penthouse", "addressLocality": "Stuart", "addressRegion": "FL", "postalCode": "34994", "addressCountry": "US"}, "areaServed": ["Martin County, FL", "St. Lucie County, FL", "Palm Beach County, FL", "Indian River County, FL"], "founder": {"@type": "Person", "name": "Karlin \"KC\" Daniel", "jobTitle": "Broker and auctioneer"}}</script>
-<script src="/assets/site.js"></script>
+
+<script>
+// Leads go to /api/lead (Vercel Function), which forwards them to GoHighLevel.
+(function () {
+  var form = document.getElementById('priceForm');
+  var out = form.querySelector('.done');
+  var PHONE = '(772) 732-0206';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = { form: 'Price range request', page: location.pathname };
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    data.sms_consent = form.querySelector('#f-sms').checked;
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; out.hidden = false; out.textContent = 'Sending\u2026';
+    fetch('/api/lead/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function () {
+        form.innerHTML = '<h3>Received.</h3><p class="done">Thanks. KC\u2019s office has your request and will reach you at the number you gave. For anything urgent, call ' + PHONE + '.</p>';
+        if (window.gtag) gtag('event', 'generate_lead', { form_name: 'price_range' });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        out.textContent = 'That didn\u2019t go through. Please call ' + PHONE + '.';
+      });
+  });
+})();
+</script>
 </body>
 </html>

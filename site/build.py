@@ -18,7 +18,11 @@ PHONE_TEL = "+17727320206"
 ADDRESS = "295 Florida Street, Penthouse, Stuart, FL 34994"
 LICENSE = "Florida real estate broker license BK3435557"
 # Leave True until KC approves the copy and the domain is live.
+# Launch switch. True: robots.txt blocks all, every page is noindex. False: the homepage
+# becomes indexable and is the only URL in the sitemap. Old inner pages stay noindex either way.
 NOINDEX = True
+# Absolute base URL for canonical, Open Graph and the sitemap. Change when DanielCommercial.com is live.
+SITE_URL = "https://kc-commercial.vercel.app"
 
 e = html.escape
 CUR = ' aria-current="page"'
@@ -195,7 +199,7 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
     sheet_links = "".join(f'<li><a href="{h}">{e(l)}</a></li>' for _, l, h in DOORS)
     sheet_links += "".join(f'<li><a href="{h}">{e(l)}</a></li>' for h, l in BROKERAGE_NAV)
     sheet_links += f'<li><a href="tel:{PHONE_TEL}">Call {PHONE}</a></li>'
-    robots = '<meta name="robots" content="noindex, nofollow">' if NOINDEX else ""
+    robots = '<meta name="robots" content="noindex, nofollow">'  # legacy pages: never indexed
     full_title = f"{title} | Daniel Real Estate" if path != "/" else title
     return f"""<!doctype html>
 <html lang="en">
@@ -581,10 +585,14 @@ def main():
     for f in ("site.css", "site.js"):
         shutil.copy(ROOT / "assets" / f, DIST / "assets" / f)
     # Homepage: the one-page lander (source: concepts/lander.html). /lander/ redirects here (vercel.json).
-    lander = ROOT.parent / "concepts" / "lander.html"
-    shutil.copy(lander, DIST / "index.html")
-    for asset in ("kc-daniel.jpg",):
-        shutil.copy(lander.parent / asset, DIST / asset)
+    src = ROOT.parent / "concepts"
+    page = (src / "lander.html").read_text(encoding="utf-8").replace("{{SITE_URL}}", SITE_URL)
+    if not NOINDEX:
+        page = page.replace('<meta name="robots" content="noindex, nofollow">\n', "")
+    (DIST / "index.html").write_text(page, encoding="utf-8")
+    for asset in ("kc-daniel.jpg", "kc-daniel-480.webp", "kc-daniel-720.webp", "kc-daniel-960.webp", "og-image.jpg",
+                  "favicon.ico", "favicon-32.png", "apple-touch-icon.png"):
+        shutil.copy(src / asset, DIST / asset)
     out = dict(PAGES)
     for l in LISTINGS:
         out[f"listings/{l['slug']}/index.html"] = lambda l=l: listing_detail(l)
@@ -592,9 +600,10 @@ def main():
         p = DIST / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(fn(), encoding="utf-8")
-    urls = sorted(["/"] + ["/" + r[: -len("index.html")] for r in out])
-    (DIST / "sitemap.txt").write_text("\n".join(urls) + "\n")
-    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX else "User-agent: *\nAllow: /\n")
+    # Only the homepage is listed; the legacy inner pages are noindex.
+    (DIST / "sitemap.txt").write_text(SITE_URL + "/\n")
+    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX
+                                     else "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.txt\n")
     print(f"Built {len(out)} pages into {DIST}")
 
 

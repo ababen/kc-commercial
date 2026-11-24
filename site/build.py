@@ -600,6 +600,10 @@ def main():
         p = DIST / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(fn(), encoding="utf-8")
+    # /palm-city-auction/: auction page (source: palm-city-auction/). Noindex until the AB license is confirmed.
+    auction = (ROOT.parent / "palm-city-auction" / "index.html").read_text(encoding="utf-8").replace("{{SITE_URL}}", SITE_URL)
+    shutil.copytree(ROOT.parent / "palm-city-auction", DIST / "palm-city-auction")
+    (DIST / "palm-city-auction" / "index.html").write_text(auction, encoding="utf-8")
     # /branding/: internal review page comparing the brand directions (source: branding/). Always noindex.
     shutil.copytree(ROOT.parent / "branding", DIST / "branding")
     # Only the homepage is listed; the legacy inner pages are noindex.

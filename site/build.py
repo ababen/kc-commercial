@@ -600,6 +600,8 @@ def main():
         p = DIST / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(fn(), encoding="utf-8")
+    # /branding/: internal review page comparing the brand directions (source: branding/). Always noindex.
+    shutil.copytree(ROOT.parent / "branding", DIST / "branding")
     # Only the homepage is listed; the legacy inner pages are noindex.
     (DIST / "sitemap.txt").write_text(SITE_URL + "/\n")
     (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX

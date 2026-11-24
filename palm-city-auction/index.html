@@ -67,6 +67,11 @@ header.site a.phone { font: 700 clamp(13px, 3.6vw, 16px)/1 var(--font); color: v
 .hero h1 span { color: var(--sky); }
 .hero .lead { font-size: clamp(17px, 1.6vw, 19px); color: #d7e1f1; margin: 0 0 26px; max-width: 40ch; }
 .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .dl { margin: 18px 0 0; font-size: 15px; color: #d7e1f1; }
+.hero .dl a { color: var(--sky); font-weight: 700; text-underline-offset: 3px; }
+.hero .dl a::before { content: "↓ "; }
+.hero .dl span { margin-left: 6px; font-size: 13px; color: #9fb2cf; white-space: nowrap; }
+.terms-dl { margin: 22px 0 0; }
 .hero-art { position: relative; }
 .hero-art .panel { position: absolute; inset: 8% -6% 4% 6%; background: linear-gradient(160deg, #2a3a63, #1b2540 70%); clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
 .hero-art img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 26px rgba(0,0,0,.45)); }
@@ -160,6 +165,7 @@ footer a { color: #b9c4d8; }
           <a class="btn btn-sky" href="#notify">Get the auction date</a>
           <a class="btn btn-line" href="tel:+17727320206">Call KC · (772) 732-0206</a>
         </div>
+        <p class="dl"><a href="palm-city-auction-brochure.pdf" download>Download the brochure</a> <span>PDF · 4 pages · 2.7 MB</span></p>
       </div>
       <div class="hero-art">
         <div class="panel" aria-hidden="true"></div>
@@ -258,6 +264,7 @@ footer a { color: #b9c4d8; }
         <div><dt>Removal</dt><dd><span class="tba">Dates to be announced.</span> Buyers handle their own rigging, disconnects and 3-phase power.</dd></div>
         <div><dt>Preview</dt><dd><span class="tba">To be announced,</span> or by appointment with KC.</dd></div>
       </dl>
+      <p class="terms-dl">All lots, photos and terms are in the <a href="palm-city-auction-brochure.pdf" download>printable brochure (PDF, 2.7 MB)</a>.</p>
     </div>
   </section>
 

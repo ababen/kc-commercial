@@ -9,7 +9,7 @@ Work through the phases in order. One pull request per phase, opened as a draft 
 | Path | What it is |
 | --- | --- |
 | `concepts/lander.html` | Source of the homepage. `site/build.py` copies it to `site/dist/index.html` and fills `{{SITE_URL}}`. |
-| `palm-city-auction/` | Source of `/palm-city-auction/` (page, images, brochure PDF). Carries a "Draft · Do not advertise" banner. |
+| `palm-city-auction/` | Source of `/palm-city-auction/` (page, images, brochure PDF). It and the homepage carry a "Draft · Do not advertise" banner; keep it on every page until Alex says to remove it. |
 | `branding/` | Internal brand-review page at `/branding/`. Always noindex. |
 | `site/build.py` | Static build, no dependencies. Run `python3 site/build.py`; output is `site/dist/`, which is committed. Holds `PHONE`, `SITE_URL`, `NOINDEX`. |
 | `site/build.py` page functions (`sell`, `about`, `listings`, …) | **Legacy inner pages (14).** Old brand. Kept; made safe in Phase 1, redesigned in Phase 4. |
@@ -24,14 +24,14 @@ Design brief for the full site: Notion, "DanielCommercial.com — Website Rewrit
 **Facts. Use these exactly; invent nothing.**
 - Brand line: "Daniel Commercial" with "Chapman Commercial Real Estate" beside or under it, **never smaller** (Florida Rule 61J2-10.026). The team name is approved by Chapman.
 - Never use "Daniel Real Estate", "Daniel Real Estate and Marketing LLC", or 295 Florida Street.
-- KC Daniel, Broker Associate, BK3435557. Auctioneer AU3602. Chapman Commercial Real Estate, Inc., CQ1067433.
+- KC Daniel, Broker Associate, BK3435557. Chapman Commercial Real Estate, Inc., CQ1067433.
 - Office: 100 SW Albany Ave, Suite 300, Stuart, FL 34994. Phone: (772) 732-0206, kept in one constant.
 - 17+ years. 2010 Florida State Bid Calling Champion. Second-generation auctioneer. Board member, Florida Auctioneers Association. J.D., Nova Southeastern. Former Special Magistrate. Taught law at Indian River State College.
 - Coverage: Martin and St. Lucie counties first; Palm Beach, Broward, Miami-Dade.
 
 **Do not publish.**
 - No listings. 2201 SE Commerce Ave was removed on purpose (ownership disclosure pending); do not add it or any other listing back. 1001 S Kanner Hwy is not KC's listing.
-- No buyer's premium figure. No auction business (AB) license line. No statement of single agent vs. transaction broker.
+- No buyer's premium figure. No auctioneer (AU) or auction business (AB) license numbers, removed at Alex's request on Nov 25. No statement of single agent vs. transaction broker.
 - No invented stats, testimonials, reviews, closed deals, client names or auction dates. Where content is missing, hide the block; do not show placeholder text on the live site.
 - No claim of legal advice. Credentials only: no "expert", "specialist", "your attorney", "read the contract".
 - Price ranges: always with "A written price range is a broker price opinion of value. It is not an appraisal and was not prepared by a licensed appraiser." Never say whether it is free.
@@ -73,7 +73,7 @@ Decided by Alex on Nov 25. Reference: `/branding/` (source `branding/index.html`
 - Write the tokens once (CSS custom properties in the shared template), then restyle the homepage, the auction page and `/branding/`'s "chosen" note to match. Regenerate `og-image.jpg` and the favicon. Before building pages, post one screenshot of the restyled homepage hero for Alex's sign-off.
 
 ### Phase 4 — Redesign the inner pages (rewrite brief + existing addresses)
-Redesign the existing pages in place, in the Phase 3 system; keep each URL. Map: `/sell/`, `/lease/`, `/auctions/`, `/about/`, `/contact/`, `/privacy/` keep their names; `/investors/` becomes Buy & Invest; `/partners/` becomes For Attorneys & Lenders; `/distressed/` stays as the lender and receiver page; `/closed-transactions/` and `/listings/` show an empty state until content is approved; `/benefit-auctions/` stays a short page. Positioning and page copy follow the "How we present Daniel Commercial" note Alex approves; do not start copy before that.
+Redesign the existing pages in place, in the Phase 3 system; keep each URL. Map: `/sell/`, `/lease/`, `/auctions/`, `/about/`, `/contact/`, `/privacy/` keep their names; `/investors/` becomes Buy & Invest; `/partners/` becomes For Attorneys & Lenders; `/distressed/` stays as the lender and receiver page; `/closed-transactions/` and `/listings/` show an empty state until content is approved; `/benefit-auctions/` stays a short page. Positioning (approved by Alex, Nov 25): the broker the Treasure Coast calls when a commercial property comes with a problem. Build copy around four kinds of work: land and development sites; waterfront and marine; property with a deadline (estates, lender-owned, partner disputes); closing a business (real estate, lease and equipment together, with an auction for the contents). Supporting threads: the price opinion as the first step; 1031 and Opportunity Zone buyers (deadlines only, not tax advice); territory named by town (Stuart, Palm City, Port Salerno, Jensen Beach, Hutchinson Island). No deal names, addresses, figures or client names. Do not use "distressed" as a public label; keep the `/distressed/` address but title the page for lenders and receivers.
 Menu, in this order: **Sell · Buy & Invest · Lease · Auctions · About KC · For Attorneys & Lenders · Contact**, plus a header button "Get a price range". (No Listings page until listings are approved.) Build in this order, one PR each:
 
 1. **`/auctions/`** — H1 "Commercial property auction in Stuart, FL". "Sold on a date you pick", terms published before the first bid, how it works in 4 steps. An "Upcoming auctions" block that links to `/palm-city-auction/` only after Alex confirms that page is approved; until then show the empty state "No auction is scheduled right now" and a "Notify me" form (`form: "Auction alerts"`). No results, no premium.

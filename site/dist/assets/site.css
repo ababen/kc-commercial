@@ -1,4 +1,4 @@
-/* Daniel Real Estate — tokens (from design-system/tokens.json) and page layout.
+/* Daniel Commercial — tokens (from design-system/tokens.json) and page layout.
    Component styles live in components.css (copied from design-system/components/bundle.css). */
 
 :root {
@@ -49,7 +49,9 @@ img { max-width: 100%; display: block; }
 .eyebrow { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
 .actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-6); }
 
-/* Mobile header toggle and sheet */
+/* Draft notice and mobile navigation */
+.draft-notice { padding: 8px var(--space-4); background: var(--surface-tint); color: var(--ink); text-align: center; font: 600 14px/1.4 var(--font-sans); }
+.dre-header__mark { gap: 4px; line-height: 1.1; }
 .nav-toggle { display: none; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--brand); background: none; border: 1px solid var(--hairline); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); cursor: pointer; }
 .nav-sheet { background: var(--surface-raised); border-bottom: 1px solid var(--hairline); box-shadow: var(--shadow-float); font-family: var(--font-sans); }
 .nav-sheet ul { list-style: none; margin: 0; padding: var(--space-3) var(--space-4) var(--space-4); max-width: 1120px; margin: 0 auto; }
@@ -104,7 +106,7 @@ img { max-width: 100%; display: block; }
 
 /* Honest empty state */
 .empty { background: var(--surface-raised); border: 1px dashed var(--hairline); border-radius: var(--radius-md); padding: var(--space-6); display: grid; gap: var(--space-4); }
-.empty h3 { margin: 0; font-weight: 500; font-size: 22px; line-height: 28px; }
+.empty h2 { margin: 0; font-weight: 500; font-size: 22px; line-height: 28px; }
 .empty p { margin: 0; }
 
 /* Partner callout band */

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Daniel Real Estate brokerage site into site/dist/.
+"""Build the Daniel Commercial brokerage site into site/dist/.
 
 Plain Python, no dependencies. Run:  python3 site/build.py
-Content lives in this file (LISTINGS, PAGES); layout in assets/site.css.
+Legacy page content lives in this file; layout is in assets/site.css.
 Only verified facts go in here. Anything KC has not supplied shows an honest empty state.
 """
 import html
+import json
 import pathlib
 import shutil
 
@@ -14,9 +15,12 @@ DIST = ROOT / "dist"
 DS = ROOT.parent / "design-system" / "components" / "bundle.css"
 
 PHONE = "(772) 732-0206"
-PHONE_TEL = "+17727320206"
-ADDRESS = "295 Florida Street, Penthouse, Stuart, FL 34994"
-LICENSE = "Florida real estate broker license BK3435557"
+PHONE_TEL = "+1" + "".join(filter(str.isdecimal, PHONE))
+BRAND = "Daniel Commercial"
+BROKERAGE = "Chapman Commercial Real Estate"
+STREET = "100 SW Albany Ave, Suite 300"
+ADDRESS = f"{STREET}, Stuart, FL 34994"
+PRICE_OPINION = "A written price range is a broker price opinion of value. It is not an appraisal and was not prepared by a licensed appraiser."
 # Leave True until KC approves the copy and the domain is live.
 # Launch switch. True: robots.txt blocks all, every page is noindex. False: the homepage
 # becomes indexable and is the only URL in the sitemap. Old inner pages stay noindex either way.
@@ -26,33 +30,6 @@ SITE_URL = "https://kc-commercial.vercel.app"
 
 e = html.escape
 CUR = ' aria-current="page"'
-
-# ---------------------------------------------------------------- listings
-# Source: public Showcase/LoopNet profile, Nov 2026. Confirm status with KC before launch.
-LISTINGS = [
-    {
-        "slug": "3240-se-kanner-hwy-stuart",
-        "title": "3240 SE Kanner Hwy, Stuart",
-        "address": "3240 SE Kanner Hwy, Stuart, FL 34994",
-        "county": "Martin",
-        "type": "Office",
-        "deal": "For sale",
-        "price": "$675,000",
-        "sf": "1,100 SF",
-        "summary": "1,100 SF office on SE Kanner Highway in Stuart.",
-    },
-    {
-        "slug": "1001-s-kanner-hwy-stuart",
-        "title": "1001 S Kanner Hwy, Stuart",
-        "address": "1001 S Kanner Hwy, Stuart, FL 34994",
-        "county": "Martin",
-        "type": "Specialty",
-        "deal": "For sale",
-        "price": "Price on request",
-        "sf": "16,000 SF",
-        "summary": "16,000 SF specialty building on Kanner Highway in Stuart.",
-    },
-]
 
 BROKERAGE_NAV = [
     ("/listings/", "Listings"), ("/sell/", "Sell"), ("/lease/", "Lease"), ("/investors/", "Investors"),
@@ -64,13 +41,13 @@ DOORS = [("brokerage", "Brokerage", "/"), ("auctions", "Auctions", "/auctions/")
 ROLES = ["Property owner", "Buyer / investor", "Tenant", "Attorney", "CPA / fiduciary", "Bank / lender", "Broker", "Nonprofit"]
 
 
-import json
 JSONLD = json.dumps({
-    "@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Daniel Real Estate",
-    "telephone": PHONE, "address": {"@type": "PostalAddress", "streetAddress": "295 Florida Street, Penthouse",
+    "@context": "https://schema.org", "@type": "RealEstateAgent", "name": BRAND,
+    "parentOrganization": {"@type": "RealEstateAgent", "name": BROKERAGE},
+    "telephone": PHONE, "address": {"@type": "PostalAddress", "streetAddress": STREET,
     "addressLocality": "Stuart", "addressRegion": "FL", "postalCode": "34994", "addressCountry": "US"},
-    "areaServed": ["Martin County, FL", "St. Lucie County, FL", "Palm Beach County, FL", "Indian River County, FL"],
-    "founder": {"@type": "Person", "name": "Karlin \"KC\" Daniel", "jobTitle": "Broker and auctioneer"},
+    "areaServed": ["Martin County, FL", "St. Lucie County, FL", "Palm Beach County, FL",
+                   "Broward County, FL", "Miami-Dade County, FL"],
 })
 
 # ---------------------------------------------------------------- building blocks
@@ -105,48 +82,18 @@ def form(title, interest, message_label, placeholder, button, default_role="", v
             ctrl = f'<input id="{i}" name="{name}" type="{kind}" autocomplete="{ac}">'
         return f'<div class="dre-field"><label for="{i}">{e(label)}</label>{ctrl}</div>'
 
-    return f"""<form class="dre-form" data-inquiry novalidate>
+    return f"""<form class="dre-form" data-inquiry data-phone="{PHONE}" method="post" action="/api/lead/" novalidate>
   <h2 class="dre-form__title">{e(title)}</h2>
-  <input type="hidden" name="interest" value="{e(interest)}">
+  <input type="hidden" name="form" value="{e(interest)}">
+  <div hidden><input type="text" name="company_website" tabindex="-1" autocomplete="off"></div>
   <div class="dre-form__row dre-form__row--2">{field("name", "Name")}{field("email", "Email", "email")}</div>
   {('<div class="dre-form__row dre-form__row--2">' + field("phone", "Phone", "tel") + field("role", "I am a", "select") + '</div>') if role else (field("phone", "Phone", "tel") + f'<input type="hidden" name="role" value="{e(default_role)}">')}
   {field("message", message_label, "textarea", placeholder)}
+  <label class="dre-form__consent"><input type="checkbox" name="sms_consent" value="yes"> Text me about this inquiry. Optional. Reply STOP to opt out.</label>
   <div><button class="dre-btn dre-btn--{variant}" type="submit">{e(button)}</button></div>
   <p data-form-status role="status"></p>
-  <p class="trust">Goes to KC directly. We never sell or share your details.</p>
-  <p class="dre-form__consent">By submitting you agree to receive property updates by email and SMS. Unsubscribe any time.</p>
+  <p class="trust">Your inquiry goes to KC’s office.</p>
 </form>"""
-
-
-def hero_form():
-    return f"""<form class="dre-form hero-form" data-inquiry novalidate>
-  <h2 class="dre-form__title">What is your property worth?</h2>
-  <p class="hero-form__sub">Get a price range and the best way to sell, in writing.</p>
-  <input type="hidden" name="interest" value="seller-hero"><input type="hidden" name="role" value="Property owner">
-  <div class="dre-field"><label for="hf-property">Property address</label><input id="hf-property" name="property" type="text" autocomplete="street-address"></div>
-  <div class="dre-form__row dre-form__row--2">
-    <div class="dre-field"><label for="hf-name">Name</label><input id="hf-name" name="name" type="text" autocomplete="name"></div>
-    <div class="dre-field"><label for="hf-phone">Phone</label><input id="hf-phone" name="phone" type="tel" autocomplete="tel"></div>
-  </div>
-  <div class="dre-field"><label for="hf-email">Email</label><input id="hf-email" name="email" type="email" autocomplete="email"></div>
-  <div><button class="dre-btn dre-btn--primary hero-form__btn" type="submit">Get my valuation</button></div>
-  <p data-form-status role="status"></p>
-  <p class="trust">KC calls within one business day. No obligation, no listing agreement.</p>
-  <p class="dre-form__consent">By submitting you agree to receive property updates by email and SMS. Unsubscribe any time.</p>
-</form>"""
-
-
-PROOF = [
-    ("17+ years", "in commercial and residential transactions"),
-    ("2nd generation", "auctioneer; 2010 Florida State Bid Calling Champion"),
-    ("Board member", "Florida Auctioneers Association"),
-    ("J.D.", "Nova Southeastern; former Special Magistrate"),
-]
-
-
-def proof_strip():
-    items = "".join(f'<li><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b in PROOF)
-    return f'<section class="proof" aria-label="KC Daniel credentials"><div class="wrap"><ul>{items}</ul></div></section>'
 
 
 def faq(items):
@@ -155,23 +102,10 @@ def faq(items):
 
 
 SELLER_FAQ = [
-    ("Does the valuation cost anything?", "No. You get a price range and a recommended way to sell, in writing, with no obligation."),
     ("Do I have to sign anything to get it?", "No. Nothing is signed until you choose to list or auction, and only after you have seen the terms."),
     ("How do I know whether to list or auction?", "List when you have time and the property will draw buyers on its own. Auction when it must sell by a date: an estate, a partnership split or a lender deadline. KC will recommend one and explain why."),
     ("Who will I deal with?", "KC Daniel, from the first call through closing."),
 ]
-
-
-def listing_card(l):
-    return f"""<article class="dre-card" data-listing data-type="{e(l['type'])}" data-deal="{e(l['deal'])}" data-county="{e(l['county'])}">
-  <div class="dre-card__media"><div class="photo-pending">Photos coming</div></div>
-  <div class="dre-card__body">
-    <div class="dre-card__eyebrow">{e(l['deal'].upper())} · {e(l['county'].upper())} COUNTY · {e(l['type'].upper())}</div>
-    <h3 class="dre-card__title"><a href="/listings/{l['slug']}/" style="color:inherit;text-decoration:none">{e(l['title'])}</a></h3>
-    <p class="dre-card__meta">{e(l['sf'])} {e(l['type'].lower())} · {e(l['price'])}</p>
-    <div class="dre-card__actions">{btn("View listing", f"/listings/{l['slug']}/", "primary", "sm")}</div>
-  </div>
-</article>"""
 
 
 def partner_band():
@@ -200,7 +134,7 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
     sheet_links += "".join(f'<li><a href="{h}">{e(l)}</a></li>' for h, l in BROKERAGE_NAV)
     sheet_links += f'<li><a href="tel:{PHONE_TEL}">Call {PHONE}</a></li>'
     robots = '<meta name="robots" content="noindex, nofollow">'  # legacy pages: never indexed
-    full_title = f"{title} | Daniel Real Estate" if path != "/" else title
+    full_title = f"{title} | {BRAND} · {BROKERAGE}"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -208,6 +142,7 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(description)}">
+<link rel="canonical" href="{e(SITE_URL + path)}">
 {robots}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/components.css">
@@ -215,9 +150,10 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
 <script defer src="/_vercel/insights/script.js"></script></head>
 <body class="dre">
 <a class="skip" href="#main">Skip to content</a>
+<div class="draft-notice" role="note">Draft · Do not advertise</div>
 <header class="dre-header">
   <div class="dre-header__inner">
-    <a class="dre-header__mark" href="/"><b>Daniel Real Estate</b><span>Real Estate · Auctions</span></a>
+    <a class="dre-header__mark" href="/"><b>{BRAND}</b><b>{BROKERAGE}</b></a>
     <nav class="dre-header__doors" aria-label="Primary">{doors}</nav>
     <div class="dre-header__spacer"></div>
     <a class="dre-header__phone" href="tel:{PHONE_TEL}">{PHONE}</a>
@@ -234,7 +170,7 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
 <footer class="footer">
   <div class="wrap">
     <div>
-      <h2>Daniel Real Estate</h2>
+      <h2>{BRAND} · {BROKERAGE}</h2>
       <p>Commercial real estate on the Treasure Coast. List it, auction it or work it out.</p>
       <p>{e(ADDRESS)}<br><a href="tel:{PHONE_TEL}">{PHONE}</a></p>
     </div>
@@ -247,7 +183,7 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
     <div><h3>Firm</h3><ul>
       <li><a href="/about/">About KC Daniel</a></li><li><a href="/closed-transactions/">Closed transactions</a></li>
       <li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy and consent</a></li></ul></div>
-    <div class="legal">Daniel Real Estate and Marketing LLC. {e(LICENSE)}. KC Daniel is a broker affiliated with Chapman Commercial Real Estate, Stuart, Florida. KC holds a law degree; nothing on this site is legal advice or creates an attorney-client relationship.</div>
+    <div class="legal">{BROKERAGE}, Inc., CQ1067433. KC Daniel, Broker Associate, BK3435557. Daniel Commercial is a team at {BROKERAGE}. Nothing on this site is legal advice.</div>
   </div>
 </footer>
 <div class="mobilebar"><a class="dre-btn dre-btn--secondary" href="tel:{PHONE_TEL}">Call KC</a><a class="dre-btn dre-btn--primary" href="/sell/#valuation">Get a valuation</a></div>
@@ -259,105 +195,26 @@ def page(path, title, description, body, door="brokerage", show_partner=True):
 
 
 # ---------------------------------------------------------------- pages
-def home():
-    cards = "".join(listing_card(l) for l in LISTINGS)
-    return page("/", "Commercial real estate on the Treasure Coast | Daniel Real Estate",
-        "Daniel Real Estate lists, auctions and works out commercial property in Martin, St. Lucie and Palm Beach counties. Broker, auctioneer, J.D.",
-        f"""<section class="hero"><div class="wrap hero__grid">
-  <div>
-    {section_header("Sell your commercial property the right way, on your timeline.", "Stuart, Florida · Treasure Coast", "List it, auction it or work it out. One broker who can run the sale and read the contract.", "xl", brass=True)}
-    <ul class="checks">
-      <li>Written price range and recommended exit</li>
-      <li>Office, industrial, flex, retail, specialty and land</li>
-      <li>Martin, St. Lucie and Palm Beach counties</li>
-    </ul>
-    <p class="hero__alt">Buying or leasing? <a href="/listings/">See listings</a> or <a href="/investors/">get deal sheets</a>.</p>
-  </div>
-  {hero_form()}
-</div></section>
-{proof_strip()}
-
-<section class="section"><div class="wrap stack">
-  {section_header("Three ways to sell. One recommendation.", "How we sell", "We recommend the exit that fits your deadline, not the one that pays us best.", "md")}
-  <div class="grid grid--3">
-    <div class="panel"><span class="panel__num">01</span><h3>List it</h3><p>Marketed to buyers and cooperating brokers on the open market. Right when time is on your side.</p></div>
-    <div class="panel"><span class="panel__num">02</span><h3>Auction it</h3><p>Sold on a date you pick, with terms published before the first bid. Right for estates, partnerships and deadlines.</p></div>
-    <div class="panel"><span class="panel__num">03</span><h3>Work it out</h3><p>REO, receivership, non-performing loans and distressed property, handled for lenders and fiduciaries.</p></div>
-  </div>
-  <p>{btn("Get my valuation", "/sell/#valuation")}</p>
-</div></section>
-
-<section class="section"><div class="wrap split split--about">
-  <div class="headshot"><div class="photo-pending">Photo of KC Daniel</div></div>
-  <div class="stack">
-    {section_header("Broker, auctioneer, J.D.", "Meet KC Daniel", None, "md")}
-    <div class="prose"><p>KC Daniel has spent more than 17 years in commercial and residential transactions. He is a second-generation auctioneer, a 2010 Florida State Bid Calling Champion and a board member of the Florida Auctioneers Association.</p>
-    <p>He has served as a Special Magistrate and taught law at Indian River State College. That background shows up in the contract, not in a sales pitch.</p></div>
-    <p>{btn("Read KC's background", "/about/", "secondary")}</p>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap stack">
-  {section_header("Current listings", "For buyers and tenants", None, "md")}
-  <div class="grid grid--3">{cards}</div>
-  <p>{btn("All listings", "/listings/", "secondary")}</p>
-</div></section>
-
-<section class="section"><div class="wrap split">
-  <div class="stack">{section_header("Questions owners ask first", "Before you call", None, "md")}{faq(SELLER_FAQ)}</div>
-  <div class="cta-box"><h2>Ready when you are.</h2><p>Call <a href="tel:{PHONE_TEL}">{PHONE}</a> or send the address.</p>{btn("Get my valuation", "/sell/#valuation")}</div>
-</div></section>""")
-
-
 def listings_index():
-    cards = "".join(listing_card(l) for l in LISTINGS)
-    def sel(name, label, vals):
-        o = "".join(f"<option>{e(v)}</option>" for v in vals)
-        return f'<div class="dre-field"><label for="f-{name}">{label}</label><select id="f-{name}" data-filter="{name}"><option value="">All</option>{o}</select></div>'
-    types = sorted({l["type"] for l in LISTINGS} | {"Industrial", "Flex", "Retail", "Multifamily", "Land"})
-    return page("/listings/", "Commercial property for sale and lease in Stuart and the Treasure Coast",
-        "Commercial listings from Daniel Real Estate: office, industrial, flex, retail and specialty property in Martin, St. Lucie and Palm Beach counties.",
+    return page("/listings/", "Commercial property listings",
+        "Current commercial property listing availability and contact information for KC Daniel in Stuart, Florida.",
         f"""<section class="hero"><div class="wrap">
-  {section_header("Listings", "Brokerage", "Commercial property for sale and lease on the Treasure Coast.")}
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="filters">
-    {sel("deal", "For sale or lease", ["For sale", "For lease"])}
-    {sel("type", "Property type", types)}
-    {sel("county", "County", ["Martin", "St. Lucie", "Palm Beach", "Indian River"])}
-  </div>
-  <div class="grid grid--3">{cards}</div>
-  <div class="empty" id="listings-empty" hidden>
-    <h3>Nothing matches right now.</h3>
-    <p>Get an email when a property like this comes on the market.</p>
-    <p>{btn("Get deal alerts", "/investors/")}</p>
-  </div>
+  {section_header("Listings", "Brokerage", "No listings are published right now")}
+  <p>Call KC at <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
 </div></section>""")
 
 
-def listing_detail(l):
-    rows = [("Address", l["address"]), ("County", l["county"] + " County"), ("Property type", l["type"]),
-            ("Status", l["deal"]), ("Price", l["price"]), ("Building size", l["sf"])]
-    facts = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in rows)
-    return page(f"/listings/{l['slug']}/", f"{l['title']}, {l['sf']} {l['type'].lower()} {l['deal'].lower()}",
-        f"{l['address']}: {l['sf']} {l['type'].lower()}, {l['deal'].lower()}, {l['price']}. Listed by KC Daniel, Daniel Real Estate.",
+def unavailable_listing(path, title, description):
+    return page(path, title, description,
         f"""<section class="hero"><div class="wrap">
-  {section_header(l["title"], f"{l['deal']} · {l['county']} County · {l['type']}", l["summary"])}
-</div></section>
-<section class="section"><div class="wrap split">
-  <div class="stack">
-    <div class="detail-media"><div class="photo-pending">Photos and flyer coming. Request the flyer for current details.</div></div>
-    <table class="facts"><tbody>{facts}</tbody></table>
-    <p class="caption">Information from sources believed reliable but not guaranteed. Buyers should verify all details.</p>
-    <p>{btn("Back to listings", "/listings/", "quiet")}</p>
-  </div>
-  {form("Request the flyer or a tour", "listing:" + l["slug"], "Questions or tour times", "Best days and times to see it", "Request the flyer", "Buyer / investor")}
-</div></section>""")
+  {section_header("Listing unavailable", "Brokerage", "This page no longer shows a property listing.")}
+  <p>Call KC at <a href="tel:{PHONE_TEL}">{PHONE}</a> for current information.</p>
+</div></section>""", show_partner=False)
 
 
 def sell():
     return page("/sell/", "Sell commercial property in Stuart and the Treasure Coast",
-        "Sell commercial property with a listing, an auction or a workout. Request a valuation from KC Daniel, Daniel Real Estate.",
+        "Sell commercial property with a listing, an auction or a workout. Request a written price range from KC Daniel.",
         f"""<section class="hero"><div class="wrap">
   {section_header("Sell your commercial property on your timeline.", "Brokerage · Sell", "We price it, pick the exit that fits your deadline and run the sale through closing.")}
 </div></section>
@@ -377,13 +234,16 @@ def sell():
     <h2>Common questions</h2>
     {faq(SELLER_FAQ)}
   </div>
-  <div id="valuation">{form("Get a written valuation", "seller", "Property address and timing", "Address, property type, size, and when you want to sell", "Get my valuation", "Property owner", role=False)}</div>
+  <div id="valuation">
+    {form("Get a written price range", "seller", "Property address and timing", "Address, property type, size, and when you want to sell", "Send it to KC", "Property owner", role=False)}
+    <p class="caption">{PRICE_OPINION}</p>
+  </div>
 </div></section>""")
 
 
 def lease():
     return page("/lease/", "Commercial space for lease and landlord representation, Treasure Coast",
-        "Office, flex and industrial space for lease in Stuart and the Treasure Coast. Landlord representation and tenant searches by Daniel Real Estate.",
+        "Office, flex and industrial space for lease in Stuart and the Treasure Coast. Landlord representation and tenant searches by Daniel Commercial.",
         f"""<section class="hero"><div class="wrap">
   {section_header("Lease space, or lease out yours.", "Brokerage · Lease", "Landlord representation and tenant searches for office, flex, industrial and retail space.")}
 </div></section>
@@ -401,7 +261,7 @@ def lease():
 
 def investors():
     return page("/investors/", "Commercial real estate investment opportunities, Treasure Coast",
-        "On-market, off-market and distressed commercial property on the Treasure Coast. Get Daniel Real Estate deal sheets and the auction calendar.",
+        "Tell Daniel Commercial what commercial property you want to buy on the Treasure Coast.",
         f"""<section class="hero"><div class="wrap">
   {section_header("Deal flow on the Treasure Coast.", "Brokerage · Investors", "New listings, off-market property and the auction calendar, sent when there is something to send.")}
 </div></section>
@@ -422,9 +282,9 @@ def investors():
 
 def distressed():
     return page("/distressed/", "REO, receivership and distressed commercial property, Florida",
-        "Daniel Real Estate handles REO, receivership, non-performing loans, workouts and estate property for lenders, attorneys and fiduciaries on the Treasure Coast.",
+        "Daniel Commercial handles REO, receivership, non-performing loans, workouts and estate property for lenders, attorneys and fiduciaries on the Treasure Coast.",
         f"""<section class="hero"><div class="wrap">
-  {section_header("Distressed and transition property.", "Brokerage · For lenders and fiduciaries", "REO, receivership, non-performing loans, workouts and estates. Handled by a broker who can also run the auction and read the order.")}
+  {section_header("Distressed and transition property.", "Brokerage · For lenders and fiduciaries", "REO, receivership, non-performing loans, workouts and estates. KC Daniel can list the property, run an auction or support a workout.")}
 </div></section>
 <section class="section"><div class="wrap split">
   <div class="prose">
@@ -445,14 +305,13 @@ def distressed():
 
 def closed():
     return page("/closed-transactions/", "Closed transactions",
-        "Commercial real estate transactions closed by KC Daniel and Daniel Real Estate on the Treasure Coast.",
+        "Closed commercial real estate transactions and reference inquiries for Daniel Commercial on the Treasure Coast.",
         f"""<section class="hero"><div class="wrap">
-  {section_header("Closed transactions", "Brokerage · Results", "Deals we have closed, published with our clients' permission.")}
+  {section_header("Closed transactions", "Brokerage · Results")}
 </div></section>
 <section class="section"><div class="wrap">
   <div class="empty">
-    <h3>We are adding closed deals as clients approve them.</h3>
-    <p>Each entry will show the property type, county, size, the exit used and the days to close. Ask for references in the meantime.</p>
+    <p>No closed transactions are published right now.</p>
     <p>{btn("Ask for references", "/contact/")}</p>
   </div>
 </div></section>""")
@@ -460,7 +319,7 @@ def closed():
 
 def partners():
     return page("/partners/", "For attorneys, CPAs and banks",
-        "Refer a client's commercial property to Daniel Real Estate. Listings, auctions and workouts for estates, partnerships, receiverships and lenders.",
+        "Refer a client's commercial property to Daniel Commercial. Listings, auctions and workouts for estates, partnerships, receiverships and lenders.",
         f"""<section class="hero"><div class="wrap">
   {section_header("For attorneys, CPAs and banks.", "Brokerage and auctions · Partners", "When an estate, a partnership or a lender needs a property sold by a date, here is what we need from you and what you can tell the client.")}
 </div></section>
@@ -474,7 +333,7 @@ def partners():
       <li><span><strong>You get updates at each step.</strong> Through closing.</span></li>
     </ol>
     <h2>What to tell the client</h2>
-    <p>Daniel Real Estate sells commercial property three ways: a listing, an auction on a set date, or a workout. KC Daniel is a broker and auctioneer with a law degree. He will explain the options and the costs before anything is signed.</p>
+    <p>Daniel Commercial sells commercial property three ways: a listing, an auction on a set date, or a workout. KC Daniel is a broker associate and auctioneer with a law degree. He will explain the options and the costs before anything is signed.</p>
     <h2>Lunch-and-learn</h2>
     <p>KC presents a 30-minute session on auctions and distressed property for law firms, CPA firms and bank teams. Ask in the form.</p>
   </div>
@@ -484,34 +343,32 @@ def partners():
 
 def about():
     return page("/about/", "About KC Daniel",
-        "KC Daniel: commercial real estate broker, second-generation auctioneer and J.D., founder of Daniel Real Estate in Stuart, Florida.",
+        "Meet KC Daniel, broker associate with Chapman Commercial Real Estate and second-generation auctioneer in Stuart, Florida.",
         f"""<section class="hero"><div class="wrap">
-  {section_header("KC Daniel", "About", "Broker, auctioneer, J.D. Founder of Daniel Real Estate in Stuart, Florida.")}
+  {section_header("KC Daniel", "About", "Broker Associate, Chapman Commercial Real Estate. Auctioneer, J.D.")}
 </div></section>
 <section class="section"><div class="wrap split">
   <div class="prose">
-    <p>Karlin "KC" Daniel has more than 17 years of experience in commercial and residential transactions. He founded Daniel Real Estate and Marketing LLC and Associate Auctions, and is a broker affiliated with Chapman Commercial Real Estate in Stuart.</p>
+    <p>KC Daniel has 17+ years of experience and is a broker associate with Chapman Commercial Real Estate in Stuart.</p>
     <p>He is a second-generation auctioneer and a 2010 Florida State Bid Calling Champion. He serves on the board of the Florida Auctioneers Association.</p>
-    <p>KC has served as a Special Magistrate, taught law at Indian River State College, and advised estate planning councils and nonprofit boards. His work centers on asset recovery, distressed property workouts and government relations.</p>
+    <p>KC served as a Special Magistrate and taught law at Indian River State College.</p>
     <h2>Credentials</h2>
     <ul>
-      <li>Florida real estate broker, license BK3435557</li>
-      <li>Licensed auctioneer</li>
+      <li>Florida Broker Associate, BK3435557</li>
       <li>J.D., Nova Southeastern University</li>
-      <li>B.S. in Finance and Real Estate, Florida Atlantic University</li>
     </ul>
     <h2>Service area</h2>
-    <p>Martin, St. Lucie and Palm Beach counties first, Indian River second.</p>
+    <p>Martin and St. Lucie counties first, plus Palm Beach, Broward and Miami-Dade.</p>
   </div>
   {form("Contact KC", "about", "How can KC help?", "", "Send message")}
 </div></section>""")
 
 
 def contact():
-    return page("/contact/", "Contact Daniel Real Estate",
-        f"Call Daniel Real Estate at {PHONE} or send a message. {ADDRESS}.",
+    return page("/contact/", "Contact KC Daniel",
+        f"Call Daniel Commercial at {PHONE} or send a message. {ADDRESS}.",
         f"""<section class="hero"><div class="wrap">
-  {section_header("Contact", "Daniel Real Estate", "We reply within one business day.")}
+  {section_header("Contact", BRAND, "We reply within one business day.")}
 </div></section>
 <section class="section"><div class="wrap split">
   <div class="prose">
@@ -523,7 +380,7 @@ def contact():
 
 
 def privacy():
-    return page("/privacy/", "Privacy and consent", "How Daniel Real Estate uses the information you send through this site.",
+    return page("/privacy/", "Privacy and consent", "How Daniel Commercial uses the information you send through this site.",
         f"""<section class="hero"><div class="wrap">{section_header("Privacy and consent", "Legal")}</div></section>
 <section class="section"><div class="wrap prose">
   <p>When you submit a form, we collect your name, email, phone, role and message. We use them to reply to you and, if you agree, to send property and auction updates by email and SMS.</p>
@@ -541,7 +398,7 @@ def auctions():
 </div></section>
 <section class="section"><div class="wrap split">
   <div class="empty">
-    <h3>No auctions scheduled.</h3>
+    <h2>No auctions scheduled.</h2>
     <p>Get an email when the next one is announced, with the date, the preview times and the terms.</p>
   </div>
   {form("Get auction alerts", "auction-alerts", "What kind of property?", "Property type, county, price range", "Get alerts", "Buyer / investor")}
@@ -562,7 +419,6 @@ def benefit():
       <li>Calls the live auction and the paddle raise.</li>
       <li>Works with your emcee and event team on timing.</li>
     </ul>
-    <p class="muted">Past events and results will be listed here as organizations approve them.</p>
   </div>
   {form("Check KC's availability", "benefit", "Event date and venue", "Organization, event date, venue, expected guests", "Book KC", "Nonprofit", "brass", roles=["Nonprofit", "Event planner", "Other"])}
 </div></section>""", door="benefit")
@@ -574,6 +430,16 @@ PAGES = {
     "closed-transactions/index.html": closed, "partners/index.html": partners, "about/index.html": about,
     "contact/index.html": contact, "privacy/index.html": privacy, "auctions/index.html": auctions,
     "benefit-auctions/index.html": benefit,
+}
+
+# Keep old links working without publishing property details or listing inquiry forms.
+UNAVAILABLE_LISTINGS = {
+    "/listings/3240-se-kanner-hwy-stuart/": (
+        "Previous office listing unavailable", "The previous office listing page no longer shows a property."
+    ),
+    "/listings/1001-s-kanner-hwy-stuart/": (
+        "Previous specialty listing unavailable", "The previous specialty listing page no longer shows a property."
+    ),
 }
 
 
@@ -593,24 +459,27 @@ def main():
     for asset in ("kc-daniel.jpg", "kc-daniel-480.webp", "kc-daniel-720.webp", "kc-daniel-960.webp", "og-image.jpg",
                   "favicon.ico", "favicon-32.png", "apple-touch-icon.png"):
         shutil.copy(src / asset, DIST / asset)
-    out = dict(PAGES)
-    for l in LISTINGS:
-        out[f"listings/{l['slug']}/index.html"] = lambda l=l: listing_detail(l)
-    for rel, fn in out.items():
+    for rel, fn in PAGES.items():
         p = DIST / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(fn(), encoding="utf-8")
-    # /palm-city-auction/: auction page (source: palm-city-auction/). Noindex until the AB license is confirmed.
+    for path, (title, description) in UNAVAILABLE_LISTINGS.items():
+        p = DIST / path.strip("/") / "index.html"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(unavailable_listing(path, title, description), encoding="utf-8")
+    # /palm-city-auction/: draft auction page (source: palm-city-auction/).
     auction = (ROOT.parent / "palm-city-auction" / "index.html").read_text(encoding="utf-8").replace("{{SITE_URL}}", SITE_URL)
     shutil.copytree(ROOT.parent / "palm-city-auction", DIST / "palm-city-auction")
     (DIST / "palm-city-auction" / "index.html").write_text(auction, encoding="utf-8")
     # /branding/: internal review page comparing the brand directions (source: branding/). Always noindex.
     shutil.copytree(ROOT.parent / "branding", DIST / "branding")
+    branding = DIST / "branding" / "index.html"
+    branding.write_text(branding.read_text(encoding="utf-8").replace("{{SITE_URL}}", SITE_URL), encoding="utf-8")
     # Only the homepage is listed; the legacy inner pages are noindex.
     (DIST / "sitemap.txt").write_text(SITE_URL + "/\n")
     (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX
                                      else "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.txt\n")
-    print(f"Built {len(out)} pages into {DIST}")
+    print(f"Built {len(PAGES) + len(UNAVAILABLE_LISTINGS)} legacy pages into {DIST}")
 
 
 if __name__ == "__main__":

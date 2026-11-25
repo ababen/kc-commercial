@@ -12,7 +12,7 @@ Work through the phases in order. One pull request per phase, opened as a draft 
 | `palm-city-auction/` | Source of `/palm-city-auction/` (page, images, brochure PDF). Carries a "Draft · Do not advertise" banner. |
 | `branding/` | Internal brand-review page at `/branding/`. Always noindex. |
 | `site/build.py` | Static build, no dependencies. Run `python3 site/build.py`; output is `site/dist/`, which is committed. Holds `PHONE`, `SITE_URL`, `NOINDEX`. |
-| `site/build.py` page functions (`sell`, `about`, `listings`, …) | **Legacy inner pages.** Old brand ("Daniel Real Estate", 295 Florida St). Phase 1 removes them. |
+| `site/build.py` page functions (`sell`, `about`, `listings`, …) | **Legacy inner pages (14).** Old brand. Kept; made safe in Phase 1, redesigned in Phase 4. |
 | `api/lead.js` | Vercel Function. Forms POST JSON to `/api/lead/`; it forwards to GoHighLevel via the `GHL_WEBHOOK_URL` env var. Payload spec: `plans/ghl-webhook-handoff.md`. |
 | `vercel.json` | Build command, output dir, `trailingSlash: true`, `/lander` redirect. |
 | `concepts/COPY.md`, `plans/lander-launch-plan.md` | Copy deck and decisions log. |
@@ -41,7 +41,7 @@ Design brief for the full site: Notion, "DanielCommercial.com — Website Rewrit
 
 **Copy.** Plain and specific; short sentences; the visitor's situation first. Banned: elevate, unlock, seamless, empower, cutting-edge, tailored, navigate, journey, game-changer, robust, holistic, leverage. No "It's not X, it's Y", no rhetorical-question openers. Buttons say what happens ("Call KC", "Send it to KC").
 
-**Design.** Until Alex confirms the brand decision (Phase 3), new pages use the homepage's system as-is: Gloock (display), Literata (body), Work Sans (UI); navy `#1f3a5f`, deep navy `#142a45`, brass `#b58a2c`, sheet `#fbfaf7`. No gradients, glass effects, emoji or icon rows. No stock or AI photos of people.
+**Design.** The site moves to one system in Phase 3 (Version B plus yellow, with Version C elements). Until Phase 3 lands, leave existing styling alone. No gradients, glass effects, emoji or icon rows. No stock or AI photos of people.
 
 **Search visibility.** Leave `NOINDEX = True`. Do not change `SITE_URL`. Phase 5 is the only place these change.
 
@@ -49,12 +49,14 @@ Design brief for the full site: Notion, "DanielCommercial.com — Website Rewrit
 
 ## 3. Phases
 
-### Phase 1 — Remove the legacy pages (small)
-1. Delete the legacy page functions, `PAGES`, `LISTINGS`, the listing-detail loop and their helpers from `site/build.py`. Delete `site/assets/site.css`, `site/assets/site.js` and the `design-system/` copy step if nothing else uses them.
-2. In `vercel.json`, add temporary (307) redirects to `/` for: `/sell/`, `/lease/`, `/investors/`, `/distressed/`, `/closed-transactions/`, `/partners/`, `/about/`, `/contact/`, `/auctions/`, `/benefit-auctions/`, `/listings/`, `/listings/:slug/`, `/privacy/`.
-3. Keep `/`, `/palm-city-auction/`, `/branding/`, `/api/lead/`, the favicon files and `og-image.jpg` working.
+### Phase 1 — Keep the 14 legacy pages; strip what breaks the rules (small)
+The legacy pages stay at their current addresses and are redesigned in Phase 4. Do not delete or redirect them. In this phase only make them safe:
+1. In `site/build.py`, replace "Daniel Real Estate" and "Daniel Real Estate and Marketing LLC" with the brand line from section 2, and 295 Florida Street with the Albany Ave address, in headers, footers, titles, meta and structured data.
+2. Remove both listings (`LISTINGS`, the two listing-detail pages and the cards). `/listings/` shows "No listings are published right now" and the phone number.
+3. Replace the bundled "By submitting you agree to receive ... email and SMS" line with the separate, unchecked SMS checkbox.
+4. Add the "Draft · Do not advertise" banner to every legacy page until its redesign is approved.
 
-Done when: the build outputs only those paths, each legacy URL redirects to `/`, and `grep -ri "Daniel Real Estate\|295 Florida" site/dist` returns nothing.
+Done when: `grep -ri "Daniel Real Estate\|295 Florida\|1001 S Kanner\|3240 SE Kanner" site/dist` returns nothing and all 14 addresses still load.
 
 ### Phase 2 — Launch basics on the homepage
 1. **Privacy page** at `/privacy/`: what the forms collect, why, that it goes to a CRM (GoHighLevel), analytics, how to request deletion, contact. Mark it in the PR as needing Chapman's review.
@@ -63,10 +65,15 @@ Done when: the build outputs only those paths, each legacy URL redirects to `/`,
 4. **Analytics:** add Vercel Web Analytics (`/_vercel/insights/script.js`, deferred) to the homepage and the auction page. Fire a custom event on each `tel:` click and on a successful form submit.
 5. Put the shared header, footer and form script in one place in `site/build.py` (a small template function) so new pages don't copy-paste them. Keep the homepage's rendered output visually identical.
 
-### Phase 3 — Brand decision (blocked; ask Alex first)
-The homepage uses the original navy/brass serif look. The auction page uses "Version B, Coastal modern" from `/branding/` (Montserrat; navy `#1B2540`, sky `#8FB8EA`, blue `#2F66B3`, pale `#EEF2F7`; angled edges; no gold). Ask Alex which one the whole site uses. If Version B: restyle the homepage and the Phase 2 template to it, reuse the logo SVG from the auction page, and regenerate `og-image.jpg` and the favicon. Do not start Phase 4 pages in a style that may be thrown away.
+### Phase 3 — One brand system: Version B plus yellow, with elements of Version C
+Decided by Alex on Nov 25. Reference: `/branding/` (source `branding/index.html`) and the auction page.
+- **Base (Version B):** navy `#1B2540`, deep navy `#121A30`, sky `#8FB8EA`, blue `#2F66B3`, pale `#EEF2F7`; Montserrat for body and UI; photos edge to edge; one angled edge where a photo or panel meets navy; the type-only logo with the Chapman name at equal size.
+- **Added from Version C:** yellow `#F2B705` as the single accent (replaces sky blue on the main button and on the one figure per screen that matters); a yellow label band above hero headlines; heavy condensed capitals (Barlow Condensed 800) for H1 and section titles; the phone number set large.
+- Yellow on navy or dark text on yellow only; never yellow text on white. Check every pair at 4.5:1.
+- Write the tokens once (CSS custom properties in the shared template), then restyle the homepage, the auction page and `/branding/`'s "chosen" note to match. Regenerate `og-image.jpg` and the favicon. Before building pages, post one screenshot of the restyled homepage hero for Alex's sign-off.
 
-### Phase 4 — Inner pages from the rewrite brief
+### Phase 4 — Redesign the inner pages (rewrite brief + existing addresses)
+Redesign the existing pages in place, in the Phase 3 system; keep each URL. Map: `/sell/`, `/lease/`, `/auctions/`, `/about/`, `/contact/`, `/privacy/` keep their names; `/investors/` becomes Buy & Invest; `/partners/` becomes For Attorneys & Lenders; `/distressed/` stays as the lender and receiver page; `/closed-transactions/` and `/listings/` show an empty state until content is approved; `/benefit-auctions/` stays a short page. Positioning and page copy follow the "How we present Daniel Commercial" note Alex approves; do not start copy before that.
 Menu, in this order: **Sell · Buy & Invest · Lease · Auctions · About KC · For Attorneys & Lenders · Contact**, plus a header button "Get a price range". (No Listings page until listings are approved.) Build in this order, one PR each:
 
 1. **`/auctions/`** — H1 "Commercial property auction in Stuart, FL". "Sold on a date you pick", terms published before the first bid, how it works in 4 steps. An "Upcoming auctions" block that links to `/palm-city-auction/` only after Alex confirms that page is approved; until then show the empty state "No auction is scheduled right now" and a "Notify me" form (`form: "Auction alerts"`). No results, no premium.
@@ -87,7 +94,6 @@ Add each finished page to the header menu and to nothing else. Specialties to me
 Listings and closed-deal case studies (waiting on approvals), the newsletter and drip campaign, the benefit-auction site, GoHighLevel workflow changes, any outreach, and any change to the auction brochure PDF.
 
 ## 5. Questions to raise with Alex, not to guess
-- Which brand version the site uses (Phase 3).
 - Whether `/palm-city-auction/` is approved to be linked from the site.
 - The calendar link for lunch-and-learns.
 - Wording Chapman wants on the privacy and SMS pages.

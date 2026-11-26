@@ -606,6 +606,8 @@ def main():
     (DIST / "palm-city-auction" / "index.html").write_text(auction, encoding="utf-8")
     # /branding/: internal review page comparing the brand directions (source: branding/). Always noindex.
     shutil.copytree(ROOT.parent / "branding", DIST / "branding")
+    # /brand/: brand style guide for the chosen direction (Version D). Always noindex.
+    shutil.copytree(ROOT.parent / "brand", DIST / "brand")
     # Only the homepage is listed; the legacy inner pages are noindex.
     (DIST / "sitemap.txt").write_text(SITE_URL + "/\n")
     (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX

@@ -277,3 +277,29 @@ form.lead-form { max-width: 620px; }
 .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(18,26,48,.12); }
 .mbar .btn { min-height: 46px; padding: 10px 12px; font-size: 17px; }
 @media (min-width: 900px) { .mbar { display: none; } }
+
+/* ---------- listings: Chapman's listings, KC's marked. No photo yet = navy panel with the property type. */
+.lcards { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.lc { background: var(--white); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.lc[hidden] { display: none; }
+.lc-kc { border-top: 4px solid var(--navy); }
+.lc-photo { position: relative; aspect-ratio: 4 / 3; background: var(--navy); clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+.lc-photo img { width: 100%; height: 100%; object-fit: cover; }
+.lc-ph { position: absolute; left: 20px; bottom: 26px; font: 800 30px/1 var(--display); text-transform: uppercase; color: var(--sky); }
+.lc-tag { position: absolute; top: 12px; left: 12px; background: var(--white); color: var(--navy); font: 700 15px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 6px 9px; }
+.lc-body { padding: 14px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.lc-body p { margin: 0; }
+.lc-kind { font-size: 13px; color: var(--muted); }
+.lc-name { font-weight: 700; color: var(--navy); margin-top: 6px !important; }
+.lc h3 { font-size: 28px; line-height: 1; margin-top: 4px; }
+.lc-city { color: var(--muted); font-size: 15px; }
+.lc-price { font: 800 30px/1 var(--display); color: var(--navy); margin-top: 14px !important; }
+.lc-size { font-size: 15px; margin-top: 6px !important; }
+.lc-agent { font-size: 13px; color: var(--muted); margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--line); }
+.lc-links { margin-top: auto !important; padding-top: 12px; font-weight: 600; font-size: 15px; }
+.lfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; }
+.lfilter button { font: 700 17px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; padding: 10px 14px; border: 1px solid var(--navy); background: var(--white); color: var(--navy); cursor: pointer; }
+.lfilter button[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+.lnote { margin-top: 32px !important; font-size: 14px; color: var(--muted); max-width: 80ch; }
+.lc-more { align-self: end; }
+.lc-photo:has(.lc-ph) { aspect-ratio: 16 / 7; }

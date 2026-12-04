@@ -28,6 +28,10 @@ CITY_LINE = "Stuart, FL 34994"
 ADDRESS = f"{STREET}, {CITY_LINE}"
 LICENSE_LINE = ("Chapman Commercial Real Estate, Inc., licensed Florida real estate brokerage, CQ1067433. "
                 "Daniel Commercial is a team at Chapman Commercial Real Estate. KC Daniel, Broker Associate, BK3435557.")
+# Same line with the broker linked to Chapman's site, for the footer, About and Listings.
+LICENSE_HTML = ('Broker: <a href="https://chapmancresfl.com/" rel="noopener">Chapman Commercial Real Estate, Inc.</a>, '
+                "licensed Florida real estate brokerage, CQ1067433. Daniel Commercial is a team at Chapman Commercial "
+                "Real Estate. KC Daniel, Broker Associate, BK3435557.")
 BPO = ("A written price range is a broker price opinion of value. It is not an appraisal and was not prepared "
        "by a licensed appraiser.")
 UPDATED = "December 4, 2026"
@@ -43,7 +47,7 @@ SITE_URL = "https://kc-commercial.vercel.app"
 e = html.escape
 
 NAV = [
-    ("/sell/", "Sell"), ("/buy/", "Buy & Invest"), ("/lease/", "Lease"), ("/auctions/", "Auctions"),
+    ("/sell/", "Sell"), ("/buy/", "Buy & Invest"), ("/lease/", "Lease"), ("/listings/", "Listings"), ("/auctions/", "Auctions"),
     ("/about/", "About KC"), ("/attorneys-lenders/", "For Attorneys & Lenders"), ("/contact/", "Contact"),
 ]
 
@@ -208,6 +212,92 @@ def contact_block(id_="price", title="Talk to KC", text="Attorneys, CPAs and len
 </section>"""
 
 
+# ---------------------------------------------------------------- listings
+# Source: Chapman Commercial Real Estate's LoopLink feed on chapmancresfl.com (LoopNet site 7130), read Dec 4, 2026.
+# Only the fields that feed shows. Every listing is Chapman's; "agent" is the listing agent it names.
+# Held out on purpose: 2201 SE Commerce Ave, Stuart (9.43 AC, $10,000,000) pending Alex's call on the ownership
+# disclosure. Photos: drop Chapman's own file at static/listings/<loopnet id>.jpg and the card picks it up.
+CHAPMAN_URL = "https://chapmancresfl.com/"
+KC = "Karlin Daniel"
+LISTINGS = [
+    # sale
+    dict(deal="sale", id="39049855", slug="3240-SE-Kanner-Hwy-Stuart-FL", street="3240 SE Kanner Hwy", city="Stuart", zip="34994",
+         kind="Office", size="1,100 SF office building · 0.21 AC lot", built="1959", price="$675,000", agent=KC),
+    dict(deal="sale", id="39049854", slug="1001-S-Kanner-Hwy-Stuart-FL", street="1001 S Kanner Hwy", city="Stuart", zip="",
+         kind="Specialty", size="16,000 SF lodge and meeting hall · 2.29 AC lot", built="1955", price="Price upon request", agent=KC),
+    dict(deal="sale", id="30850238", slug="1150-Bell-Ave-Fort-Pierce-FL", street="1150 Bell Ave", city="Fort Pierce", zip="",
+         kind="Industrial", size="19,380 SF industrial · 2.63 AC lot", built="1956", price="$2,500,000", agent=KC),
+    dict(deal="sale", id="43284479", slug="1239-SE-Indian-St-Stuart-FL", street="1239 SE Indian St", city="Stuart", zip="34997",
+         kind="Flex", size="1,685 SF flex condo", built="", price="$459,000", agent="John Chapman"),
+    dict(deal="sale", id="43027678", slug="2602-2630-SE-Willoughby-Blvd-Stuart-FL", street="2602-2630 SE Willoughby Blvd", city="Stuart", zip="34994",
+         kind="Office / medical", size="2,640 SF office condo", built="", price="$680,000", agent="John Chapman"),
+    dict(deal="sale", id="30954785", slug="755-W-Midway-Rd-Fort-Pierce-FL", street="755 W Midway Rd", city="Fort Pierce", zip="",
+         kind="Land", size="0.82 AC commercial lot", built="", price="$375,000", agent="John Chapman"),
+    # lease
+    dict(deal="lease", id="42529506", slug="4816-SE-Railway-Ave-Stuart-FL", street="4816 SE Railway Ave", city="Stuart", zip="34997",
+         kind="Office", size="900 SF office · 1 space", built="1954", price="$34.00 SF/YR", agent=KC),
+    dict(deal="lease", id="29555557", slug="759-SW-Federal-Hwy-Stuart-FL", name="Royal Palm Financial Center", street="759 SW Federal Hwy", city="Stuart", zip="34994",
+         kind="Office", size="1,338–7,453 SF office · 4 spaces", built="1989", price="$29.50 SF/YR", agent="John Chapman"),
+    dict(deal="lease", id="4207720", slug="1111-SE-Federal-Hwy-Stuart-FL", name="Royal Palm South", street="1111 SE Federal Hwy", city="Stuart", zip="34994",
+         kind="Office / medical", size="303–5,281 SF · 3 spaces", built="1982", price="$25.50 SF/YR", agent="John Chapman"),
+    dict(deal="lease", id="41777421", slug="610-628-SE-Central-Pky-Stuart-FL", name="Central Parkway Professional Plaza", street="610-628 SE Central Pky", city="Stuart", zip="34994",
+         kind="Office", size="1,763 SF office · 1 space", built="2004", price="$22.00 SF/YR", agent="John Chapman"),
+    dict(deal="lease", id="30366945", slug="1605-NW-Federal-Hwy-Stuart-FL", name="North Stuart Centre", street="1605 NW Federal Hwy", city="Stuart", zip="34994",
+         kind="Office / retail", size="2,584 SF · 1 space", built="2000", price="$20.00 SF/YR", agent="John Chapman"),
+    dict(deal="lease", id="34522178", slug="7766-SW-Ellipse-Way-Stuart-FL", street="7766 SW Ellipse Way", city="Stuart", zip="34997",
+         kind="Industrial", size="3,063–19,263 SF warehouse near I-95 · 3 spaces", built="1999", price="$16.00–$19.00 SF/YR", agent="Janine Landolina"),
+    dict(deal="lease", id="42202805", slug="857-SW-Enterprise-Way-Stuart-FL", street="857 SW Enterprise Way", city="Stuart", zip="34997",
+         kind="Industrial", size="6,150 SF in 3,075 SF units with offices · 2 spaces", built="2005", price="$17.00 SF/YR", agent="Janine Landolina"),
+    dict(deal="lease", id="41364399", slug="11900-SE-Federal-Hwy-Hobe-Sound-FL", street="11900 SE Federal Hwy", city="Hobe Sound", zip="33455",
+         kind="Office", size="8,000 SF office · 1 space", built="1972", price="$25.00 SF/YR", agent="John Chapman"),
+    dict(deal="lease", id="17278331", slug="580-584-NW-University-Blvd-Port-Saint-Lucie-FL", name="PSL Business Center", street="580-584 NW University Blvd", city="Port Saint Lucie", zip="34986",
+         kind="Office", size="1,475–25,025 SF office · 4 spaces", built="2006", price="$25.00–$30.00 SF/YR", agent="John Chapman"),
+    dict(deal="lease", id="37220565", slug="6550-6564-S-US-Highway-1-Port-Saint-Lucie-FL", street="6550-6564 S US Highway 1", city="Port Saint Lucie", zip="34952",
+         kind="Office", size="3,250 SF office · 1 space", built="1992", price="$21.00 SF/YR", agent="John Chapman"),
+    dict(deal="lease", id="42204524", slug="11950-SW-Tom-Mackie-Blvd-Port-Saint-Lucie-FL", name="Tradition Flex Space", street="11950 SW Tom Mackie Blvd", city="Port Saint Lucie", zip="34953",
+         kind="Flex", size="3,600 SF flex · 3 spaces", built="2025", price="$25.00 SF/YR", agent="Janine Landolina"),
+    dict(deal="lease", id="42341191", slug="1270-Bell-Ave-Fort-Pierce-FL", street="1270 Bell Ave", city="Fort Pierce", zip="34982",
+         kind="Industrial", size="13,000 SF industrial · 1 space", built="1982", price="$16.80 SF/YR", agent="John Chapman"),
+    dict(deal="lease", id="40803010", slug="3801-3815-Oleander-Ave-Fort-Pierce-FL", street="3801-3815 Oleander Ave", city="Fort Pierce", zip="34982",
+         kind="Flex / industrial", size="3,000 SF · 2 spaces", built="2023", price="$18.40 SF/YR", agent="John Chapman"),
+    dict(deal="lease", id="40772926", slug="205-Coastal-Ln-West-Melbourne-FL", name="West Melbourne Business Center", street="205 Coastal Ln", city="West Melbourne", zip="32904",
+         kind="Flex / industrial", size="752–17,232 SF · 9 spaces", built="2026", price="$18.00 SF/YR", agent="Janine Landolina"),
+    dict(deal="lease", id="41707784", slug="215-Coastal-Ln-West-Melbourne-FL", name="I-95 & US 192 build-to-suit", street="215 Coastal Ln", city="West Melbourne", zip="32904",
+         kind="Industrial", size="50,000 SF build-to-suit on 6 AC", built="", price="Price upon request", agent="Janine Landolina"),
+]
+
+
+def listing_card(x, where="listings"):
+    is_kc = x["agent"] == KC
+    url = f'https://www.loopnet.com/Listing/{x["slug"]}/{x["id"]}/'
+    photo_file = ROOT / "static" / "listings" / f'{x["id"]}.jpg'
+    if photo_file.exists():
+        ph = (f'<img src="/listings/{x["id"]}.jpg" alt="{e(x["street"])}, {e(x["city"])}" width="800" height="600" '
+              'loading="lazy">')
+    else:
+        ph = f'<span class="lc-ph" aria-hidden="true">{e(x["kind"])}</span>'
+    name = f'<p class="lc-name">{e(x["name"])}</p>' if x.get("name") else ""
+    built = f' · Built {e(x["built"])}' if x["built"] else ""
+    agent = ("KC Daniel, Broker Associate" if is_kc else e(x["agent"]))
+    tag = '<span class="lc-tag">KC’s listing</span>' if is_kc else ""
+    return f"""<li class="lc{' lc-kc' if is_kc else ''}" data-deal="{x['deal']}" data-kind="{e(x['kind'])}">
+  <div class="lc-photo">{ph}{tag}</div>
+  <div class="lc-body">
+    <p class="lc-kind">{e(x['kind'])} for {x['deal']}</p>
+    {name}<h3>{e(x['street'])}</h3>
+    <p class="lc-city">{e(x['city'])}, FL {e(x['zip'])}</p>
+    <p class="lc-price">{e(x['price'])}</p>
+    <p class="lc-size">{e(x['size'])}{built}</p>
+    <p class="lc-agent">Listing agent: {agent}<br>Listed by <a href="{CHAPMAN_URL}" rel="noopener">Chapman Commercial Real Estate</a></p>
+    <p class="lc-links"><a href="{url}" rel="noopener" target="_blank" data-where="{where}">Full details on LoopNet</a></p>
+  </div>
+</li>"""
+
+
+def listing_grid(rows, where="listings"):
+    return '<ul class="lcards">' + "".join(listing_card(x, where) for x in rows) + "</ul>"
+
+
 # ---------------------------------------------------------------- template
 def page(path, title, description, body, partner=True, index=True, jsonld=None):
     cur = ' aria-current="page"'
@@ -271,7 +361,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
         <p>{e(STREET)}<br>{e(CITY_LINE)}</p>
       </div>
       <nav aria-label="Footer"><h2>The work</h2><ul>
-        <li><a href="/sell/">Sell</a></li><li><a href="/buy/">Buy &amp; Invest</a></li><li><a href="/lease/">Lease</a></li>
+        <li><a href="/sell/">Sell</a></li><li><a href="/buy/">Buy &amp; Invest</a></li><li><a href="/lease/">Lease</a></li><li><a href="/listings/">Listings</a></li>
         <li><a href="/auctions/">Auctions</a></li><li><a href="/distressed/">Lenders and receivers</a></li>
         <li><a href="/benefit-auctions/">Benefit auctions</a></li></ul></nav>
       <nav aria-label="About"><h2>Daniel Commercial</h2><ul>
@@ -279,7 +369,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
         <li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sms-terms/">SMS terms</a></li></ul></nav>
     </div>
     <div class="legal">
-      <p>{e(LICENSE_LINE)}</p>
+      <p>{LICENSE_HTML}</p>
       <p>Price ranges are broker opinions of value, not appraisals. KC Daniel holds a law degree; nothing on this site is legal or tax advice, and contacting KC does not create an attorney-client relationship.</p>
     </div>
   </div>
@@ -358,6 +448,10 @@ def home():
                    defs([(e(k), e(v)) for k, v in RECORD]))
     how = split("How KC works for you", "", promises(FOUR_LINES))
     body += section(work) + section(calls, "pale") + section(record, "on-navy") + section(how) + section(towns_block(), "pale")
+    kc = [x for x in LISTINGS if x["agent"] == KC]
+    body += section(f'<div class="split"><div><h2>KC’s current listings</h2><p class="intro">Listed by KC through '
+                    f'Chapman Commercial Real Estate. {len(LISTINGS)} Chapman listings in all are on the listings page.'
+                    f'</p></div><div class="lc-more">{btn("See all listings", "/listings/")}</div></div>' + listing_grid(kc, "home"), "pale")
     body += contact_block()
     return page("/", "KC Daniel | Commercial Real Estate Broker & Auctioneer, Stuart FL | Daniel Commercial",
                 "KC Daniel prices, sells, auctions and leases commercial property on the Treasure Coast. 2010 Florida "
@@ -547,7 +641,7 @@ def about():
     body += section(split("KC’s background", "", bio))
     body += section(split("The record", "", defs([(e(k), e(v)) for k, v in RECORD])), "on-navy")
     body += section(towns_block(), "pale")
-    body += section(split("Licenses", "", f'<p class="measure">{e(LICENSE_LINE)}</p>'
+    body += section(split("Licenses", "", f'<p class="measure">{LICENSE_HTML}</p>'
                           f'<p class="measure muted">Office: {e(ADDRESS)}.</p>'))
     person = {"@context": "https://schema.org", "@type": "Person", "name": "KC Daniel", "jobTitle": "Broker Associate",
               "worksFor": {"@type": "RealEstateAgent", "name": "Chapman Commercial Real Estate, Inc."},
@@ -629,13 +723,26 @@ def distressed():
 
 
 def listings():
-    body = hero("Listings", "Commercial property listings",
-                "Current listings appear here once they’re approved for publication.")
-    body += section(f'<div class="empty"><h2>No listings are published right now</h2><p>Call KC at '
-                    f'{tel(where="listings")} for what’s coming to market, or send your criteria and he’ll call when '
-                    f'something fits.</p>{btn("Send your criteria", "/buy/#criteria")}</div>')
-    return page("/listings/", "Commercial Property Listings, Stuart FL | Daniel Commercial",
-                "Commercial property for sale and lease from Daniel Commercial in Stuart, FL.", body, index=False)
+    sale = [x for x in LISTINGS if x["deal"] == "sale"]
+    lease = [x for x in LISTINGS if x["deal"] == "lease"]
+    kinds = sorted({x["kind"].split(" / ")[0] for x in LISTINGS})
+    chips = "".join(f'<button type="button" data-kind="{e(k)}">{e(k)}</button>' for k in kinds)
+    body = hero("Listings", "Commercial property for sale and lease",
+                f"{len(sale)} properties for sale and {len(lease)} for lease from Chapman Commercial Real Estate, "
+                "KC’s brokerage, from Hobe Sound to Fort Pierce. KC’s own listings are marked.",
+                btn("For sale", "#sale", "light") + btn("For lease", "#lease", "line"))
+    filt = (f'<div class="lfilter" data-lfilter role="group" aria-label="Filter by property type">'
+            f'<button type="button" data-kind="" aria-pressed="true">All types</button>{chips}</div>')
+    note = (f'<p class="lnote">Listings are Chapman Commercial Real Estate’s, shown with each listing agent. Prices, sizes '
+            f'and availability come from the listing and can change; confirm before relying on them. Last checked '
+            f'{UPDATED}. To ask about any of them, call {tel(where="listings")}.</p>')
+    body += section(filt + f'<h2 id="sale-h">For sale</h2>' + listing_grid(sale), id_="sale")
+    body += section(f'<h2>For lease</h2>' + listing_grid(lease) + note, "pale", "lease")
+    body += callout("Don’t see the right one?", "Send KC what you need. He’ll call when something fits, "
+                    "including property that isn’t on the market yet.", btn("Send your criteria", "/buy/#criteria", "light"))
+    return page("/listings/", "Commercial Property for Sale & Lease, Stuart & Treasure Coast | Daniel Commercial",
+                "Office, industrial, flex and land for sale and lease in Stuart, Port St. Lucie, Fort Pierce and Hobe "
+                "Sound, listed by Chapman Commercial Real Estate.", body)
 
 
 def closed():
@@ -736,7 +843,7 @@ PAGES = {
     "distressed/index.html": ("/distressed/", distressed, True),
     "contact/index.html": ("/contact/", contact, True),
     "benefit-auctions/index.html": ("/benefit-auctions/", benefit, True),
-    "listings/index.html": ("/listings/", listings, False),
+    "listings/index.html": ("/listings/", listings, True),
     "closed-transactions/index.html": ("/closed-transactions/", closed, False),
     "privacy/index.html": ("/privacy/", privacy, True),
     "sms-terms/index.html": ("/sms-terms/", sms_terms, True),

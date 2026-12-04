@@ -31,6 +31,20 @@
     if (a) track("click_to_call", { location: a.getAttribute("data-where") || "page", page: location.pathname });
   });
 
+  // Listings type filter: hides cards whose type doesn't match; empty kind shows all.
+  var lf = document.querySelector("[data-lfilter]");
+  if (lf) {
+    lf.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var k = b.getAttribute("data-kind");
+      lf.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      document.querySelectorAll(".lc").forEach(function (c) {
+        var show = !k || (c.getAttribute("data-kind") || "").indexOf(k) === 0;
+        if (show) c.removeAttribute("hidden"); else c.setAttribute("hidden", "");
+      });
+    });
+  }
+
   // Lead forms
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     var started = false;

@@ -8,5 +8,6 @@ https://kc-commercial.vercel.app/attorneys-lenders/
 https://kc-commercial.vercel.app/distressed/
 https://kc-commercial.vercel.app/contact/
 https://kc-commercial.vercel.app/benefit-auctions/
+https://kc-commercial.vercel.app/listings/
 https://kc-commercial.vercel.app/privacy/
 https://kc-commercial.vercel.app/sms-terms/

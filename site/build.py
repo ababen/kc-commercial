@@ -267,51 +267,75 @@ LISTINGS = [
 ]
 
 
-# Main photo of each listing as Chapman's LoopNet feed serves it (images1.loopnet.com/i2/<path>), shown at
-# that address. A local file at static/listings/<loopnet id>.jpg wins over it; a broken image falls back to the panel.
-LOOPNET_IMG = "https://images1.loopnet.com/i2/"
-PHOTOS = {
-    "17278331": "l729Dy6nqYVWTSa_w9DE6xucxDbEp1ToP2we8rWqwO4/115/office-property-for-lease-580-584-nw-university-blvd-port-saint-lucie-fl-34986.jpg",
-    "29555557": "QRYDvr_jqzcAGCcBiO-bsmluRC6-xrh6BjvplR676RE/115/office-property-for-lease-759-sw-federal-hwy-stuart-fl-34994.jpg",
-    "30366945": "gGOvIVdfyiGa1hwVgY9ZtI5lVx0_SfTN6U8SFMwJYQo/115/office-retail-property-for-lease-1605-nw-federal-hwy-stuart-fl-34994.jpg",
-    "30850238": "SzZ4jORqJZB4yYHiW4aWtUpKMnRmd7TgQMzfwxPxwX8/115/industrial-property-for-sale-1150-bell-ave-fort-pierce-fl-34982.jpg",
-    "30954785": "u3KbsO5Ti30Er6rUAH6YWa2HSPYx_cWq-QsY7tH8XQI/115/land-property-for-sale-755-w-midway-rd-fort-pierce-fl-34982.jpg",
-    "34522178": "W1io6OESu4AW-DVZy0D6pTjztLxOW5BRAJxLIzDzPzI/115/industrial-property-for-lease-7766-sw-ellipse-way-stuart-fl-34997.jpg",
-    "37220565": "SulDQ5CsK_eghlsdOV4lq9byoHw3zTpNnhlk6kn3vBE/115/office-property-for-lease-6550-6564-s-us-highway-1-port-saint-lucie-fl-34952.jpg",
-    "39049854": "XWiHvepSU8OtK5-fCHreJ7cc68uZp3bT_zeH1OOreUg/115/specialty-property-for-sale-1001-s-kanner-hwy-stuart-fl-34994.jpg",
-    "39049855": "sKjVXtYangNI_lo-qbtRSgcVusYkCd4PdOe6GcyXVq4/115/office-property-for-sale-3240-se-kanner-hwy-stuart-fl-34994.jpg",
-    "40772926": "3aIoZEryKFc-ivXR_0M8WO72vb-0HelCPWZ8F1JfoHQ/115/flex-industrial-property-for-lease-205-coastal-ln-west-melbourne-fl-32904.png",
-    "40803010": "1ND4V-q2zBY0Jdc_uXCJoSdUoX7C9A7Oh6AfqY2CpHg/115/flex-industrial-property-for-lease-3801-3815-oleander-ave-fort-pierce-fl-34982.png",
-    "41364399": "m8AR2ypY6RyQE4-IKtue3jNV8rOSifvAjLJdBDGrbnQ/115/office-property-for-lease-11900-se-federal-hwy-hobe-sound-fl-33455.jpg",
-    "41707784": "h84nC9NxzthWYx-ORn6iAe_TLypUL4Q-lWm08y55No0/115/industrial-property-for-lease-215-coastal-ln-west-melbourne-fl-32904.jpg",
-    "41777421": "LiquqZ6m2h5KKn0c1yLw45nf5THx_piiRj6Z2QUnJvA/115/office-property-for-lease-610-628-se-central-pky-stuart-fl-34994.jpg",
-    "4207720": "ja2cOI8b0gKlbbORDcRrpYtpXkeOfFZKsDT0P9p3jJ8/115/office-medical-property-for-lease-1111-se-federal-hwy-stuart-fl-34994.jpg",
-    "42202805": "HCtIT2ImtD6udiEOYcat8VtD7RD5Rq97CcGLVLIYcPA/115/industrial-property-for-lease-857-sw-enterprise-way-stuart-fl-34997.jpg",
-    "42204524": "r1QikYratlPu1wvhObRfhGjiLo6On_RVzlixk7EERdw/115/flex-property-for-lease-11950-sw-tom-mackie-blvd-port-saint-lucie-fl-34953.jpg",
-    "42341191": "zDyhXjEZIKEAx3VmTSN28NT2_6-w06U9W_zf3JZzqY0/115/industrial-property-for-lease-1270-bell-ave-fort-pierce-fl-34982.jpg",
-    "42529506": "I4FlXsLc0e0I5bMPPkbbHSFkFBRNpuJYaXWiJM8ydqY/115/office-property-for-lease-4816-se-railway-ave-stuart-fl-34997.png",
-    "43027678": "94QUDmsPZ_QtN7Q3HJwiDWpHTs4BQpCOLbV0yUnvEL4/115/office-medical-property-for-sale-2602-2630-se-willoughby-blvd-stuart-fl-34994.png",
-    "43284479": "K0FCXdOtgEwRYBAgTz9G3BnvzVg3fGXutNT_rVeUlIQ/115/flex-property-for-sale-1239-se-indian-st-stuart-fl-34997.jpg",
+# Map pin for each listing: US Census geocoder (address match). Entries ending in True are street-level only
+# (OpenStreetMap street match), so the map is zoomed out one step and shows the street, not the building.
+GEO = {
+    "17278331": (27.321815, -80.405473),
+    "29555557": (27.192811, -80.256058),
+    "30366945": (27.224641, -80.264267),
+    "30850238": (27.396569, -80.338975),
+    "30954785": (27.374214, -80.331562),
+    "34522178": (27.111413, -80.266382),
+    "37220565": (27.345863, -80.325703),
+    "39049854": (27.189785, -80.253004),
+    "39049855": (27.165846, -80.250075),
+    "40772926": (28.08224, -80.703534, True),
+    "40803010": (27.389132, -80.334016),
+    "41364399": (27.059579, -80.136829),
+    "41707784": (28.08224, -80.703534, True),
+    "41777421": (27.180807, -80.246447),
+    "4207720": (27.189699, -80.249759),
+    "42202805": (27.110479, -80.264918),
+    "42204524": (27.250766, -80.423226, True),
+    "42341191": (27.396627, -80.339886),
+    "42529506": (27.146149, -80.199027),
+    "43027678": (27.17322, -80.246811),
+    "43284479": (27.162612, -80.235804),
 }
+# Same listing on Crexi (Chapman's Crexi profiles, checked Dec 4, 2026). Crexi redirects /lease/properties/<id>.
+CREXI = {"41364399": "lease/1223535", "40803010": "lease/1198357", "4207720": "lease/1161100",
+         "37220565": "lease/1143993", "17278331": "lease/894578"}
+MAP_ZOOM = 16
+
+
+def map_tiles(lat, lon, z):
+    """3x3 OpenStreetMap tiles around the point. Returns the tiles and the point's x/y offset inside them in px,
+    so CSS can put the point at the centre of the frame. Free, no key; attribution is printed on the card."""
+    import math
+    n = 2 ** z
+    xt = (lon + 180) / 360 * n
+    yt = (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
+    x0, y0 = int(xt) - 1, int(yt) - 1
+    imgs = "".join(f'<img src="https://tile.openstreetmap.org/{z}/{x0 + c}/{y0 + r}.png" alt="" width="256" '
+                   'height="256" loading="lazy" decoding="async">' for r in range(3) for c in range(3))
+    return imgs, round((xt - x0) * 256), round((yt - y0) * 256)
 
 
 def listing_card(x, where="listings"):
     is_kc = x["agent"] == KC
     url = f'https://www.loopnet.com/Listing/{x["slug"]}/{x["id"]}/'
     photo_file = ROOT / "static" / "listings" / f'{x["id"]}.jpg'
+    q = f'{x["street"]}, {x["city"]}, FL {x["zip"]}'.strip()
+    gmaps = "https://www.google.com/maps/search/?api=1&query=" + q.replace(" ", "+").replace(",", "%2C")
     if photo_file.exists():
         ph = (f'<img src="/listings/{x["id"]}.jpg" alt="{e(x["street"])}, {e(x["city"])}" width="800" height="600" '
               'loading="lazy">')
-    elif x["id"] in PHOTOS:
-        ph = (f'<span class="lc-ph" aria-hidden="true">{e(x["kind"])}</span>'
-              f'<img src="{LOOPNET_IMG}{PHOTOS[x["id"]]}" alt="{e(x["street"])}, {e(x["city"])}" width="800" '
-              'height="600" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">')
+    elif x["id"] in GEO:
+        lat, lon, *rough = GEO[x["id"]]
+        tiles, ox, oy = map_tiles(lat, lon, MAP_ZOOM - 1 if rough else MAP_ZOOM)
+        ph = (f'<a class="lc-map" href="{gmaps}" rel="noopener" target="_blank" aria-label="Map of {e(q)}, opens '
+              f'Google Maps" style="--ox:{ox}px;--oy:{oy}px"><span class="lc-tiles">{tiles}</span>'
+              '<span class="lc-pin"></span></a>'
+              '<a class="lc-osm" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap</a>')
     else:
         ph = f'<span class="lc-ph" aria-hidden="true">{e(x["kind"])}</span>'
     name = f'<p class="lc-name">{e(x["name"])}</p>' if x.get("name") else ""
     built = f' · Built {e(x["built"])}' if x["built"] else ""
     agent = ("KC Daniel, Broker Associate" if is_kc else e(x["agent"]))
     tag = '<span class="lc-tag">KC’s listing</span>' if is_kc else ""
+    cx = CREXI.get(x["id"])
+    crexi = (f'<a href="https://www.crexi.com/{cx.split("/")[0]}/properties/{cx.split("/")[1]}" rel="noopener" '
+             f'target="_blank" data-where="{where}">Crexi</a>') if cx else ""
     return f"""<li class="lc{' lc-kc' if is_kc else ''}" data-deal="{x['deal']}" data-kind="{e(x['kind'])}">
   <div class="lc-photo">{ph}{tag}</div>
   <div class="lc-body">
@@ -321,7 +345,7 @@ def listing_card(x, where="listings"):
     <p class="lc-price">{e(x['price'])}</p>
     <p class="lc-size">{e(x['size'])}{built}</p>
     <p class="lc-agent">Listing agent: {agent}<br>Listed by <a href="{CHAPMAN_URL}" rel="noopener">Chapman Commercial Real Estate</a></p>
-    <p class="lc-links"><a href="{url}" rel="noopener" target="_blank" data-where="{where}">Full details on LoopNet</a></p>
+    <p class="lc-links"><a href="{url}" rel="noopener" target="_blank" data-where="{where}">Full details on LoopNet</a>{crexi}</p>
   </div>
 </li>"""
 

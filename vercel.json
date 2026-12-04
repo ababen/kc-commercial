@@ -15,6 +15,21 @@
       "source": "/lander/",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/investors/",
+      "destination": "/buy/",
+      "permanent": false
+    },
+    {
+      "source": "/partners/",
+      "destination": "/attorneys-lenders/",
+      "permanent": false
+    },
+    {
+      "source": "/listings/:slug/",
+      "destination": "/listings/",
+      "permanent": false
     }
   ]
 }

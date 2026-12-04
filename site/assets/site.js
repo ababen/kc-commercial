@@ -1,76 +1,86 @@
-// Daniel Real Estate — form handling and mobile nav. No dependencies.
-// Forms post to /api/lead (Vercel Function), which forwards to the GoHighLevel webhook in GHL_WEBHOOK_URL.
-// If the endpoint is unreachable or not configured, the form tells the visitor to call.
-window.DRE_CONFIG = window.DRE_CONFIG || { FORM_ENDPOINT: "/api/lead/", PHONE: "(772) 732-0206" };
-
+// Daniel Commercial: mobile menu, lead forms, analytics events. No dependencies.
+// Every form posts JSON to /api/lead/ (Vercel Function), which forwards it to the GoHighLevel webhook
+// in GHL_WEBHOOK_URL. Until that variable is set the endpoint answers 503 and the form asks the visitor to call.
 (function () {
-  var cfg = window.DRE_CONFIG;
+  var PHONE = "(772) 732-0206";
+  var ENDPOINT = "/api/lead/";
 
-  // Mobile nav sheet
-  var toggle = document.querySelector("[data-nav-toggle]");
-  var sheet = document.getElementById("nav-sheet");
+  // Vercel Web Analytics custom events (queued until the script loads), plus GA4 if it is ever added.
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  function track(name, data) {
+    try { window.va("event", { name: name, data: data || {} }); } catch (e) {}
+    if (window.gtag) window.gtag("event", name, data || {});
+  }
+
+  // Mobile menu
+  var toggle = document.querySelector("[data-menu]");
+  var sheet = document.getElementById("sheet");
   if (toggle && sheet) {
     toggle.addEventListener("click", function () {
       var open = sheet.hasAttribute("hidden");
       if (open) sheet.removeAttribute("hidden"); else sheet.setAttribute("hidden", "");
       toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Close" : "Menu";
     });
   }
 
-  // Listing filters
-  var filters = document.querySelectorAll("[data-filter]");
-  function applyFilters() {
-    var want = {};
-    filters.forEach(function (f) { if (f.value) want[f.dataset.filter] = f.value; });
-    var shown = 0;
-    document.querySelectorAll("[data-listing]").forEach(function (card) {
-      var ok = Object.keys(want).every(function (k) { return card.dataset[k] === want[k]; });
-      card.hidden = !ok;
-      if (ok) shown++;
-    });
-    var empty = document.getElementById("listings-empty");
-    if (empty) empty.hidden = shown !== 0;
-  }
-  filters.forEach(function (f) { f.addEventListener("change", applyFilters); });
+  // Phone clicks
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) track("click_to_call", { location: a.getAttribute("data-where") || "page", page: location.pathname });
+  });
 
-  // Inquiry forms
-  document.querySelectorAll("form[data-inquiry]").forEach(function (form) {
+  // Lead forms
+  document.querySelectorAll("form[data-form]").forEach(function (form) {
+    var started = false;
+    form.addEventListener("focusin", function () {
+      if (!started) { started = true; track("form_start", { form: form.getAttribute("data-form") }); }
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var ok = true;
-      form.querySelectorAll(".dre-field").forEach(function (f) { f.classList.remove("dre-field--error"); var m = f.querySelector(".dre-field__error"); if (m) m.remove(); });
-      function fail(name, msg) {
-        ok = false;
-        var field = form.querySelector('[name="' + name + '"]').closest(".dre-field");
-        field.classList.add("dre-field--error");
-        var d = document.createElement("div"); d.className = "dre-field__error"; d.textContent = msg; field.appendChild(d);
+      var status = form.querySelector("[data-status]");
+      form.querySelectorAll(".field.error").forEach(function (f) {
+        f.classList.remove("error");
+        var m = f.querySelector(".err"); if (m) m.remove();
+      });
+      var first = null;
+      function fail(el, msg) {
+        var f = el.closest(".field"); f.classList.add("error");
+        var d = document.createElement("p"); d.className = "err"; d.id = el.id + "-err"; d.textContent = msg;
+        f.appendChild(d); el.setAttribute("aria-describedby", d.id); el.setAttribute("aria-invalid", "true");
+        if (!first) first = el;
       }
-      if (!form.name.value.trim()) fail("name", "Enter your name.");
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value)) fail("email", "Enter a valid email.");
-      if (!ok) return;
+      form.querySelectorAll("[required]").forEach(function (el) {
+        el.removeAttribute("aria-invalid");
+        if (!el.value.trim()) fail(el, "Enter " + (el.getAttribute("data-what") || "this") + ".");
+      });
+      var email = form.querySelector('input[type="email"]');
+      if (email && email.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) fail(email, "Enter a valid email address.");
+      var phone = form.querySelector('input[name="phone"]');
+      if (phone && email && !phone.value.trim() && !email.value.trim()) fail(phone, "Enter a phone number or an email address.");
+      if (first) { first.focus(); return; }
 
-      var data = {};
+      var data = { form: form.getAttribute("data-form"), page: location.pathname };
       new FormData(form).forEach(function (v, k) { data[k] = v; });
-      data.page = location.pathname;
-      data.submitted_at = new Date().toISOString();
+      var sms = form.querySelector('input[name="sms_consent"]');
+      data.sms_consent = !!(sms && sms.checked);
 
-      var status = form.querySelector("[data-form-status]");
-      if (!cfg.FORM_ENDPOINT) {
-        status.textContent = "This form is not connected yet. Please call " + cfg.PHONE + ".";
-        status.className = "dre-field__error";
-        return;
-      }
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
-      fetch(cfg.FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          form.innerHTML = '<p class="dre-form__success">Received. We reply within one business day.</p>';
+      status.className = "form-status"; status.textContent = "Sending…";
+      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function () {
+          track("generate_lead", { form: data.form });
+          var done = document.createElement("div");
+          done.className = "form-done"; done.setAttribute("tabindex", "-1");
+          done.innerHTML = "<h3>Sent to KC</h3><p>KC’s office has it and will reach you at the number or email you gave. If it can’t wait, call <a href=\"tel:+17727320206\">" + PHONE + "</a>.</p>";
+          form.replaceWith(done); done.focus();
         })
         .catch(function () {
           btn.disabled = false;
-          status.textContent = "Something went wrong. Please call " + cfg.PHONE + ".";
-          status.className = "dre-field__error";
+          status.className = "form-status bad";
+          status.innerHTML = "That didn’t go through. Please call <a href=\"tel:+17727320206\">" + PHONE + "</a>.";
         });
     });
   });

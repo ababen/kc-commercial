@@ -303,3 +303,5 @@ form.lead-form { max-width: 620px; }
 .lnote { margin-top: 32px !important; font-size: 14px; color: var(--muted); max-width: 80ch; }
 .lc-more { align-self: end; }
 .lc-photo:has(.lc-ph) { aspect-ratio: 16 / 7; }
+.lc-photo img { position: absolute; inset: 0; }
+.lc-photo:has(img) { aspect-ratio: 4 / 3; }

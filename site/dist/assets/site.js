@@ -2,7 +2,8 @@
 // Every form posts JSON to /api/lead/ (Vercel Function), which forwards it to the GoHighLevel webhook
 // in GHL_WEBHOOK_URL. Until that variable is set the endpoint answers 503 and the form asks the visitor to call.
 (function () {
-  var PHONE = "(772) 732-0206";
+  var PHONE = document.body.getAttribute("data-phone") || "(772) 732-0206";
+  var TEL = document.body.getAttribute("data-tel") || "+17727320206";
   var ENDPOINT = "/api/lead/";
 
   // Vercel Web Analytics custom events (queued until the script loads), plus GA4 if it is ever added.
@@ -74,13 +75,13 @@
           track("generate_lead", { form: data.form });
           var done = document.createElement("div");
           done.className = "form-done"; done.setAttribute("tabindex", "-1");
-          done.innerHTML = "<h3>Sent to KC</h3><p>KC’s office has it and will reach you at the number or email you gave. If it can’t wait, call <a href=\"tel:+17727320206\">" + PHONE + "</a>.</p>";
+          done.innerHTML = "<h3>Sent to KC</h3><p>KC’s office has it and will reach you at the number or email you gave. If it can’t wait, call <a href=\"tel:" + TEL + "\">" + PHONE + "</a>.</p>";
           form.replaceWith(done); done.focus();
         })
         .catch(function () {
           btn.disabled = false;
           status.className = "form-status bad";
-          status.innerHTML = "That didn’t go through. Please call <a href=\"tel:+17727320206\">" + PHONE + "</a>.";
+          status.innerHTML = "That didn’t go through. Please call <a href=\"tel:" + TEL + "\">" + PHONE + "</a>.";
         });
     });
   });

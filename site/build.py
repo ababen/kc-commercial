@@ -19,8 +19,10 @@ REPO = ROOT.parent
 DIST = ROOT / "dist"
 
 # ---------------------------------------------------------------- facts (keep every fact in one place)
-PHONE = "(772) 732-0206"
-PHONE_TEL = "+17727320206"
+# Commercial line. Auction pages use the auction line instead; never both on one page (brand guide, section 10).
+COMMERCIAL_PHONE = ("(772) 732-0206", "+17727320206")
+AUCTION_PHONE = ("(772) 732-0289", "+17727320289")
+PHONE, PHONE_TEL = COMMERCIAL_PHONE  # set per page by main()
 STREET = "100 SW Albany Ave, Suite 300"
 CITY_LINE = "Stuart, FL 34994"
 ADDRESS = f"{STREET}, {CITY_LINE}"
@@ -58,7 +60,8 @@ ORG = {
 
 
 # ---------------------------------------------------------------- building blocks
-def tel(label=PHONE, cls="", where="page"):
+def tel(label=None, cls="", where="page"):
+    label = label or PHONE
     c = f' class="{cls}"' if cls else ""
     return f'<a{c} href="tel:{PHONE_TEL}" data-where="{where}">{e(label)}</a>'
 
@@ -212,7 +215,8 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
     robots = '<meta name="robots" content="noindex, nofollow">\n' if (NOINDEX or not index) else ""
     draft = ('<div class="draft" role="note"><strong>Draft · Do not advertise.</strong> '
              'This site is a work in progress and is not approved for distribution.</div>\n') if DRAFT else ""
-    ld = [ORG] + (jsonld or [])
+    org = dict(ORG, telephone="+1-" + PHONE.replace("(", "").replace(") ", "-"))
+    ld = [org] + (jsonld or [])
     ld_tags = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     url = SITE_URL + path
     return f"""<!doctype html>
@@ -242,7 +246,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
 <link rel="stylesheet" href="/assets/site.css">
 {ld_tags}<script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body data-phone="{PHONE}" data-tel="{PHONE_TEL}">
 <a class="skip" href="#main">Skip to content</a>
 {draft}<header class="site-header">
   <div class="wrap">
@@ -722,7 +726,7 @@ def sms_terms():
 
 
 PAGES = {
-    "index.html": ("/", home, True),
+    "index.html": ("/", home, True),  # (path, builder, listed in sitemap)
     "sell/index.html": ("/sell/", sell, True),
     "buy/index.html": ("/buy/", buy, True),
     "lease/index.html": ("/lease/", lease, True),
@@ -739,6 +743,9 @@ PAGES = {
 }
 
 
+AUCTION_PAGES = {"/auctions/", "/benefit-auctions/"}
+
+
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -747,7 +754,9 @@ def main():
         shutil.copy(ROOT / "assets" / f, DIST / "assets" / f)
     shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
     shutil.copy(REPO / "concepts" / "og-image.jpg", DIST / "og-image.jpg")
-    for rel, (_, fn, _) in PAGES.items():
+    global PHONE, PHONE_TEL
+    for rel, (path, fn, _) in PAGES.items():
+        PHONE, PHONE_TEL = AUCTION_PHONE if path in AUCTION_PAGES else COMMERCIAL_PHONE
         p = DIST / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(fn(), encoding="utf-8")

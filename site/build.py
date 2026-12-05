@@ -643,6 +643,8 @@ def lease():
         ("Lease or sell", "Holding a building you may sell later? KC can price both paths so you can compare them."),
     ]))
     body += section(sides)
+    body += section('<h2>Space for lease now</h2><ul class="related"><li><a href="/office-space-for-lease-stuart-fl/">Office space for lease in Stuart</a></li>'
+                    '<li><a href="/warehouse-flex-space-for-lease-stuart-fl/">Warehouse and flex space for lease</a></li></ul>', "pale")
     body += section(f'<div class="split"><div><h2>Ask about leasing</h2><p class="intro">Tell KC the space or what '
                     f'you need. Or call {tel(where="lease")}.</p></div><div>{form}</div></div>', "pale", "lease-form")
     return page("/lease/", "Commercial Space for Lease, Stuart & Martin County FL | Daniel Commercial",
@@ -801,7 +803,10 @@ def listings():
             f'<button type="button" data-kind="" aria-pressed="true">All types</button>{chips}</div>')
     note = (f'<p class="lnote">Listings are Chapman Commercial Real Estate’s, shown with each listing agent. Prices, sizes '
             f'and availability come from the listing and can change; confirm before relying on them. Last checked '
-            f'{UPDATED}. To ask about any of them, call {tel(where="listings")}.</p>')
+            f'{UPDATED}. To ask about any of them, call {tel(where="listings")}.</p>'
+            '<ul class="related"><li><a href="/office-space-for-lease-stuart-fl/">Office space for lease in Stuart</a></li>'
+            '<li><a href="/warehouse-flex-space-for-lease-stuart-fl/">Warehouse and flex space for lease</a></li>'
+            '<li><a href="/commercial-property-for-sale-stuart-fl/">Commercial property for sale</a></li></ul>')
     body += section(filt + f'<h2 id="sale-h">For sale</h2>' + listing_grid(sale), id_="sale")
     body += section(f'<h2>For lease</h2>' + listing_grid(lease) + note, "pale", "lease")
     body += callout("Don’t see the right one?", "Send KC what you need. He’ll call when something fits, "
@@ -998,6 +1003,202 @@ def not_found():
     return "\n".join(l for l in html_.split("\n") if not l.startswith('<link rel="canonical"'))
 
 
+# ---------------------------------------------------------------- deal-type landing pages (search + future ads)
+# One page per deal type, built only where Chapman has live inventory. Listings come from LISTINGS, so the
+# pages change when the listings do. No invented rents, vacancy or market stats: the only numbers shown are
+# the asking prices on the listings themselves.
+MARTIN = {"Stuart", "Hobe Sound", "Palm City", "Jensen Beach", "Port Salerno"}
+ST_LUCIE = {"Port Saint Lucie", "Fort Pierce"}
+
+
+def _rate_range(rows):
+    """Lowest and highest asking rate printed on the listings, e.g. ('$20.00', '$34.00'). None if none parse."""
+    import re as _re
+    nums = []
+    for x in rows:
+        nums += [float(n.replace(",", "")) for n in _re.findall(r"\$([\d,]+\.?\d*)", x["price"])]
+    if not nums:
+        return None
+    return f"${min(nums):,.2f}", f"${max(nums):,.2f}"
+
+
+def _faq_ld(items):
+    import re as _re
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _re.sub("<[^>]+>", "", a)}}
+        for q, a in items]}
+
+
+def _deal_form(p, form_name, title, role_options, kind_default):
+    return lead_form(p, form_name, title,
+                     contact_fields(p)
+                     + _f(f"{p}-role", "role", "I am", "select", options=role_options)
+                     + _f(f"{p}-need", "message", "What you need", "textarea", wide=True, opt=True,
+                          ph=kind_default)
+                     + f'<input type="hidden" name="deal_type" value="{e(form_name)}">',
+                     "Send it to KC")
+
+
+def _deal_page(path, title, description, band, h1, lead, photo, listings_rows, listings_title, listings_note,
+               body_sections, faq_items, form, form_title, form_intro, related):
+    body = hero(band, h1, lead,
+                btn("See the spaces", "#available", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
+                photo=photo)
+    note = (f'<p class="lnote">{listings_note} Listings are Chapman Commercial Real Estate’s, shown with each listing '
+            f'agent. Prices, sizes and availability come from the listing and can change; confirm before relying on '
+            f'them. Last checked {UPDATED}.</p>')
+    body += section(f"<h2>{listings_title}</h2>" + listing_grid(listings_rows, path.strip("/")) + note, id_="available")
+    for i, s in enumerate(body_sections):
+        body += section(s, "pale" if i % 2 == 0 else "")
+    body += section(split("Questions people ask", "", faq(faq_items)), "pale" if len(body_sections) % 2 == 0 else "")
+    body += section(f'<div class="split"><div><h2>{form_title}</h2><p class="intro">{form_intro} Or call '
+                    f'{tel(where=path.strip("/"))}.</p></div><div>{form}</div></div>', "pale", "ask")
+    links = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in related)
+    body += section(f'<h2>Related</h2><ul class="related">{links}</ul>')
+    return page(path, title, description, body, jsonld=[_faq_ld(faq_items)])
+
+
+def office_lease_lp():
+    rows = [x for x in LISTINGS if x["deal"] == "lease" and x["kind"].startswith("Office") and x["city"] in MARTIN]
+    r = _rate_range(rows)
+    rates = (f" Asking rents on these run from {r[0]} to {r[1]} per square foot a year." if r else "")
+    corridors = split("Where Stuart’s office space is", "", defs([
+        ("Federal Highway", "The main office corridor through Stuart, with visible buildings that clients find easily."),
+        ("Central Parkway and Kanner Highway", "Professional plazas and office condos south and west of downtown."),
+        ("Downtown Stuart", "Smaller suites close to the courthouse and the waterfront."),
+    ]))
+    what = split("What KC does for a tenant", "You tell KC the use, the size and the budget. He does the rest.", defs([
+        ("The search", "Listed space from every brokerage, not just Chapman, plus space a landlord hasn’t listed yet."),
+        ("The real cost", "Base rent, plus the taxes, insurance and common-area charges (CAM) that come with it, so "
+         "you compare spaces on what you’ll actually pay."),
+        ("The terms", "Rent, term, renewal options, build-out and signage negotiated before you sign."),
+    ]))
+    landlord = split("Own office space in Martin County?", "", '<p class="measure">KC prices the space against what’s '
+                     'leasing now, markets it, screens tenants and negotiates the lease. <a href="/lease/">How landlord '
+                     'representation works</a>.</p>')
+    faqs = [
+        ("Who pays KC when I’m the tenant?", "Usually the landlord pays the leasing commission. KC tells you how he’s "
+         "paid, in writing, before you tour anything."),
+        ("Is the advertised rent what I’ll pay?", "Often not. Ask whether the rate is gross, modified gross or NNN. "
+         "With NNN you also pay a share of taxes, insurance and common-area costs, so two spaces at the same rate "
+         "can cost very different amounts."),
+        ("Can you find office space that isn’t listed?", "Often, yes. KC asks landlords directly about space coming "
+         "open, including space that never reaches LoopNet."),
+        ("How early should I start looking?", "Leave time for the search, the negotiation and any build-out. If your "
+         "current lease has a notice date, start well before it."),
+        ("Do you handle medical office?", "Yes. Medical office has its own needs, like plumbing, parking and "
+         "accessibility, and KC checks them before you see a space."),
+    ]
+    form = _deal_form("ol", "Office lease inquiry", "Tell KC what you need",
+                      ["A tenant looking for space", "A landlord", "Other"], "e.g. 2,000 SF office, Federal Hwy, by March")
+    return _deal_page(
+        "/office-space-for-lease-stuart-fl/",
+        "Office Space for Lease in Stuart, FL | Daniel Commercial",
+        "Office and medical office space for lease in Stuart, Hobe Sound and Martin County, FL. Current Chapman "
+        "Commercial Real Estate listings, plus tenant representation from KC Daniel.",
+        "Lease · Office", "Office space for lease in Stuart, FL",
+        "Office and medical office space in Stuart and Martin County, listed by Chapman Commercial Real Estate. "
+        "Tell KC the size and the budget and he’ll find it, including space that isn’t listed yet.",
+        (picture("office-glass", "Glass-fronted commercial office building", eager=True), ""),
+        rows, f"{len(rows)} office listings available now", rates.strip(),
+        [corridors, what, landlord], faqs, form, "Tell KC what you need",
+        "Size, area, budget and move-in date are enough to start.",
+        [("/listings/", "All Chapman listings"), ("/warehouse-flex-space-for-lease-stuart-fl/", "Warehouse and flex space for lease"),
+         ("/commercial-property-for-sale-stuart-fl/", "Commercial property for sale"), ("/lease/", "Landlord and tenant representation")])
+
+
+def warehouse_lease_lp():
+    rows = [x for x in LISTINGS if x["deal"] == "lease" and any(k in x["kind"] for k in ("Industrial", "Flex"))
+            and x["city"] in MARTIN | ST_LUCIE]
+    r = _rate_range(rows)
+    rates = (f" Asking rents on these run from {r[0]} to {r[1]} per square foot a year." if r else "")
+    areas = split("Where the warehouse and flex space is", "", defs([
+        ("Stuart, near I-95", "The industrial parks around SW Enterprise Way and SW Ellipse Way."),
+        ("Port St. Lucie", "Newer flex space in Tradition."),
+        ("Fort Pierce", "Larger industrial buildings around Bell Ave and Oleander Ave."),
+    ]))
+    check = split("What to check before you sign", "KC walks every space with these in hand.", defs([
+        ("Loading", "Dock-high or grade-level doors, how many, and how big. Can a box truck or a semi get in?"),
+        ("Clear height", "The usable height inside, which decides how high you can stack."),
+        ("Power", "Amps and phase. Equipment that needs three-phase power rules out a lot of buildings."),
+        ("Zoning", "Whether your use is allowed there, before you sign, not after."),
+        ("Office share", "How much of the space is finished office, and whether you need more or less."),
+    ]))
+    landlord = split("Own warehouse or flex space?", "", '<p class="measure">KC prices the space against what’s '
+                     'leasing now, markets it to local and out-of-area users, and negotiates the lease. '
+                     '<a href="/lease/">How landlord representation works</a>.</p>')
+    faqs = [
+        ("Who pays KC when I’m the tenant?", "Usually the landlord pays the leasing commission. KC tells you how he’s "
+         "paid, in writing, before you tour anything."),
+        ("What does NNN mean on a warehouse lease?", "You pay base rent plus your share of the property’s taxes, "
+         "insurance and common-area costs. Ask for the current NNN estimate so you know the full monthly cost."),
+        ("What’s the difference between flex and warehouse?", "Flex space mixes finished office with shop or storage, "
+         "usually with grade-level doors. Warehouse space is mostly open floor with loading built for trucks."),
+        ("Can you find space that isn’t listed?", "Often, yes. KC asks owners directly about space coming open, "
+         "including space that never reaches LoopNet."),
+        ("Do you only cover Stuart?", "No. Martin and St. Lucie counties, from Hobe Sound to Fort Pierce."),
+    ]
+    form = _deal_form("wl", "Warehouse lease inquiry", "Tell KC what you need",
+                      ["A tenant looking for space", "A landlord", "Other"], "e.g. 5,000 SF, 2 grade-level doors, near I-95")
+    return _deal_page(
+        "/warehouse-flex-space-for-lease-stuart-fl/",
+        "Warehouse & Flex Space for Lease, Stuart & Treasure Coast FL | Daniel Commercial",
+        "Warehouse, industrial and flex space for lease in Stuart, Port St. Lucie and Fort Pierce. Current Chapman "
+        "Commercial Real Estate listings, plus tenant representation from KC Daniel.",
+        "Lease · Warehouse and flex", "Warehouse and flex space for lease in Stuart and the Treasure Coast",
+        "Warehouse, industrial and flex space in Martin and St. Lucie counties, listed by Chapman Commercial Real "
+        "Estate. Tell KC the size, the doors and the power you need.",
+        (picture("loading-docks", "Warehouse loading docks with roll-up doors", eager=True), ""),
+        rows, f"{len(rows)} warehouse and flex listings available now", rates.strip(),
+        [areas, check, landlord], faqs, form, "Tell KC what you need",
+        "Size, doors, power and area are enough to start.",
+        [("/listings/", "All Chapman listings"), ("/office-space-for-lease-stuart-fl/", "Office space for lease"),
+         ("/commercial-property-for-sale-stuart-fl/", "Commercial property for sale"), ("/lease/", "Landlord and tenant representation")])
+
+
+def sale_lp():
+    rows = [x for x in LISTINGS if x["deal"] == "sale" and x["city"] in MARTIN | ST_LUCIE]
+    what = split("What KC does for a buyer", "", defs([
+        ("The search", "Any listed property, not just Chapman’s, plus private sales that never reach the market, "
+         "under NDA where appropriate."),
+        ("The numbers", "Rents, expenses and comparable sales gathered before you make an offer."),
+        ("The offer", "Price, deposit, due-diligence period and closing date negotiated for you."),
+        ("1031 buyers", "The search built around your 45-day and 180-day dates. <a href=\"/buy/\">How 1031 "
+         "buying works</a>."),
+    ]))
+    owners = split("Thinking of selling instead?", "", '<p class="measure">KC gives you a written price range first, '
+                   'then one recommendation: list it, sell it privately, or sell it at auction on a date you pick. '
+                   '<a href="/sell/#price">Get a price range</a>.</p>')
+    faqs = [
+        ("Does KC only show Chapman’s listings?", "No. He can show you any listed property, and he hears about "
+         "private sales that aren’t advertised."),
+        ("Can you help with a 1031 exchange?", "Yes. You have 45 days after your sale to identify replacement property "
+         "and 180 days to close. KC builds the search around those dates. Your qualified intermediary and CPA run "
+         "the exchange itself."),
+        ("What happens after I send my criteria?", "KC reads it and calls you about what fits. If nothing fits yet, "
+         "he keeps it and calls when something does."),
+        ("Do you sell property at auction too?", "Yes. If a property is headed to auction, KC walks you through the "
+         "published terms before you bid. <a href=\"/auctions/\">How KC’s auctions work</a>."),
+    ]
+    form = _deal_form("sp", "Commercial purchase inquiry", "Send KC your criteria",
+                      ["Buyer or 1031 investor", "An owner thinking about selling", "Other"],
+                      "e.g. Industrial, Martin County, up to $2M, 1031 exchange")
+    return _deal_page(
+        "/commercial-property-for-sale-stuart-fl/",
+        "Commercial Property for Sale in Stuart & Martin County, FL | Daniel Commercial",
+        "Commercial property for sale in Stuart, Martin County and St. Lucie County: office, industrial, flex and "
+        "land. Current Chapman Commercial Real Estate listings, plus buyer representation from KC Daniel.",
+        "Buy · Commercial property", "Commercial property for sale in Stuart and the Treasure Coast",
+        "Office, industrial, flex and land for sale in Martin and St. Lucie counties, listed by Chapman Commercial "
+        "Real Estate. Send KC your criteria and he’ll tell you what fits, listed or not.",
+        (picture("marina-aerial", "Aerial view of a marina with boat slips and waterfront buildings", eager=True), ""),
+        rows, f"{len(rows)} properties for sale now", "",
+        [what, owners], faqs, form, "Send KC your criteria",
+        "Type, area, price range and whether it’s a 1031 are enough to start.",
+        [("/listings/", "All Chapman listings"), ("/buy/", "Buying and 1031 exchanges"),
+         ("/office-space-for-lease-stuart-fl/", "Office space for lease"), ("/warehouse-flex-space-for-lease-stuart-fl/", "Warehouse and flex space for lease")])
+
+
 PAGES = {
     "index.html": ("/", home, True),  # (path, builder, listed in sitemap)
     "sell/index.html": ("/sell/", sell, True),
@@ -1015,6 +1216,9 @@ PAGES = {
     "sms-terms/index.html": ("/sms-terms/", sms_terms, True),
     "terms/index.html": ("/terms/", terms, True),
     "accessibility/index.html": ("/accessibility/", accessibility, True),
+    "office-space-for-lease-stuart-fl/index.html": ("/office-space-for-lease-stuart-fl/", office_lease_lp, True),
+    "warehouse-flex-space-for-lease-stuart-fl/index.html": ("/warehouse-flex-space-for-lease-stuart-fl/", warehouse_lease_lp, True),
+    "commercial-property-for-sale-stuart-fl/index.html": ("/commercial-property-for-sale-stuart-fl/", sale_lp, True),
     "404.html": ("/404/", not_found, False),
 }
 

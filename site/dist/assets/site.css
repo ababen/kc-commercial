@@ -330,3 +330,17 @@ form.lead-form { max-width: 620px; }
 /* Related-page links on landing pages, /lease/ and /listings/ */
 .related { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
 .related a { font-weight: 600; }
+
+/* ---------- team */
+.team { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+@media (min-width: 760px) { .team { grid-template-columns: repeat(3, 1fr); } }
+.tm { background: var(--white); border: 1px solid #DDE3EE; }
+.tm-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--navy); }
+.tm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tm-ph { display: grid; place-items: center; height: 100%; font: 800 64px/1 var(--display); color: var(--sky); letter-spacing: .04em; }
+.tm-body { padding: 20px 22px 24px; }
+.tm h3 { margin: 0 0 6px; }
+.tm-title { font-weight: 700; margin: 0 0 12px; }
+.tm-bio { margin: 0 0 12px; }
+.tm-lic { font-size: 13px; color: #5A6478; margin: 0 0 8px; }
+.pending { background: #FFF3C4; color: #6B4E00; padding: 1px 4px; }

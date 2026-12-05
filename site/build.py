@@ -1950,7 +1950,12 @@ def main():
     urls = "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{lastmod}</lastmod></url>\n" for p in listed)
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
-    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX
+    # While NOINDEX: search engines may crawl (they must fetch a page to see its noindex and drop it); AI crawlers may not.
+    ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+               "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider",
+               "Meta-ExternalAgent", "Amazonbot", "cohere-ai"]
+    hidden = "".join(f"User-agent: {b}\n" for b in ai_bots) + "Disallow: /\n\nUser-agent: *\nAllow: /\n"
+    (DIST / "robots.txt").write_text(hidden if NOINDEX
                                      else "User-agent: *\nAllow: /\nDisallow: /brand/\nDisallow: /branding/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n")
     print(f"Built {len(PAGES)} pages into {DIST}")
 

@@ -1,6 +1,10 @@
 /* Daniel Commercial, Version D "Coastal podium". Source of truth: /brand/ (brand/index.html).
    Navy carries the brand. Gold appears once per screen: the band, a form's send button, or the phone figure.
    Barlow Condensed for headlines, prices, the band and buttons. Montserrat for everything a person reads. */
+/* Fonts are self-hosted (latin subset, SIL Open Font License). Montserrat is one variable file for 400-700. */
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/barlow-condensed-700.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/barlow-condensed-800.woff2) format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/montserrat-latin-var.woff2) format("woff2"); }
 :root {
   --navy: #1B2540;
   --deep: #121A30;

@@ -9,22 +9,22 @@
     {
       "source": "/lander",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/lander/",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/investors/",
       "destination": "/buy/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/partners/",
       "destination": "/attorneys-lenders/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/listings/:slug/",

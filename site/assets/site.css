@@ -263,7 +263,8 @@ form.lead-form { max-width: 620px; }
 .footer { background: var(--deep); color: #C9D3E4; padding: 56px 0 120px; font-size: 14px; }
 @media (min-width: 900px) { .footer { padding-bottom: 56px; } }
 .footer .top { display: grid; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #2A3557; }
-@media (min-width: 900px) { .footer .top { grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; } }
+@media (min-width: 640px) { .footer .top { grid-template-columns: repeat(2, 1fr); gap: 40px; } }
+@media (min-width: 900px) { .footer .top { grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 48px; } }
 .footer .flogo { width: 230px; margin-bottom: 18px; }
 .footer a { color: var(--white); }
 .footer ul { list-style: none; margin: 0; padding: 0; }

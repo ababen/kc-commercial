@@ -1481,7 +1481,21 @@ def owner_users():
 # Fill in when an edition is ready. Every number needs a source; leave the list empty until then and the page says
 # the first edition is in preparation. Example:
 #   dict(quarter="Q1 2027", published="April 15, 2027", headline="...", points=[("Industrial", "...", "source url")])
-MARKET_REPORT = []
+MARKET_REPORT = [
+    dict(quarter="December 2026", published="December 2026",
+         headline="St. Lucie County sales rose 30% in the first half of 2026 while Martin County sales fell by half, "
+                  "and Treasure Coast industrial leasing more than doubled.",
+         points=[
+             ("St. Lucie County sales", "$117.7M across 54 deals in January–June 2026, up 30% from $90.3M. "
+              "Multifamily led at $71M, up from $19M.", "https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/07/South-Florida-Commercial-Report_-MIAMI-Realtors_2026Q2.pdf"),
+             ("Martin County sales", "$31.8M across 37 deals in January–June 2026, down 50% from $64.2M. "
+              "Median office price per SF rose 8% to $229.", "https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/07/South-Florida-Commercial-Report_-MIAMI-Realtors_2026Q2.pdf"),
+             ("Industrial vacancy", "15.0% in Q3 2026, down from 15.7% at the end of 2025. Availability 18.5%.", "https://www.cbre.com/insights/figures/treasure-coast-industrial-figures-q3-2026"),
+             ("Industrial leasing", "516,212 SF leased through Q3 2026, against 208,579 SF a year earlier.", "https://www.cbre.com/insights/figures/treasure-coast-industrial-figures-q3-2026"),
+             ("Asking rents on Chapman listings", "Martin County office $20.00–$34.00/SF/yr; Treasure Coast "
+              "industrial and flex $16.00–$25.00/SF/yr (asking, checked Dec 5, 2026).", "/listings/"),
+         ]),
+]
 ROLES_REPORT = ["An owner", "An investor", "A tenant", "A broker", "An attorney or lender", "Other"]
 
 
@@ -1504,9 +1518,9 @@ def market_report():
     faqs = [
         ("Is it free?", "Yes."),
         ("How often does it come out?", "Once a quarter, by email."),
-        ("Where do the numbers come from?", "Public sales records from the Martin County and St. Lucie County "
-         "property appraisers, current listings, and public economic data. Each number in the report names its "
-         "source, and asking rents are labeled as asking, not signed."),
+        ("Where do the numbers come from?", "Published market reports from MIAMI Realtors and CBRE, current "
+         "Chapman Commercial Real Estate listings, and public records. Each number names and links its source, "
+         "and asking rents are labeled as asking, not signed."),
         ("Will you share my email?", "No. See the <a href=\"/privacy/\">privacy policy</a>."),
     ]
     body = hero("Market report · Quarterly", "Treasure Coast commercial real estate market report",

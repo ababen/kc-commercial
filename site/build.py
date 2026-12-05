@@ -55,7 +55,7 @@ e = html.escape
 
 NAV = [
     ("/sell/", "Sell"), ("/buy/", "Buy & Invest"), ("/lease/", "Lease"), ("/listings/", "Listings"), ("/auctions/", "Auctions"),
-    ("/about/", "About KC"), ("/attorneys-lenders/", "For Attorneys & Lenders"), ("/contact/", "Contact"),
+    ("/team/", "Team"), ("/attorneys-lenders/", "For Attorneys & Lenders"), ("/contact/", "Contact"),
 ]
 
 ORG = {
@@ -428,7 +428,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
         <li><a href="/auctions/">Auctions</a></li><li><a href="/distressed/">Lenders and receivers</a></li>
         <li><a href="/benefit-auctions/">Benefit auctions</a></li></ul></nav>
       <nav aria-label="About"><h2>Daniel Commercial</h2><ul>
-        <li><a href="/about/">About KC</a></li><li><a href="/attorneys-lenders/">For Attorneys &amp; Lenders</a></li>
+        <li><a href="/about/">About KC</a></li><li><a href="/team/">Team</a></li><li><a href="/attorneys-lenders/">For Attorneys &amp; Lenders</a></li>
         <li><a href="/contact/">Contact</a></li></ul></nav>
       <nav aria-label="Legal"><h2>Legal</h2><ul>
         <li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/sms-terms/">SMS terms</a></li>
@@ -709,6 +709,7 @@ def about():
     body += section(split("KC’s background", "", bio))
     body += section(split("The record", "", defs([(e(k), e(v)) for k, v in RECORD])), "on-navy")
     body += section(towns_block(), "pale")
+    body += section(split("The team", "KC works with a small team at Chapman.", '<p class="measure"><a href="/team/">Meet the Daniel Commercial team</a>.</p>'))
     body += section(split("Licenses", "", f'<p class="measure">{LICENSE_HTML}</p>'
                           f'<p class="measure muted">Office: {e(ADDRESS)}.</p>'))
     person = {"@context": "https://schema.org", "@type": "Person", "name": "KC Daniel", "jobTitle": "Broker Associate",
@@ -1199,6 +1200,49 @@ def sale_lp():
          ("/office-space-for-lease-stuart-fl/", "Office space for lease"), ("/warehouse-flex-space-for-lease-stuart-fl/", "Warehouse and flex space for lease")])
 
 
+# ---------------------------------------------------------------- team
+# Only facts confirmed by Alex go here. "pending" fields show a visible placeholder and must be filled before merge.
+# Florida team rule (61J2-10.026): show each person's license status as it really is; unlicensed members get a
+# non-licensed title and no license number.
+TEAM = [
+    dict(name="KC Daniel", title="Broker Associate · Team leader", license="Florida broker associate, BK3435557",
+         bio="Leads Daniel Commercial. Second-generation auctioneer, 2010 Florida State Bid Calling Champion and J.D. "
+             "Prices, sells, leases and auctions commercial property across the Treasure Coast.",
+         photo="kc", link=("/about/", "KC’s full background")),
+    dict(name="Alex Babenchuk", title=None, license=None, bio=None, photo=None, link=None),
+    dict(name="Jordan Rays", title=None, license=None, bio=None, photo=None, link=None),
+]
+
+
+def _initials(n):
+    return "".join(w[0] for w in n.split()[:2]).upper()
+
+
+def team_card(m):
+    pend = lambda what: f'<span class="pending">[To come: {what}]</span>'
+    if m["photo"] == "kc":
+        ph = portrait(sizes="(min-width: 900px) 30vw, 100vw")
+    else:
+        ph = f'<span class="tm-ph" aria-hidden="true">{e(_initials(m["name"]))}</span>'
+    link = f'<p><a href="{m["link"][0]}">{e(m["link"][1])}</a></p>' if m["link"] else ""
+    return (f'<li class="tm"><div class="tm-photo">{ph}</div><div class="tm-body">'
+            f'<h3>{e(m["name"])}</h3>'
+            f'<p class="tm-title">{e(m["title"]) if m["title"] else pend("title")}</p>'
+            f'<p class="tm-bio">{e(m["bio"]) if m["bio"] else pend("short bio")}</p>'
+            f'<p class="tm-lic">{e(m["license"]) if m["license"] else pend("license status")}</p>{link}</div></li>')
+
+
+def team():
+    body = hero("Team", "The Daniel Commercial team",
+                "Daniel Commercial is a team at Chapman Commercial Real Estate in Stuart, led by KC Daniel. "
+                "One call reaches all of us.",
+                btn("Call the team", "tel:" + PHONE_TEL, "light", "hero") + btn("Get a written price range", "/sell/#price", "line"))
+    body += section('<h2 class="visually-hidden">Who’s on the team</h2><ul class="team">' + "".join(team_card(m) for m in TEAM) + "</ul>")
+    return page("/team/", "Team | Daniel Commercial at Chapman Commercial Real Estate, Stuart FL",
+                "Meet the Daniel Commercial team at Chapman Commercial Real Estate in Stuart, FL, led by KC Daniel, "
+                "broker associate and auctioneer.", body)
+
+
 PAGES = {
     "index.html": ("/", home, True),  # (path, builder, listed in sitemap)
     "sell/index.html": ("/sell/", sell, True),
@@ -1206,6 +1250,7 @@ PAGES = {
     "lease/index.html": ("/lease/", lease, True),
     "auctions/index.html": ("/auctions/", auctions, True),
     "about/index.html": ("/about/", about, True),
+    "team/index.html": ("/team/", team, True),
     "attorneys-lenders/index.html": ("/attorneys-lenders/", attorneys, True),
     "distressed/index.html": ("/distressed/", distressed, True),
     "contact/index.html": ("/contact/", contact, True),

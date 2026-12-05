@@ -48,6 +48,8 @@ SITE_URL = "https://danielcommercial.com"
 # visitor taps "Allow". Vercel Web Analytics is cookieless and needs no consent.
 GA4_ID = ""          # e.g. "G-XXXXXXXXXX"
 META_PIXEL_ID = ""   # e.g. "123456789012345"
+GTM_ID = "GTM-PP39SVWS"  # Google Tag Manager container (Alex, Dec 5); loads only after "Allow"
+TRACKING = bool(GA4_ID or META_PIXEL_ID or GTM_ID)
 
 e = html.escape
 
@@ -397,7 +399,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
 <link rel="stylesheet" href="/assets/site.css">
 {ld_tags}<script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body data-phone="{PHONE}" data-tel="{PHONE_TEL}" data-ga="{GA4_ID}" data-pixel="{META_PIXEL_ID}">
+<body data-phone="{PHONE}" data-tel="{PHONE_TEL}" data-ga="{GA4_ID}" data-pixel="{META_PIXEL_ID}" data-gtm="{GTM_ID}">
 <a class="skip" href="#main">Skip to content</a>
 {draft}<header class="site-header">
   <div class="wrap">
@@ -430,7 +432,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
         <li><a href="/contact/">Contact</a></li></ul></nav>
       <nav aria-label="Legal"><h2>Legal</h2><ul>
         <li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/sms-terms/">SMS terms</a></li>
-        <li><a href="/accessibility/">Accessibility</a></li>{COOKIE_LINK if (GA4_ID or META_PIXEL_ID) else ""}</ul></nav>
+        <li><a href="/accessibility/">Accessibility</a></li>{COOKIE_LINK if TRACKING else ""}</ul></nav>
     </div>
     <div class="legal">
       <p>{LICENSE_HTML}</p>
@@ -879,9 +881,9 @@ COOKIE_LINK = '<li><button class="linkish" type="button" data-cookie-settings>Co
 
 
 def cookie_notice():
-    """Opt-in notice for ad cookies. Hidden until JS shows it: only when GA4_ID or META_PIXEL_ID is set and the
+    """Opt-in notice for ad cookies. Hidden until JS shows it: only when GA4_ID, META_PIXEL_ID or GTM_ID is set and the
     visitor hasn't chosen yet, or when the address ends in #cookies (for previewing it)."""
-    who = " and ".join(x for x in (("Google" if GA4_ID else ""), ("Meta" if META_PIXEL_ID else "")) if x) or "Google and Meta"
+    who = " and ".join(x for x in (("Google" if (GA4_ID or GTM_ID) else ""), ("Meta" if META_PIXEL_ID else "")) if x) or "Google and Meta"
     return f"""<div class="cookie on-navy" id="cookie" role="region" aria-label="Cookie choice" hidden>
   <p><strong>Cookies for ads.</strong> We'd like to use cookies from {who} to see which ads bring people to this site. They stay off unless you allow them. <a href="/privacy/#cookies">Privacy policy</a></p>
   <div class="cookie-btns"><button class="btn btn-light" type="button" data-consent="yes">Allow</button><button class="btn btn-line" type="button" data-consent="no">No thanks</button></div>
@@ -890,9 +892,10 @@ def cookie_notice():
 
 
 def privacy():
-    ads = ("Google Analytics" if GA4_ID else "") + (" and " if GA4_ID and META_PIXEL_ID else "") + ("the Meta pixel" if META_PIXEL_ID else "")
+    ads = ", ".join(x for x in (("Google Tag Manager and the Google tags it loads" if GTM_ID else ""),
+                                ("Google Analytics" if GA4_ID else ""), ("the Meta pixel" if META_PIXEL_ID else "")) if x)
     ads_now = (f"<p>This site can also use {ads} to see which ads and pages bring people here. Those tools set cookies, so they "
-               "load only after you choose Allow in the cookie notice. If you choose No thanks, they never load.</p>") if (GA4_ID or META_PIXEL_ID) else (
+               "load only after you choose Allow in the cookie notice. If you choose No thanks, they never load.</p>") if TRACKING else (
                "<p>This site does not use advertising or tracking cookies today. If we add Google Analytics or the Meta pixel later, "
                "they will load only after you allow them in a cookie notice, and this page will be updated first.</p>")
     prose = f"""<div class="prose">
@@ -905,7 +908,7 @@ def privacy():
 <p>The maps on listing cards are drawn from OpenStreetMap, so your browser asks openstreetmap.org for the map images, which shares your IP address with them. Clicking a map opens Google Maps, and listing links open LoopNet or Crexi. Those sites have their own privacy policies.</p>
 <h2 id="cookies">Cookies</h2>
 {ads_now}
-<p>Your cookie choice is saved in your browser, not in a cookie, and you can change it with Cookie settings at the bottom of any page{"" if (GA4_ID or META_PIXEL_ID) else " once that notice is live"}.</p>
+<p>Your cookie choice is saved in your browser, not in a cookie, and you can change it with Cookie settings at the bottom of any page{"" if TRACKING else " once that notice is live"}.</p>
 <h2>How we use it</h2>
 <p>To answer your request: to call, email or text you back, to prepare a price range if you asked for one, to send listing or auction updates you asked for, and to keep a record of the conversation. We also use it to keep the site working and secure, and to see which pages are useful.</p>
 <h2>Who we share it with</h2>

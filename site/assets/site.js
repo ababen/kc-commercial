@@ -16,6 +16,7 @@
   // Ad cookies (GA4, Meta pixel): opt-in only. The choice is kept in localStorage, never in a cookie.
   var GA = document.body.getAttribute("data-ga") || "";
   var PX = document.body.getAttribute("data-pixel") || "";
+  var GTM = document.body.getAttribute("data-gtm") || "";
   var CKEY = "dc_ad_consent";
   var notice = document.getElementById("cookie");
   function getChoice() { try { return localStorage.getItem(CKEY); } catch (e) { return null; } }
@@ -24,8 +25,12 @@
   var tagsLoaded = false;
   function loadTags() {
     if (tagsLoaded) return; tagsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    if (GTM) {
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      addScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM));
+    }
     if (GA) {
-      window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag("js", new Date()); window.gtag("config", GA);
       addScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA));
@@ -38,9 +43,9 @@
     }
   }
   function showNotice() { if (notice) { notice.hidden = false; var b = notice.querySelector("button"); if (b) b.focus(); } }
-  if (getChoice() === "yes" && (GA || PX)) loadTags();
+  if (getChoice() === "yes" && (GA || PX || GTM)) loadTags();
   if (notice) {
-    if ((GA || PX) && !getChoice()) notice.hidden = false;
+    if ((GA || PX || GTM) && !getChoice()) notice.hidden = false;
     if (location.hash === "#cookies" && location.pathname !== "/privacy/") showNotice();
     notice.addEventListener("click", function (e) {
       var b = e.target.closest("[data-consent]"); if (!b) return;
@@ -48,7 +53,7 @@
       var was = getChoice();
       setChoice(yes ? "yes" : "no");
       notice.hidden = true;
-      if (yes && (GA || PX)) loadTags();
+      if (yes && (GA || PX || GTM)) loadTags();
       if (!yes && was === "yes") location.reload(); // drop tags that already loaded
     });
   }

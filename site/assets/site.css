@@ -93,12 +93,16 @@ h3 { font-weight: 700; font-size: 25px; line-height: 1.05; letter-spacing: .01em
 /* ---------- buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px;
   font: 700 18px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
-  border: 2px solid var(--navy); background: var(--navy); color: var(--white); border-radius: 3px; cursor: pointer; }
-.btn:hover { background: var(--deep); border-color: var(--deep); color: var(--white); }
+  border: 2px solid var(--gold); background: var(--gold); color: var(--deep); border-radius: 3px; cursor: pointer; }
+.btn:hover { background: #ffc61a; border-color: #ffc61a; color: var(--deep); }
 .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--deep); }
 .btn-gold:hover { background: #ffc61a; border-color: #ffc61a; color: var(--deep); }
-.btn-light { background: var(--white); border-color: var(--white); color: var(--navy); }
-.btn-light:hover { background: var(--pale); border-color: var(--pale); color: var(--navy); }
+/* Primary CTAs are gold (Alex, Dec 5). .btn-light is kept as an alias so existing markup stays primary. */
+.btn-light { background: var(--gold); border-color: var(--gold); color: var(--deep); }
+.btn-light:hover { background: #ffc61a; border-color: #ffc61a; color: var(--deep); }
+/* Consent choices stay equal weight: no colored nudge toward Allow. */
+.cookie .btn-light { background: var(--white); border-color: var(--white); color: var(--navy); }
+.cookie .btn-light:hover { background: var(--pale); border-color: var(--pale); color: var(--navy); }
 .btn-line { background: transparent; color: var(--navy); }
 .btn-line:hover { background: var(--navy); color: var(--white); }
 .on-navy .btn-line { color: var(--white); border-color: var(--sky); }
@@ -140,7 +144,7 @@ h3 { font-weight: 700; font-size: 25px; line-height: 1.05; letter-spacing: .01em
 .pale { background: var(--pale); }
 .on-navy { background: var(--navy); color: var(--white); }
 .on-navy a { color: var(--sky); }
-.on-navy a.btn-light, .on-navy a.btn-light:hover { color: var(--navy); }
+.on-navy a.btn-light, .on-navy a.btn-light:hover { color: var(--deep); }
 .on-navy a.btn-gold, .on-navy a.btn-gold:hover { color: var(--deep); }
 .on-navy a.btn-line { color: var(--white); }
 .on-navy a.btn-line:hover { color: var(--deep); }

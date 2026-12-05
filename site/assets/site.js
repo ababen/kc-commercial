@@ -32,7 +32,7 @@
     }
     if (GA) {
       window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag("js", new Date()); window.gtag("config", GA);
+      window.gtag("js", new Date()); window.gtag("config", GA, { allow_google_signals: false, allow_ad_personalization_signals: false });
       addScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA));
     }
     if (PX && !window.fbq) {

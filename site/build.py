@@ -46,9 +46,9 @@ DRAFT = False
 SITE_URL = "https://danielcommercial.com"
 # Ad measurement. Empty = off. Setting either turns on the cookie notice; the tag loads only after the
 # visitor taps "Allow". Vercel Web Analytics is cookieless and needs no consent.
-GA4_ID = ""          # e.g. "G-XXXXXXXXXX"
+GA4_ID = "G-88QZDFS059"  # Google Analytics 4 (Alex, Dec 5); ad features off, loads only after "Allow"
 META_PIXEL_ID = ""   # e.g. "123456789012345"
-GTM_ID = "GTM-PP39SVWS"  # Google Tag Manager container (Alex, Dec 5); loads only after "Allow"
+GTM_ID = ""          # Google Tag Manager container, e.g. "GTM-XXXXXXX" (Alex chose GA4 direct instead, Dec 5)
 TRACKING = bool(GA4_ID or META_PIXEL_ID or GTM_ID)
 
 e = html.escape
@@ -885,7 +885,7 @@ def cookie_notice():
     visitor hasn't chosen yet, or when the address ends in #cookies (for previewing it)."""
     who = " and ".join(x for x in (("Google" if (GA4_ID or GTM_ID) else ""), ("Meta" if META_PIXEL_ID else "")) if x) or "Google and Meta"
     return f"""<div class="cookie on-navy" id="cookie" role="region" aria-label="Cookie choice" hidden>
-  <p><strong>Cookies for ads.</strong> We'd like to use cookies from {who} to see which ads bring people to this site. They stay off unless you allow them. <a href="/privacy/#cookies">Privacy policy</a></p>
+  <p><strong>{"Cookies for ads." if (META_PIXEL_ID or GTM_ID) else "Analytics cookies."}</strong> We'd like to use cookies from {who} to see {"which ads bring people to this site" if (META_PIXEL_ID or GTM_ID) else "which pages people use, so we can improve the site"}. They stay off unless you allow them. <a href="/privacy/#cookies">Privacy policy</a></p>
   <div class="cookie-btns"><button class="btn btn-light" type="button" data-consent="yes">Allow</button><button class="btn btn-line" type="button" data-consent="no">No thanks</button></div>
 </div>
 """
@@ -894,7 +894,7 @@ def cookie_notice():
 def privacy():
     ads = ", ".join(x for x in (("Google Tag Manager and the Google tags it loads" if GTM_ID else ""),
                                 ("Google Analytics" if GA4_ID else ""), ("the Meta pixel" if META_PIXEL_ID else "")) if x)
-    ads_now = (f"<p>This site can also use {ads} to see which ads and pages bring people here. Those tools set cookies, so they "
+    ads_now = (f"<p>This site can also use {ads} to see which pages and sources bring people here. Advertising features are turned off. Those tools set cookies, so they "
                "load only after you choose Allow in the cookie notice. If you choose No thanks, they never load.</p>") if TRACKING else (
                "<p>This site does not use advertising or tracking cookies today. If we add Google Analytics or the Meta pixel later, "
                "they will load only after you allow them in a cookie notice, and this page will be updated first.</p>")

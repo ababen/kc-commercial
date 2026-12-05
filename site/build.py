@@ -37,9 +37,11 @@ BPO = ("A written price range is a broker price opinion of value. It is not an a
        "by a licensed appraiser.")
 UPDATED = "December 5, 2026"
 
-# GO-LIVE SWITCH. True: robots.txt blocks all crawlers and every page is noindex. False: robots.txt allows
-# crawling and points to sitemap.xml, and listed pages become indexable.
-NOINDEX = False
+# INDEXING SWITCH. True: every page is noindex, nofollow (meta tag here, X-Robots-Tag header in vercel.json),
+# robots.txt blocks AI crawlers and lets search engines crawl only so they can see the noindex and drop pages.
+# False: robots.txt allows crawling and points to sitemap.xml, and listed pages become indexable.
+# Dec 5: Alex turned indexing off until KC sets tone, language and promises. Also remove the vercel.json header.
+NOINDEX = True
 # Keep the "Draft · Do not advertise" banner on every page until Alex says to remove it.
 DRAFT = False
 # Absolute base URL for canonical, Open Graph and the sitemap. Change when DanielCommercial.com is live.
@@ -1226,6 +1228,20 @@ PAGES = {
 AUCTION_PAGES = {"/auctions/", "/benefit-auctions/"}
 
 
+# AI training and answer crawlers, blocked while NOINDEX is on.
+AI_BLOCK = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+            "anthropic-ai", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot",
+            "Amazonbot", "Meta-ExternalAgent", "Meta-ExternalFetcher", "FacebookBot", "Bytespider", "cohere-ai",
+            "MistralAI-User", "DuckAssistBot", "YouBot", "Diffbot", "ImagesiftBot", "Omgilibot", "Timpibot"]
+
+
+def robots_hold():
+    """Not indexed: AI crawlers may not crawl at all. Search engines may crawl, so they can read the
+    noindex on each page and drop it from results. A Disallow would hide the noindex from them."""
+    ai = "".join(f"User-agent: {x}\n" for x in AI_BLOCK)
+    return f"{ai}Disallow: /\n\nUser-agent: *\nAllow: /\n"
+
+
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -1252,7 +1268,7 @@ def main():
     urls = "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{lastmod}</lastmod></url>\n" for p in listed)
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
-    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX
+    (DIST / "robots.txt").write_text(robots_hold() if NOINDEX
                                      else "User-agent: *\nAllow: /\nDisallow: /brand/\nDisallow: /branding/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n")
     print(f"Built {len(PAGES)} pages into {DIST}")
 

@@ -1263,6 +1263,66 @@ PAGES = {
 
 AUCTION_PAGES = {"/auctions/", "/benefit-auctions/"}
 
+# Search and AI crawlers named so it is explicit that they may read the site. A crawler that matches a named
+# group ignores the "*" group, so the named group repeats the same rules.
+AI_CRAWLERS = [
+    "Googlebot", "Google-Extended", "Bingbot", "Applebot", "Applebot-Extended", "DuckDuckBot", "DuckAssistBot",
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+    "PerplexityBot", "Perplexity-User", "Amazonbot", "Meta-ExternalAgent", "MistralAI-User", "CCBot",
+]
+ROBOTS_RULES = "Allow: /\nAllow: /brand/logo/\nDisallow: /brand/\nDisallow: /branding/\n"
+
+
+def robots_txt():
+    named = "".join(f"User-agent: {x}\n" for x in AI_CRAWLERS)
+    return (f"{named}{ROBOTS_RULES}\nUser-agent: *\n{ROBOTS_RULES}\n"
+            f"Sitemap: {SITE_URL}/sitemap.xml\n# Plain-text summary for AI assistants: {SITE_URL}/llms.txt\n")
+
+
+def llms_txt():
+    """/llms.txt (llmstxt.org): what the site is and where each answer lives. Facts only, from the pages."""
+    def meta(rel):
+        h = (DIST / rel).read_text(encoding="utf-8")
+        t = html.unescape(re.search(r"<title>(.*?)</title>", h).group(1))
+        d = html.unescape(re.search(r'<meta name="description" content="(.*?)"', h).group(1))
+        return t, d
+
+    def items(rels):
+        out = []
+        for rel in rels:
+            path = PAGES[rel][0]
+            t, d = meta(rel)
+            out.append(f"- [{t.split(' | ')[0]}]({SITE_URL}{path}): {d}")
+        return "\n".join(out)
+
+    sale = sum(1 for x in LISTINGS if x["deal"] == "sale")
+    lease = len(LISTINGS) - sale
+    return f"""# Daniel Commercial
+
+> Daniel Commercial is a commercial real estate team at Chapman Commercial Real Estate, Inc. in Stuart, Florida, led by KC Daniel (broker associate and auctioneer). It prices, sells, auctions and leases commercial property on the Treasure Coast, mainly Martin and St. Lucie counties.
+
+Key facts:
+- Broker of record: Chapman Commercial Real Estate, Inc., licensed Florida real estate brokerage, CQ1067433 ({"https://chapmancresfl.com/"}). Daniel Commercial is a team at Chapman, not a separate brokerage.
+- KC Daniel, Broker Associate, BK3435557. 2010 Florida State Bid Calling Champion; second-generation auctioneer; board member, Florida Auctioneers Association; former Special Magistrate; J.D., Nova Southeastern University; taught law at Indian River State College.
+- Office: {ADDRESS}. Phone: {COMMERCIAL_PHONE[0]}. For an auction, use the contact details on the auctions page.
+- Towns: {", ".join(TOWNS)}. Counties: Martin and St. Lucie first; Palm Beach, Broward and Miami-Dade when the property calls for it.
+- Property types: office, industrial and flex, waterfront and marinas, retail, land, and 1031 replacement property.
+- Current listings: {sale} for sale and {lease} for lease, all listed by Chapman Commercial Real Estate (updated {UPDATED}). Listing details are subject to change; confirm with the listing agent.
+- A written price range from KC is a broker price opinion, not an appraisal. KC holds a law degree but acts as a broker; nothing on the site is legal or tax advice.
+
+## Services
+{items(["sell/index.html", "buy/index.html", "lease/index.html", "auctions/index.html", "distressed/index.html", "attorneys-lenders/index.html", "benefit-auctions/index.html"])}
+
+## Property for sale and lease
+{items(["listings/index.html", "office-space-for-lease-stuart-fl/index.html", "warehouse-flex-space-for-lease-stuart-fl/index.html", "commercial-property-for-sale-stuart-fl/index.html"])}
+
+## About and contact
+{items(["about/index.html", "contact/index.html"])}
+
+## Optional
+{items(["privacy/index.html", "terms/index.html", "sms-terms/index.html", "accessibility/index.html"])}
+"""
+
 
 def main():
     if DIST.exists():
@@ -1290,8 +1350,9 @@ def main():
     urls = "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{lastmod}</lastmod></url>\n" for p in listed)
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
-    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX
-                                     else "User-agent: *\nAllow: /\nAllow: /brand/logo/\nDisallow: /brand/\nDisallow: /branding/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n")
+    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX else robots_txt())
+    if not NOINDEX:
+        (DIST / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     print(f"Built {len(PAGES)} pages into {DIST}")
 
 

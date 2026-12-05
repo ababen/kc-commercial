@@ -39,7 +39,7 @@ UPDATED = "December 5, 2026"
 
 # GO-LIVE SWITCH. True: robots.txt blocks all crawlers and every page is noindex. False: robots.txt allows
 # crawling and points to sitemap.xml, and listed pages become indexable.
-NOINDEX = False
+NOINDEX = True
 # Keep the "Draft · Do not advertise" banner on every page until Alex says to remove it.
 DRAFT = False
 # Absolute base URL for canonical, Open Graph and the sitemap. Change when DanielCommercial.com is live.

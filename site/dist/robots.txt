@@ -1,6 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /brand/
-Disallow: /branding/
-
-Sitemap: https://danielcommercial.com/sitemap.xml
+Disallow: /

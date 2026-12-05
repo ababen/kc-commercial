@@ -9,6 +9,7 @@ Brand: Version D "Coastal podium" (/brand/). Rules: plans/codex-buildout-plan.md
   the block is left out or shows an honest empty state. No listings, testimonials, results or dates.
 - Styles: assets/site.css. Behaviour: assets/site.js. Static files: static/ (copied to the site root).
 """
+import datetime
 import html
 import json
 import pathlib
@@ -34,15 +35,19 @@ LICENSE_HTML = ('Broker: <a href="https://chapmancresfl.com/" rel="noopener">Cha
                 "Real Estate. KC Daniel, Broker Associate, BK3435557.")
 BPO = ("A written price range is a broker price opinion of value. It is not an appraisal and was not prepared "
        "by a licensed appraiser.")
-UPDATED = "December 4, 2026"
+UPDATED = "December 5, 2026"
 
-# Launch switch. True: robots.txt blocks all and every page is noindex. False: approved pages become
-# indexable and are listed in the sitemap. Leave True until Alex gives the go-ahead (Phase 5).
-NOINDEX = True
+# GO-LIVE SWITCH. True: robots.txt blocks all crawlers and every page is noindex. False: robots.txt allows
+# crawling and points to sitemap.xml, and listed pages become indexable.
+NOINDEX = False
 # Keep the "Draft · Do not advertise" banner on every page until Alex says to remove it.
-DRAFT = True
+DRAFT = False
 # Absolute base URL for canonical, Open Graph and the sitemap. Change when DanielCommercial.com is live.
-SITE_URL = "https://kc-commercial.vercel.app"
+SITE_URL = "https://danielcommercial.com"
+# Ad measurement. Empty = off. Setting either turns on the cookie notice; the tag loads only after the
+# visitor taps "Allow". Vercel Web Analytics is cookieless and needs no consent.
+GA4_ID = ""          # e.g. "G-XXXXXXXXXX"
+META_PIXEL_ID = ""   # e.g. "123456789012345"
 
 e = html.escape
 
@@ -135,9 +140,9 @@ def faq(items):
         f"<details><summary>{e(q)}</summary><div><p>{a}</p></div></details>" for q, a in items) + "</div>"
 
 
-def callout(title, text, button):
-    return f"""<aside class="callout" aria-labelledby="callout-h"><div class="wrap">
-  <div><h2 id="callout-h">{title}</h2><p>{text}</p></div>
+def callout(title, text, button, id_="callout-h"):
+    return f"""<aside class="callout" aria-labelledby="{id_}"><div class="wrap">
+  <div><h2 id="{id_}">{title}</h2><p>{text}</p></div>
   <div>{button}</div>
 </div></aside>"""
 
@@ -184,7 +189,7 @@ def lead_form(p, form_name, title, fields, button, note=""):
   <h3>{e(title)}</h3>
   <div class="fields">{fields}</div>
   <div class="hp" aria-hidden="true"><label for="{p}-hp">Leave this empty</label><input id="{p}-hp" type="text" name="company_website" tabindex="-1" autocomplete="off"></div>
-  <label class="check" for="{p}-sms"><input type="checkbox" id="{p}-sms" name="sms_consent" value="yes"><span>Text me about this request. Optional, and not required to send this form. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="/sms-terms/">SMS terms</a>.</span></label>
+  <label class="check" for="{p}-sms"><input type="checkbox" id="{p}-sms" name="sms_consent" value="yes"><span>Optional: text me about this request. I agree to receive texts from Daniel Commercial at the phone number above about my inquiry, scheduling and property updates I asked for. Consent is not required to send this form or to buy, sell or lease. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="/sms-terms/">SMS terms</a> and <a href="/privacy/">Privacy policy</a>.</span></label>
   <button class="btn btn-gold" type="submit">{e(button)}</button>
   {n}
   <p class="form-status" data-status aria-live="polite"></p>
@@ -392,7 +397,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
 <link rel="stylesheet" href="/assets/site.css">
 {ld_tags}<script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body data-phone="{PHONE}" data-tel="{PHONE_TEL}">
+<body data-phone="{PHONE}" data-tel="{PHONE_TEL}" data-ga="{GA4_ID}" data-pixel="{META_PIXEL_ID}">
 <a class="skip" href="#main">Skip to content</a>
 {draft}<header class="site-header">
   <div class="wrap">
@@ -422,7 +427,10 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
         <li><a href="/benefit-auctions/">Benefit auctions</a></li></ul></nav>
       <nav aria-label="About"><h2>Daniel Commercial</h2><ul>
         <li><a href="/about/">About KC</a></li><li><a href="/attorneys-lenders/">For Attorneys &amp; Lenders</a></li>
-        <li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/sms-terms/">SMS terms</a></li></ul></nav>
+        <li><a href="/contact/">Contact</a></li></ul></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><ul>
+        <li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/sms-terms/">SMS terms</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>{COOKIE_LINK if (GA4_ID or META_PIXEL_ID) else ""}</ul></nav>
     </div>
     <div class="legal">
       <p>{LICENSE_HTML}</p>
@@ -430,7 +438,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
     </div>
   </div>
 </footer>
-<div class="mbar">{btn("Call KC", "tel:" + PHONE_TEL, "", "mobile-bar")}{btn("Get a price range", "/sell/#price", "line")}</div>
+{cookie_notice()}<div class="mbar" role="region" aria-label="Quick contact">{btn("Call KC", "tel:" + PHONE_TEL, "", "mobile-bar")}{btn("Get a price range", "/sell/#price", "line")}</div>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -795,7 +803,7 @@ def listings():
     body += section(filt + f'<h2 id="sale-h">For sale</h2>' + listing_grid(sale), id_="sale")
     body += section(f'<h2>For lease</h2>' + listing_grid(lease) + note, "pale", "lease")
     body += callout("Don’t see the right one?", "Send KC what you need. He’ll call when something fits, "
-                    "including property that isn’t on the market yet.", btn("Send your criteria", "/buy/#criteria", "light"))
+                    "including property that isn’t on the market yet.", btn("Send your criteria", "/buy/#criteria", "light"), "callout-more")
     return page("/listings/", "Commercial Property for Sale & Lease, Stuart & Treasure Coast | Daniel Commercial",
                 "Office, industrial, flex and land for sale and lease in Stuart, Port St. Lucie, Fort Pierce and Hobe "
                 "Sound, listed by Chapman Commercial Real Estate.", body)
@@ -845,29 +853,6 @@ def contact():
                 f"Call KC Daniel at {PHONE}. Daniel Commercial at Chapman Commercial Real Estate, {ADDRESS}.", body)
 
 
-def privacy():
-    prose = f"""<div class="prose">
-<p class="muted">Last updated {UPDATED}.</p>
-<p>This page explains what Daniel Commercial collects through this website and what happens to it. Daniel Commercial is a team at Chapman Commercial Real Estate, Inc.</p>
-<h2>What the forms collect</h2>
-<p>When you send a form, we receive what you type: your name, phone number, email address, the property address, your role (for example, owner or attorney), your message, and whether you asked to be texted. We also record which form you used, the page it was on and the time.</p>
-<h2>Why</h2>
-<p>To answer your request: to call or email you back, to prepare a price range if you asked for one, and to keep a record of the conversation.</p>
-<h2>Where it goes</h2>
-<p>Form submissions are stored in our customer relationship management system, GoHighLevel, which sends us a notification and keeps the record. We don’t sell your information.</p>
-<h2>Text messages</h2>
-<p>We text you only if you tick the box on a form. That box is optional, and you can send any form without it. See the <a href="/sms-terms/">SMS terms</a>. Reply STOP to any message to stop.</p>
-<h2>Analytics</h2>
-<p>We use Vercel Web Analytics to count page views and clicks, such as taps on the phone number. It does not use cookies and does not identify you.</p>
-<h2>Asking us to delete your information</h2>
-<p>Call {tel(where="privacy")} or write to Daniel Commercial, Chapman Commercial Real Estate, {e(ADDRESS)}, and we’ll delete what we hold about you, except where we must keep a record by law.</p>
-</div>"""
-    body = hero("Privacy", "Privacy", "What this website collects, why, and how to ask us to delete it.")
-    body += section(prose)
-    return page("/privacy/", "Privacy | Daniel Commercial", "How Daniel Commercial uses the information you send through this website.",
-                body, partner=False)
-
-
 def sms_terms():
     prose = f"""<div class="prose">
 <p class="muted">Last updated {UPDATED}.</p>
@@ -880,12 +865,134 @@ def sms_terms():
 <h2>Stopping and help</h2>
 <p>Reply STOP to opt out. Reply HELP for help, or call {tel(where="sms-terms")}.</p>
 <h2>Privacy</h2>
-<p>Mobile numbers and text consent are not shared with third parties for their marketing. See the <a href="/privacy/">privacy page</a>.</p>
+<p>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent are not shared with any third parties. See the <a href="/privacy/">Privacy policy</a> and <a href="/terms/">Terms of use</a>.</p>
+<h2>Carriers</h2>
+<p>Carriers are not liable for delayed or undelivered messages.</p>
 </div>"""
     body = hero("SMS terms", "SMS terms", "The terms for text messages from Daniel Commercial.")
     body += section(prose)
     return page("/sms-terms/", "SMS Terms | Daniel Commercial", "Terms for text messages from Daniel Commercial updates.",
                 body, partner=False)
+
+
+COOKIE_LINK = '<li><button class="linkish" type="button" data-cookie-settings>Cookie settings</button></li>'
+
+
+def cookie_notice():
+    """Opt-in notice for ad cookies. Hidden until JS shows it: only when GA4_ID or META_PIXEL_ID is set and the
+    visitor hasn't chosen yet, or when the address ends in #cookies (for previewing it)."""
+    who = " and ".join(x for x in (("Google" if GA4_ID else ""), ("Meta" if META_PIXEL_ID else "")) if x) or "Google and Meta"
+    return f"""<div class="cookie on-navy" id="cookie" role="region" aria-label="Cookie choice" hidden>
+  <p><strong>Cookies for ads.</strong> We'd like to use cookies from {who} to see which ads bring people to this site. They stay off unless you allow them. <a href="/privacy/#cookies">Privacy policy</a></p>
+  <div class="cookie-btns"><button class="btn btn-light" type="button" data-consent="yes">Allow</button><button class="btn btn-line" type="button" data-consent="no">No thanks</button></div>
+</div>
+"""
+
+
+def privacy():
+    ads = ("Google Analytics" if GA4_ID else "") + (" and " if GA4_ID and META_PIXEL_ID else "") + ("the Meta pixel" if META_PIXEL_ID else "")
+    ads_now = (f"<p>This site can also use {ads} to see which ads and pages bring people here. Those tools set cookies, so they "
+               "load only after you choose Allow in the cookie notice. If you choose No thanks, they never load.</p>") if (GA4_ID or META_PIXEL_ID) else (
+               "<p>This site does not use advertising or tracking cookies today. If we add Google Analytics or the Meta pixel later, "
+               "they will load only after you allow them in a cookie notice, and this page will be updated first.</p>")
+    prose = f"""<div class="prose">
+<p class="muted">Last updated {UPDATED}.</p>
+<p>This policy explains what Daniel Commercial collects through this website, how we use it, who we share it with, and the choices you have. Daniel Commercial is a team at Chapman Commercial Real Estate, Inc., a licensed Florida real estate brokerage. “We” and “us” mean Daniel Commercial and Chapman Commercial Real Estate.</p>
+<h2>What you send us</h2>
+<p>When you send a form, we receive what you type: your name, phone number, email address, the property address, your role (for example, owner or attorney), your message, and whether you ticked the box to get texts. We also record which form you used, the page it was on and the time.</p>
+<h2>What is collected automatically</h2>
+<p>Our host, Vercel, keeps short-lived server logs (your IP address, browser type and the pages requested) to run and protect the site. Vercel Web Analytics counts page views and clicks, such as taps on the phone number. It does not use cookies and does not identify you.</p>
+<p>The maps on listing cards are drawn from OpenStreetMap, so your browser asks openstreetmap.org for the map images, which shares your IP address with them. Clicking a map opens Google Maps, and listing links open LoopNet or Crexi. Those sites have their own privacy policies.</p>
+<h2 id="cookies">Cookies</h2>
+{ads_now}
+<p>Your cookie choice is saved in your browser, not in a cookie, and you can change it with Cookie settings at the bottom of any page{"" if (GA4_ID or META_PIXEL_ID) else " once that notice is live"}.</p>
+<h2>How we use it</h2>
+<p>To answer your request: to call, email or text you back, to prepare a price range if you asked for one, to send listing or auction updates you asked for, and to keep a record of the conversation. We also use it to keep the site working and secure, and to see which pages are useful.</p>
+<h2>Who we share it with</h2>
+<p>Form submissions go to our customer relationship management system, GoHighLevel, which stores the record and sends us a notification. Vercel hosts the site. Brokers and staff at Chapman Commercial Real Estate may see your request so we can serve you. We share information when the law requires it, or to protect our rights. We don’t sell your information, and we don’t share it with other companies for their own marketing.</p>
+<h2>Text messages</h2>
+<p>We text you only if you tick the optional box on a form. Your mobile number and text consent are not shared with third parties or affiliates for marketing or promotional purposes. Reply STOP to any message to stop, or HELP for help. See the <a href="/sms-terms/">SMS terms</a>.</p>
+<h2>How long we keep it</h2>
+<p>We keep inquiries and the records of a deal for as long as we need them to serve you and as long as Florida real estate record-keeping rules require. Then we delete them.</p>
+<h2>Security</h2>
+<p>The site runs over an encrypted connection, and form data goes straight to our CRM. No system is perfectly secure, so please don’t send account numbers or other sensitive financial details through a form.</p>
+<h2>Children</h2>
+<p>This site is for business and property owners. It is not meant for anyone under 18, and we don’t knowingly collect information from children.</p>
+<h2>Your choices</h2>
+<p>You can ask what we hold about you, ask us to correct it, or ask us to delete it, except where we must keep a record by law. Call {tel(where="privacy")} or write to Daniel Commercial, Chapman Commercial Real Estate, {e(ADDRESS)}.</p>
+<h2>Changes</h2>
+<p>When we change this policy we update the date at the top of this page.</p>
+</div>"""
+    body = hero("Privacy", "Privacy policy", "What this website collects, why, who sees it, and how to ask us to delete it.")
+    body += section(prose)
+    return page("/privacy/", "Privacy Policy | Daniel Commercial", "How Daniel Commercial collects, uses and protects the information you send through this website.",
+                body, partner=False)
+
+
+def terms():
+    prose = f"""<div class="prose">
+<p class="muted">Last updated {UPDATED}.</p>
+<p>These terms apply to your use of this website. By using it, you agree to them. Daniel Commercial is a team at Chapman Commercial Real Estate, Inc., a licensed Florida real estate brokerage. “We” and “us” mean Daniel Commercial and Chapman Commercial Real Estate.</p>
+<h2>Listing information</h2>
+<p>Property information on this site, including prices, sizes, rates and availability, comes from the listing broker and other sources we believe are reliable, but it is not guaranteed. It may contain errors, and it can change, or the property can be withdrawn, sold or leased, without notice. Check every fact yourself, with your own advisors, before you rely on it.</p>
+<h2>Not an offer</h2>
+<p>Nothing on this site is an offer to sell, lease or buy property, or a solicitation of an offer where one would be unlawful. A transaction happens only under a written agreement signed by the parties.</p>
+<h2>Price ranges and opinions</h2>
+<p>{BPO} Market comments on this site are general information, not advice for your situation.</p>
+<h2>No legal, tax or investment advice</h2>
+<p>KC Daniel holds a law degree, but nothing on this site is legal, tax, financial or investment advice, and contacting us does not create an attorney-client relationship. Talk to your own attorney, CPA or advisor.</p>
+<h2>Brokerage relationship</h2>
+<p>Using this site or sending a form does not create a brokerage relationship. Florida law requires us to tell you in writing what kind of relationship we have with you before or at the time we enter into one.</p>
+<h2>Other websites</h2>
+<p>Links to LoopNet, Crexi, Google Maps, Chapman Commercial Real Estate and other sites are for your convenience. We don’t control those sites and aren’t responsible for what they say or do.</p>
+<h2>Our content</h2>
+<p>The text, photos, logos and design of this site belong to Daniel Commercial, Chapman Commercial Real Estate, or the people who licensed them to us. Don’t copy them for commercial use without written permission.</p>
+<h2>Using the site</h2>
+<p>Don’t use the site for anything unlawful, try to break or overload it, or scrape it in bulk.</p>
+<h2>No warranty and limits on liability</h2>
+<p>The site is provided as is, without warranties of any kind. To the fullest extent the law allows, we are not liable for any loss that comes from using the site or relying on its content.</p>
+<h2>Florida law</h2>
+<p>Florida law governs these terms, without regard to its conflict-of-law rules. Any dispute about them belongs in the state or federal courts for Martin County, Florida.</p>
+<h2>Changes</h2>
+<p>When we change these terms we update the date at the top of this page. Questions: call {tel(where="terms")}.</p>
+</div>"""
+    body = hero("Terms", "Terms of use", "The rules for using this website and the listing information on it.")
+    body += section(prose)
+    return page("/terms/", "Terms of Use | Daniel Commercial", "Terms of use for DanielCommercial.com, including how to read listing information.",
+                body, partner=False)
+
+
+def accessibility():
+    prose = f"""<div class="prose">
+<p class="muted">Last updated {UPDATED}.</p>
+<p>We want everyone to be able to use this website, including people who use a screen reader, a keyboard instead of a mouse, magnification or voice control.</p>
+<h2>What we aim for</h2>
+<p>Our goal is to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. We build the site with readable text contrast, labels on every form field, a skip link, visible keyboard focus, and text descriptions for photos. We don’t use an accessibility overlay widget.</p>
+<h2>What we know isn’t perfect</h2>
+<p>The listing maps are images from OpenStreetMap. Each card also gives the full street address in text, and the map opens the address in Google Maps. Pages on other sites we link to, such as LoopNet and Crexi, are outside our control.</p>
+<h2>Tell us about a problem</h2>
+<p>If something on this site is hard to use, call {tel(where="accessibility")} or write to Daniel Commercial, Chapman Commercial Real Estate, {e(ADDRESS)}. Tell us the page and what went wrong. We’ll get you the information another way and fix the page.</p>
+</div>"""
+    body = hero("Accessibility", "Accessibility", "How we keep this site usable for everyone, and how to tell us when it isn’t.")
+    body += section(prose)
+    return page("/accessibility/", "Accessibility | Daniel Commercial", "Daniel Commercial's accessibility statement and how to report a problem with this website.",
+                body, partner=False)
+
+
+def not_found():
+    acts = btn("See current listings", "/listings/", "light", "404") + btn("Back to the home page", "/", "line", "404")
+    body = hero("404", "That page isn’t here.", "The link may be old, or the property may have sold or leased. The rest of the site is right where you left it.", acts)
+    links = """<div class="prose"><h2>Where to go next</h2><ul>
+<li><a href="/sell/">Sell a property</a></li>
+<li><a href="/buy/">Buy or invest</a></li>
+<li><a href="/lease/">Lease space</a></li>
+<li><a href="/auctions/">Auctions</a></li>
+<li><a href="/contact/">Contact KC</a></li>
+</ul><p>Or call """ + tel(where="404") + ".</p></div>"
+    body += section(links)
+    html_ = page("/404/", "Page not found | Daniel Commercial", "This page isn't on DanielCommercial.com.", body, partner=False, index=False)
+    # A 404 has no canonical address of its own.
+    return "\n".join(l for l in html_.split("\n") if not l.startswith('<link rel="canonical"'))
 
 
 PAGES = {
@@ -903,6 +1010,9 @@ PAGES = {
     "closed-transactions/index.html": ("/closed-transactions/", closed, False),
     "privacy/index.html": ("/privacy/", privacy, True),
     "sms-terms/index.html": ("/sms-terms/", sms_terms, True),
+    "terms/index.html": ("/terms/", terms, True),
+    "accessibility/index.html": ("/accessibility/", accessibility, True),
+    "404.html": ("/404/", not_found, False),
 }
 
 
@@ -931,9 +1041,12 @@ def main():
     shutil.copytree(REPO / "branding", DIST / "branding")
     shutil.copytree(REPO / "brand", DIST / "brand")
     listed = [path for path, _, ok in PAGES.values() if ok]
-    (DIST / "sitemap.txt").write_text("".join(SITE_URL + p + "\n" for p in listed))
+    lastmod = datetime.datetime.strptime(UPDATED, "%B %d, %Y").date().isoformat()
+    urls = "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{lastmod}</lastmod></url>\n" for p in listed)
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
     (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if NOINDEX
-                                     else "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.txt\n")
+                                     else "User-agent: *\nAllow: /\nDisallow: /brand/\nDisallow: /branding/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n")
     print(f"Built {len(PAGES)} pages into {DIST}")
 
 

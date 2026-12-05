@@ -13,6 +13,49 @@
     if (window.gtag) window.gtag("event", name, data || {});
   }
 
+  // Ad cookies (GA4, Meta pixel): opt-in only. The choice is kept in localStorage, never in a cookie.
+  var GA = document.body.getAttribute("data-ga") || "";
+  var PX = document.body.getAttribute("data-pixel") || "";
+  var CKEY = "dc_ad_consent";
+  var notice = document.getElementById("cookie");
+  function getChoice() { try { return localStorage.getItem(CKEY); } catch (e) { return null; } }
+  function setChoice(v) { try { localStorage.setItem(CKEY, v); } catch (e) {} }
+  function addScript(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
+  var tagsLoaded = false;
+  function loadTags() {
+    if (tagsLoaded) return; tagsLoaded = true;
+    if (GA) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date()); window.gtag("config", GA);
+      addScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA));
+    }
+    if (PX && !window.fbq) {
+      var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+      f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+      addScript("https://connect.facebook.net/en_US/fbevents.js");
+      window.fbq("init", PX); window.fbq("track", "PageView");
+    }
+  }
+  function showNotice() { if (notice) { notice.hidden = false; var b = notice.querySelector("button"); if (b) b.focus(); } }
+  if (getChoice() === "yes" && (GA || PX)) loadTags();
+  if (notice) {
+    if ((GA || PX) && !getChoice()) notice.hidden = false;
+    if (location.hash === "#cookies" && location.pathname !== "/privacy/") showNotice();
+    notice.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-consent]"); if (!b) return;
+      var yes = b.getAttribute("data-consent") === "yes";
+      var was = getChoice();
+      setChoice(yes ? "yes" : "no");
+      notice.hidden = true;
+      if (yes && (GA || PX)) loadTags();
+      if (!yes && was === "yes") location.reload(); // drop tags that already loaded
+    });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-cookie-settings]")) showNotice();
+  });
+
   // Mobile menu
   var toggle = document.querySelector("[data-menu]");
   var sheet = document.getElementById("sheet");

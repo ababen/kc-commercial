@@ -13,6 +13,7 @@ import datetime
 import html
 import json
 import pathlib
+import re
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -60,13 +61,20 @@ NAV = [
     ("/about/", "About KC"), ("/attorneys-lenders/", "For Attorneys & Lenders"), ("/contact/", "Contact"),
 ]
 
+ORG_ID = SITE_URL + "/#org"
+KC_ID = SITE_URL + "/about/#kc"
+CHAPMAN = {"@type": "RealEstateAgent", "@id": "https://chapmancresfl.com/#org",
+           "name": "Chapman Commercial Real Estate, Inc.", "url": "https://chapmancresfl.com/"}
 ORG = {
-    "@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Daniel Commercial",
+    "@context": "https://schema.org", "@type": "RealEstateAgent", "@id": ORG_ID, "name": "Daniel Commercial",
     "url": SITE_URL + "/", "telephone": "+1-772-732-0206", "image": SITE_URL + "/kc-daniel.jpg",
+    "logo": SITE_URL + "/brand/logo/daniel-commercial-logo-black.png",
     "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": "Stuart",
                 "addressRegion": "FL", "postalCode": "34994", "addressCountry": "US"},
-    "parentOrganization": {"@type": "RealEstateAgent", "name": "Chapman Commercial Real Estate, Inc."},
-    "employee": {"@type": "Person", "name": "KC Daniel", "jobTitle": "Broker Associate"},
+    # 100 SW Albany Ave, Stuart (OpenStreetMap / Nominatim)
+    "geo": {"@type": "GeoCoordinates", "latitude": 27.199864, "longitude": -80.256459},
+    "parentOrganization": CHAPMAN,
+    "employee": {"@type": "Person", "@id": KC_ID, "name": "KC Daniel", "jobTitle": "Broker Associate"},
     "areaServed": ["Martin County, FL", "St. Lucie County, FL", "Palm Beach County, FL",
                    "Broward County, FL", "Miami-Dade County, FL"],
 }
@@ -364,6 +372,23 @@ def listing_grid(rows, where="listings"):
     return '<ul class="lcards">' + "".join(listing_card(x, where) for x in rows) + "</ul>"
 
 
+FIND_SPACE = [
+        ("/office-space-for-lease-stuart-fl/", "Office space for lease in Stuart"),
+        ("/warehouse-flex-space-for-lease-stuart-fl/", "Warehouse and flex space for lease"),
+        ("/commercial-property-for-sale-stuart-fl/", "Commercial property for sale in Stuart"),
+    ]
+
+
+def find_space_block(title, intro):
+    links = "".join(f'<li><a href="{h}">{e(l)}</a></li>' for h, l in FIND_SPACE)
+    return f'<h2>{e(title)}</h2><p class="intro">{e(intro)}</p><ul class="related">{links}</ul>'
+
+
+def crumb_name(title):
+    """Breadcrumb label: the title up to its first separator."""
+    return re.split(r" \| |, (?=Stuart|Treasure)", title)[0]
+
+
 # ---------------------------------------------------------------- template
 def page(path, title, description, body, partner=True, index=True, jsonld=None):
     cur = ' aria-current="page"'
@@ -373,6 +398,13 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
              'This site is a work in progress and is not approved for distribution.</div>\n') if DRAFT else ""
     org = dict(ORG, telephone="+1-" + PHONE.replace("(", "").replace(") ", "-"))
     ld = [org] + (jsonld or [])
+    if path == "/":
+        ld.append({"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#site",
+                   "url": SITE_URL + "/", "name": "Daniel Commercial", "publisher": {"@id": ORG_ID}})
+    elif index and not NOINDEX:
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": crumb_name(title), "item": SITE_URL + path}]})
     ld_tags = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     url = SITE_URL + path
     return f"""<!doctype html>
@@ -396,9 +428,8 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Montserrat:wght@400;600;700&display=swap">
+<link rel="preload" href="/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 {ld_tags}<script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -428,6 +459,8 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
       </div>
       <nav aria-label="Footer"><h2>The work</h2><ul>
         <li><a href="/sell/">Sell</a></li><li><a href="/buy/">Buy &amp; Invest</a></li><li><a href="/lease/">Lease</a></li><li><a href="/listings/">Listings</a></li>
+        <li><a href="/office-space-for-lease-stuart-fl/">Office for lease</a></li><li><a href="/warehouse-flex-space-for-lease-stuart-fl/">Warehouse and flex for lease</a></li>
+        <li><a href="/commercial-property-for-sale-stuart-fl/">Commercial for sale</a></li>
         <li><a href="/auctions/">Auctions</a></li><li><a href="/distressed/">Lenders and receivers</a></li>
         <li><a href="/benefit-auctions/">Benefit auctions</a></li></ul></nav>
       <nav aria-label="Who we help"><h2>Who KC helps</h2><ul>
@@ -569,12 +602,13 @@ def home():
     how = split("What KC commits to", "", promises(FOUR_LINES))
     body += (section(work) + section(working, "pale") + section(calls) + section(record, "on-navy") + section(how)
              + stories_block() + section(towns_block(), "pale"))
+    body += section(find_space_block("Find space in Stuart", "Current Chapman listings by property type."))
     kc = [x for x in LISTINGS if x["agent"] == KC]
     body += section(f'<div class="split"><div><h2>KC’s current listings</h2><p class="intro">Listed by KC through '
                     f'Chapman Commercial Real Estate. {len(LISTINGS)} Chapman listings in all are on the listings page.'
                     f'</p></div><div class="lc-more">{btn("See all listings", "/listings/")}</div></div>' + listing_grid(kc, "home"), "pale")
     body += contact_block()
-    return page("/", "KC Daniel | Commercial Real Estate Broker & Auctioneer, Stuart FL | Daniel Commercial",
+    return page("/", "KC Daniel | Commercial Real Estate Broker in Stuart, FL",
                 "KC Daniel, Treasure Coast commercial broker and second-generation auctioneer, helps owners, buyers, "
                 "tenants and investors understand their options and make a clear plan. Daniel Commercial at Chapman "
                 "Commercial Real Estate, Stuart, FL.", body, partner=True)
@@ -626,7 +660,7 @@ def sell():
     body += section(exits) + section(one, "pale") + contact_block(
         title="Start with a price range", text="Send the address. KC’s office calls you back to talk it through.")
     body += section(split("Questions owners ask", "", faq(qa)))
-    return page("/sell/", "Selling Commercial Property, Stuart & Treasure Coast FL | Daniel Commercial",
+    return page("/sell/", "Selling Commercial Property in Stuart, FL | Daniel Commercial",
                 "Selling a commercial building on the Treasure Coast, including estates, trusts and partnership splits. "
                 "KC Daniel puts a price range in writing and lays out your options: list, auction, work it out or lease.",
                 body, jsonld=[faq_ld])
@@ -670,13 +704,14 @@ def buy():
         ("Retail and office", "Storefronts, strip centers and small office buildings."),
     ]))
     body += section(what) + section(x1031, "pale") + section(types)
+    body += section(find_space_block("Property for sale and lease now", "Current Chapman listings in Stuart and the Treasure Coast."))
     body += section('<h2>More for buyers</h2><ul class="related"><li><a href="/investment-sales/">Investment property</a></li>'
                     '<li><a href="/owner-users/">Buying for your own business</a></li><li><a href="/off-market/">Off-market list</a></li>'
                     '<li><a href="/tools/cap-rate-calculator/">Cap rate calculator</a></li></ul>')
     body += section(f'<div class="split"><div><h2>Send your criteria</h2><p class="intro">KC reads every one '
                     f'and calls you about what fits. Or call {tel(where="criteria")}.</p></div><div>{form}</div></div>',
                     "pale", "criteria")
-    return page("/buy/", "Buy Commercial Property & 1031 Replacement Property, Treasure Coast | Daniel Commercial",
+    return page("/buy/", "Buy Commercial Property & 1031 Replacement | Treasure Coast",
                 "Buyer representation for commercial property in Martin and St. Lucie counties: industrial, flex, "
                 "waterfront, land, retail and office, including 1031 replacement property. KC Daniel, Stuart, FL.", body)
 
@@ -710,7 +745,7 @@ def lease():
                     '<li><a href="/tools/lease-cost-calculator/">Lease cost calculator</a></li></ul>', "pale")
     body += section(f'<div class="split"><div><h2>Ask about leasing</h2><p class="intro">Tell KC the space or what '
                     f'you need. Or call {tel(where="lease")}.</p></div><div>{form}</div></div>', "pale", "lease-form")
-    return page("/lease/", "Commercial Space for Lease, Stuart & Martin County FL | Daniel Commercial",
+    return page("/lease/", "Tenant & Landlord Representation, Stuart FL | Daniel Commercial",
                 "Landlord and tenant representation for industrial, flex, office and retail space in Stuart, Martin "
                 "County and St. Lucie County. KC Daniel, Daniel Commercial at Chapman Commercial Real Estate.", body)
 
@@ -751,7 +786,7 @@ def auctions():
                 f'<h3 style="margin-bottom:10px">No auction is scheduled right now</h3>'
                 f'<p>Leave your email and KC’s office will tell you when the next one is set.</p>{form}</div></div></div>')
     body += section(fits) + section(how, "on-navy") + section(who) + section(upcoming, "pale", "upcoming")
-    return page("/auctions/", "Commercial Property Auction in Stuart, FL | KC Daniel, Daniel Commercial",
+    return page("/auctions/", "Commercial Property Auctions in Stuart, FL | Daniel Commercial",
                 "Sell commercial property at auction with a target date set with you and terms published before the "
                 "first bid. "
                 "KC Daniel, 2010 Florida State Bid Calling Champion, Stuart, FL.", body)
@@ -785,10 +820,14 @@ def about():
     body += section(split("Licenses", "", f'<p class="measure">{LICENSE_HTML}</p>'
                           f'<p class="measure muted">Office: {e(ADDRESS)}.</p>'))
     person = {"@context": "https://schema.org", "@type": "Person", "name": "KC Daniel", "jobTitle": "Broker Associate",
-              "worksFor": {"@type": "RealEstateAgent", "name": "Chapman Commercial Real Estate, Inc."},
+              "@id": KC_ID, "url": SITE_URL + "/about/", "image": SITE_URL + "/kc-daniel.jpg",
+              "worksFor": [{"@id": ORG_ID}, CHAPMAN],
+              "knowsAbout": ["Commercial real estate brokerage", "Real estate auctions", "Benefit auctions",
+                             "1031 exchanges", "Receivership and REO property"],
+              "memberOf": {"@type": "Organization", "name": "Florida Auctioneers Association"},
               "alumniOf": "Nova Southeastern University", "telephone": "+1-772-732-0206",
               "award": "Florida State Bid Calling Champion, 2010"}
-    return page("/about/", "About KC Daniel | Commercial Broker & Auctioneer, Stuart FL | Daniel Commercial",
+    return page("/about/", "About KC Daniel, Commercial Broker & Auctioneer | Stuart FL",
                 "KC Daniel: broker associate with Chapman Commercial Real Estate, second-generation auctioneer, 2010 "
                 "Florida State Bid Calling Champion, J.D. Nova Southeastern, former Special Magistrate.", body, jsonld=[person])
 
@@ -835,7 +874,7 @@ def attorneys():
     body += section(who) + section(process, "on-navy") + section(
         f'<div class="split"><div><h2>Refer a client</h2><p class="intro">The property and the '
         f'deadline are enough to start.</p></div><div>{referral_form()}</div></div>', "pale", "refer") + section(lunch)
-    return page("/attorneys-lenders/", "For Attorneys, CPAs & Lenders | Commercial Property Referrals, Stuart FL | Daniel Commercial",
+    return page("/attorneys-lenders/", "Attorney & Lender Referrals | Daniel Commercial, Stuart FL",
                 "Estate and trust attorneys, CPAs, fiduciaries and lenders: send KC Daniel the property and the deadline. "
                 "Your client gets a written price range and the options laid out side by side.", body, partner=False)
 
@@ -859,7 +898,7 @@ def distressed():
         f'<div class="split"><div><h2>Send the asset</h2><p class="intro">The address and the date you need it '
         f'resolved by are enough to start.</p></div><div>{referral_form("ln", "Lender or special servicer")}</div></div>',
         "pale", "refer")
-    return page("/distressed/", "REO, Receivership & Lender-Owned Commercial Property, Treasure Coast | Daniel Commercial",
+    return page("/distressed/", "REO & Receivership Commercial Property | Treasure Coast FL",
                 "For lenders, special servicers and receivers: REO, receivership sales and non-performing loan "
                 "collateral on the Treasure Coast. Options laid out in writing by KC Daniel.", body)
 
@@ -885,7 +924,7 @@ def listings():
     body += section(f'<h2>For lease</h2>' + listing_grid(lease) + note, "pale", "lease")
     body += callout("Don’t see the right one?", "Send KC what you need. He’ll call when something fits, "
                     "including property that isn’t on the market yet.", btn("Send your criteria", "/buy/#criteria", "light"), "callout-more")
-    return page("/listings/", "Commercial Property for Sale & Lease, Stuart & Treasure Coast | Daniel Commercial",
+    return page("/listings/", "Chapman Commercial Listings, Stuart & Treasure Coast",
                 "Office, industrial, flex and land for sale and lease in Stuart, Port St. Lucie, Fort Pierce and Hobe "
                 "Sound, listed by Chapman Commercial Real Estate.", body)
 
@@ -915,7 +954,7 @@ def benefit():
         ("With your team", "Works with your emcee and event staff on timing."),
     ])))
     body += section(f'<div class="split"><div><h2>Check a date</h2></div><div>{form}</div></div>', "pale", "book")
-    return page("/benefit-auctions/", "Benefit Auctioneer for Galas & Fundraisers, Treasure Coast | KC Daniel",
+    return page("/benefit-auctions/", "Benefit Auctioneer for Galas, Treasure Coast | KC Daniel",
                 "KC Daniel calls live auctions and paddle raises for nonprofit galas and fundraisers on the Treasure Coast.",
                 body, partner=False)
 
@@ -1216,7 +1255,7 @@ def warehouse_lease_lp():
                       ["A tenant looking for space", "A landlord", "Other"], "e.g. 5,000 SF, 2 grade-level doors, near I-95")
     return _deal_page(
         "/warehouse-flex-space-for-lease-stuart-fl/",
-        "Warehouse & Flex Space for Lease, Stuart & Treasure Coast FL | Daniel Commercial",
+        "Warehouse & Flex Space for Lease, Stuart FL | Daniel Commercial",
         "Warehouse, industrial and flex space for lease in Stuart, Port St. Lucie and Fort Pierce. Current Chapman "
         "Commercial Real Estate listings, plus tenant representation from KC Daniel.",
         "Lease · Warehouse and flex", "Warehouse and flex space for lease in Stuart and the Treasure Coast",
@@ -1259,7 +1298,7 @@ def sale_lp():
                       "e.g. Industrial, Martin County, up to $2M, 1031 exchange")
     return _deal_page(
         "/commercial-property-for-sale-stuart-fl/",
-        "Commercial Property for Sale in Stuart & Martin County, FL | Daniel Commercial",
+        "Commercial Property for Sale in Stuart, FL | Daniel Commercial",
         "Commercial property for sale in Stuart, Martin County and St. Lucie County: office, industrial, flex and "
         "land. Current Chapman Commercial Real Estate listings, plus buyer representation from KC Daniel.",
         "Buy · Commercial property", "Commercial property for sale in Stuart and the Treasure Coast",
@@ -1980,6 +2019,66 @@ PAGES = {
 
 AUCTION_PAGES = {"/auctions/", "/benefit-auctions/"}
 
+# Search and AI crawlers named so it is explicit that they may read the site. A crawler that matches a named
+# group ignores the "*" group, so the named group repeats the same rules.
+AI_CRAWLERS = [
+    "Googlebot", "Google-Extended", "Bingbot", "Applebot", "Applebot-Extended", "DuckDuckBot", "DuckAssistBot",
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+    "PerplexityBot", "Perplexity-User", "Amazonbot", "Meta-ExternalAgent", "MistralAI-User", "CCBot",
+]
+ROBOTS_RULES = "Allow: /\nAllow: /brand/logo/\nDisallow: /brand/\nDisallow: /branding/\n"
+
+
+def robots_txt():
+    named = "".join(f"User-agent: {x}\n" for x in AI_CRAWLERS)
+    return (f"{named}{ROBOTS_RULES}\nUser-agent: *\n{ROBOTS_RULES}\n"
+            f"Sitemap: {SITE_URL}/sitemap.xml\n# Plain-text summary for AI assistants: {SITE_URL}/llms.txt\n")
+
+
+def llms_txt():
+    """/llms.txt (llmstxt.org): what the site is and where each answer lives. Facts only, from the pages."""
+    def meta(rel):
+        h = (DIST / rel).read_text(encoding="utf-8")
+        t = html.unescape(re.search(r"<title>(.*?)</title>", h).group(1))
+        d = html.unescape(re.search(r'<meta name="description" content="(.*?)"', h).group(1))
+        return t, d
+
+    def items(rels):
+        out = []
+        for rel in rels:
+            path = PAGES[rel][0]
+            t, d = meta(rel)
+            out.append(f"- [{t.split(' | ')[0]}]({SITE_URL}{path}): {d}")
+        return "\n".join(out)
+
+    sale = sum(1 for x in LISTINGS if x["deal"] == "sale")
+    lease = len(LISTINGS) - sale
+    return f"""# Daniel Commercial
+
+> Daniel Commercial is a commercial real estate team at Chapman Commercial Real Estate, Inc. in Stuart, Florida, led by KC Daniel (broker associate and auctioneer). It prices, sells, auctions and leases commercial property on the Treasure Coast, mainly Martin and St. Lucie counties.
+
+Key facts:
+- Broker of record: Chapman Commercial Real Estate, Inc., licensed Florida real estate brokerage, CQ1067433 ({"https://chapmancresfl.com/"}). Daniel Commercial is a team at Chapman, not a separate brokerage.
+- KC Daniel, Broker Associate, BK3435557. 2010 Florida State Bid Calling Champion; second-generation auctioneer; board member, Florida Auctioneers Association; former Special Magistrate; J.D., Nova Southeastern University; taught law at Indian River State College.
+- Office: {ADDRESS}. Phone: {COMMERCIAL_PHONE[0]}. For an auction, use the contact details on the auctions page.
+- Towns: {", ".join(TOWNS)}. Counties: Martin and St. Lucie first; Palm Beach, Broward and Miami-Dade when the property calls for it.
+- Property types: office, industrial and flex, waterfront and marinas, retail, land, and 1031 replacement property.
+- Current listings: {sale} for sale and {lease} for lease, all listed by Chapman Commercial Real Estate (updated {UPDATED}). Listing details are subject to change; confirm with the listing agent.
+- A written price range from KC is a broker price opinion, not an appraisal. KC holds a law degree but acts as a broker; nothing on the site is legal or tax advice.
+
+## Services
+{items(["sell/index.html", "buy/index.html", "lease/index.html", "auctions/index.html", "distressed/index.html", "attorneys-lenders/index.html", "benefit-auctions/index.html"])}
+
+## Property for sale and lease
+{items(["listings/index.html", "office-space-for-lease-stuart-fl/index.html", "warehouse-flex-space-for-lease-stuart-fl/index.html", "commercial-property-for-sale-stuart-fl/index.html"])}
+
+## About and contact
+{items(["about/index.html", "contact/index.html"])}
+
+## Optional
+{items(["privacy/index.html", "terms/index.html", "sms-terms/index.html", "accessibility/index.html"])}
+"""
+
 
 # AI training and answer crawlers, blocked while NOINDEX is on.
 AI_BLOCK = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
@@ -2021,8 +2120,9 @@ def main():
     urls = "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{lastmod}</lastmod></url>\n" for p in listed)
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
-    (DIST / "robots.txt").write_text(robots_hold() if NOINDEX
-                                     else "User-agent: *\nAllow: /\nDisallow: /brand/\nDisallow: /branding/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n")
+    (DIST / "robots.txt").write_text(robots_hold() if NOINDEX else robots_txt())
+    if not NOINDEX:
+        (DIST / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     print(f"Built {len(PAGES)} pages into {DIST}")
 
 

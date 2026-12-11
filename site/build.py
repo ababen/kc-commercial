@@ -48,7 +48,7 @@ DRAFT = False
 # Absolute base URL for canonical, Open Graph and the sitemap. Change when DanielCommercial.com is live.
 SITE_URL = "https://danielcommercial.com"
 # Ad measurement. Empty = off. Setting either turns on the cookie notice; the tag loads only after the
-# visitor taps "Allow". Vercel Web Analytics is cookieless and needs no consent.
+# visitor taps "Allow". Vercel Web Analytics and Speed Insights are cookieless and need no consent.
 GA4_ID = "G-88QZDFS059"  # Google Analytics 4 (Alex, Dec 5); ad features off, loads only after "Allow"
 META_PIXEL_ID = ""   # e.g. "123456789012345"
 GTM_ID = ""          # Google Tag Manager container, e.g. "GTM-XXXXXXX" (Alex chose GA4 direct instead, Dec 5)
@@ -1023,7 +1023,7 @@ def privacy():
 <h2>What you send us</h2>
 <p>When you send a form, we receive what you type: your name, phone number, email address, the property address, your role (for example, owner or attorney), your message, and whether you ticked the box to get texts. We also record which form you used, the page it was on and the time.</p>
 <h2>What is collected automatically</h2>
-<p>Our host, Vercel, keeps short-lived server logs (your IP address, browser type and the pages requested) to run and protect the site. Vercel Web Analytics counts page views and clicks, such as taps on the phone number. It does not use cookies and does not identify you.</p>
+<p>Our host, Vercel, keeps short-lived server logs (your IP address, browser type and the pages requested) to run and protect the site. Vercel Web Analytics counts page views and clicks, such as taps on the phone number. Vercel Speed Insights measures how fast pages load for visitors. Neither tool uses cookies or identifies you.</p>
 <p>The maps on listing cards are drawn from OpenStreetMap, so your browser asks openstreetmap.org for the map images, which shares your IP address with them. Clicking a map opens Google Maps, and listing links open LoopNet or Crexi. Those sites have their own privacy policies.</p>
 <h2 id="cookies">Cookies</h2>
 {ads_now}

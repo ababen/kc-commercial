@@ -152,7 +152,8 @@ def callout(title, text, button, id_="callout-h"):
 
 
 PARTNER = callout("Attorneys, CPAs and lenders",
-                  "Send KC the property and the deadline. Your client gets a written price range and one recommendation.",
+                  "Send KC the property and what your client needs. He’ll listen, put a price range in writing and walk your "
+                  "client through the options.",
                   btn("Refer a client", "/attorneys-lenders/#refer", "line"))
 
 # ---------------------------------------------------------------- forms
@@ -208,7 +209,7 @@ def price_form(p="pr"):
     return lead_form(p, "Price range request", "Get a written price range", fields, "Send it to KC", BPO)
 
 
-def contact_block(id_="price", title="Talk to KC", text="Attorneys, CPAs and lenders: send the property and the deadline.", form=None):
+def contact_block(id_="price", title="Talk to KC", text="Tell KC about the property and what you need. He’ll call you back to talk it through.", form=None):
     return f"""<section class="contact" id="{id_}" aria-labelledby="{id_}-h">
   <div class="contact-side on-navy">
     <h2 id="{id_}-h" class="visually-hidden">{e(title)}</h2>
@@ -460,53 +461,89 @@ RECORD = [
     ("Broker associate", "Chapman Commercial Real Estate · BK3435557"),
 ]
 
+# KC's commitments (Dec 11 tone review): only things KC controls. No promised dates, prices or outcomes.
 FOUR_LINES = [
-    "We recommend the exit that fits your deadline, not the one that pays us best.",
-    "If listing beats auction for you, we'll tell you, even when the auction pays us more.",
-    "You see every offer, every term and every fee in writing before you decide.",
-    "If the deal isn't right for you, we'll say so and walk away with you.",
+    "We explain your options side by side, in plain language, before you choose one.",
+    "We tell you in writing how we’re paid on each option, and we disclose any conflict of interest up front.",
+    "We plan around your deadlines and set target dates with you, and we tell you early if a date is at risk.",
+    "You see every offer, term and fee in writing, and we keep you informed from the first call to closing.",
 ]
 
+# How working with KC goes (KC, Dec 11: understand, lay out the options, help the client decide).
+WORKING_WITH_KC = [
+    ("Listen first", "KC learns the property and the people behind it: what you need, who has a say, and what "
+     "matters most to you."),
+    ("Lay out the options", "Each realistic path side by side: what it involves, roughly how long it takes, what it "
+     "costs you and how KC is paid on it."),
+    ("Help you decide", "KC gives you his honest view and answers every question. The decision is yours."),
+    ("Stay with you", "Once there’s a plan, KC keeps you updated and stays with you through the deal."),
+]
+
+# Client stories. Empty on purpose: add only real stories, in the client's words, with written permission.
+# Nothing renders until this list has an entry. Example:
+#   dict(quote="...", name="First name, Stuart", kind="Estate sale, industrial building")
+STORIES = []
+
+# KC's own story, in his words (his family's auction business, why he does this work). Empty until KC writes it;
+# the About page shows nothing for it until then.
+KC_STORY = ""
+
 TOWNS = ["Stuart", "Palm City", "Port Salerno", "Jensen Beach", "Hutchinson Island"]
+
+
+def stories_block():
+    """Client stories section, or nothing until STORIES has a real, approved entry."""
+    if not STORIES:
+        return ""
+    items = "".join(f'<li><blockquote><p>{e(x["quote"])}</p></blockquote><p class="small muted">{e(x["name"])}'
+                    f' · {e(x["kind"])}</p></li>' for x in STORIES)
+    return section(f'<h2>Client stories</h2><ul class="promises">{items}</ul>', "pale")
 
 
 def towns_block():
     t = "".join(f"<li>{e(x)}</li>" for x in TOWNS)
     return (f'<h2>Where KC works</h2><ul class="towns">{t}</ul>'
             '<p class="counties">Martin and St. Lucie counties first. Palm Beach, Broward and Miami-Dade when the '
-            f'property calls for it. The office is on SW Albany Ave in downtown Stuart.</p>')
+            'property calls for it. KC has built relationships with owners, lenders, attorneys, '
+            'builders and other brokers up and down the Treasure Coast. The office is on SW Albany Ave in downtown '
+            'Stuart.</p>')
 
 
 def home():
     body = hero(
         "Commercial real estate · Stuart, FL",
-        "Attorneys and banks call KC.",
-        "When Treasure Coast commercial property has to sell, they send their clients to KC Daniel. "
-        "17+ years in, he can list it, or sell it on a date at auction.",
-        btn("Get a written price range", "#price", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
+        "Every property has a story.",
+        "I’m KC Daniel, a Treasure Coast commercial broker and second-generation auctioneer. I’ll help you "
+        "understand your options, make a clear plan, and stay with you through the deal.",
+        btn("Call KC", "tel:" + PHONE_TEL, "light", "hero") + btn("Get a written price range", "#price", "line"),
         photo=(portrait(eager=True), " portrait"),
-        extra='<p class="side">On your side of the table. Every time.</p>',
+        extra='<p class="side">Broker · Second-generation auctioneer · J.D.</p>',
     )
     work = (
-        '<h2>Property that comes with a problem</h2>'
-        '<p class="lead muted" style="margin-top:18px">A deadline, an estate, a lender, a partner who wants out. '
-        'These are the calls KC takes most.</p>'
+        '<h2>The people KC works with</h2>'
+        '<p class="lead muted" style="margin-top:18px">Owners, buyers, tenants, investors, families and lenders. '
+        'Behind every building is someone with a plan, a worry or a decision to make.</p>'
         '<div class="quad">'
-        '<div><h3>Property with a deadline</h3><p>Estates, lender-owned property and partner disputes. You get one '
-        'recommendation, in writing, with the date it gets you to.</p></div>'
-        '<div><h3>Land and development sites</h3><p>Acreage and development parcels in Martin and St. Lucie '
-        'counties, sold to the builders and investors who use them.</p></div>'
+        '<div><h3>Buying or leasing space</h3><p>A business that needs a home, an investor looking for the next '
+        '<a href="/buy/">property to buy</a>, a tenant who wants the <a href="/lease/">lease</a> negotiated before '
+        'signing.</p></div>'
+        '<div><h3>Selling or leasing out a property</h3><p>An owner ready to <a href="/sell/">sell</a>, or a '
+        'landlord with space to fill. Priced against the market and marketed to the people likely to want it.</p></div>'
+        '<div><h3>Land and development</h3><p>Acreage and development sites in Martin and St. Lucie counties, '
+        'for the owners who hold them and the builders and investors who use them.</p></div>'
+        '<div><h3>Estates, lenders and deadlines</h3><p>A building in an estate, a partnership that’s ending, a '
+        'loan that has to be resolved. KC plans around the dates that matter and keeps everyone informed.</p></div>'
         '<div><h3>Waterfront and marine</h3><p>Marinas, boatyards and waterfront commercial sites, from Stuart '
         'to Hutchinson Island.</p></div>'
-        '<div><h3>Closing a business</h3><p>The building, the lease and the equipment handled together, with an '
-        'auction for the contents.</p></div>'
+        '<div><h3>Auctions</h3><p>When an <a href="/auctions/">auction</a> fits: a target sale date set with you, '
+        'and terms published before the first bid.</p></div>'
         '</div>')
     calls = split(
         "Call KC about", "Any commercial property that has to be priced, sold, leased or bought.",
         defs([
             ('<a href="/sell/#price">What it’s worth</a>', "A price range in writing. A broker’s opinion of value, not an appraisal."),
             ('<a href="/sell/">Selling it</a>', "On the open market, or privately and under NDA where that fits."),
-            ('<a href="/auctions/">Auctioning it</a>', "Sold on a date you pick, with terms published before the first bid."),
+            ('<a href="/auctions/">Auctioning it</a>', "A target auction date set with you, and terms published before the first bid."),
             ('<a href="/distressed/">Lenders and estates</a>', "REO, receivership, loan workouts, probate and trusts."),
             ('<a href="/lease/">Leasing it</a>', "Landlord and tenant representation."),
             ('<a href="/buy/">Buying</a>', "Including replacement property for a 1031 exchange."),
@@ -514,54 +551,60 @@ def home():
     record = split("Earned at the auction podium and in the hearing room",
                    "A legal background means the terms get the same scrutiny as the price.",
                    defs([(e(k), e(v)) for k, v in RECORD]))
-    how = split("How KC works for you", "", promises(FOUR_LINES))
-    body += section(work) + section(calls, "pale") + section(record, "on-navy") + section(how) + section(towns_block(), "pale")
+    working = split("What working with KC is like", "Understand the situation, lay out the options, help you "
+                    "decide.", steps(WORKING_WITH_KC))
+    how = split("What KC commits to", "", promises(FOUR_LINES))
+    body += (section(work) + section(working, "pale") + section(calls) + section(record, "on-navy") + section(how)
+             + stories_block() + section(towns_block(), "pale"))
     kc = [x for x in LISTINGS if x["agent"] == KC]
     body += section(f'<div class="split"><div><h2>KC’s current listings</h2><p class="intro">Listed by KC through '
                     f'Chapman Commercial Real Estate. {len(LISTINGS)} Chapman listings in all are on the listings page.'
                     f'</p></div><div class="lc-more">{btn("See all listings", "/listings/")}</div></div>' + listing_grid(kc, "home"), "pale")
     body += contact_block()
     return page("/", "KC Daniel | Commercial Real Estate Broker & Auctioneer, Stuart FL | Daniel Commercial",
-                "KC Daniel prices, sells, auctions and leases commercial property on the Treasure Coast. 2010 Florida "
-                "State Bid Calling Champion, J.D., former Special Magistrate. Daniel Commercial at Chapman Commercial "
-                "Real Estate, Stuart, FL.", body, partner=True)
+                "KC Daniel, Treasure Coast commercial broker and second-generation auctioneer, helps owners, buyers, "
+                "tenants and investors understand their options and make a clear plan. Daniel Commercial at Chapman "
+                "Commercial Real Estate, Stuart, FL.", body, partner=True)
 
 
 def sell():
     body = hero(
-        "Sell · Estates and trusts",
-        "Selling commercial property in an estate or trust",
-        "You’ve been handed a commercial building along with everything else in the estate. The heirs want a number, "
-        "and you want it settled. KC gives you a price range and a recommendation in writing before you sign anything with him.",
+        "Sell · Owners, families and partners",
+        "Selling commercial property on the Treasure Coast",
+        "Maybe it’s time to retire, the business has moved, or a building came to you through an estate. Every sale "
+        "starts with a conversation. KC listens first, puts a price range in writing and lays out your options "
+        "before you sign anything with him.",
         btn("Get a written price range", "#price", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
         photo=(picture("inlet-aerial", "Aerial view of a coastal inlet with boats and waterfront property", eager=True), ""),
     )
     exits = (
-        '<h2>Four ways out</h2>'
-        '<p class="lead muted" style="margin-top:18px">The same four apply when partners split or a lender sets a '
-        'date. KC lays them side by side against your deadline.</p>'
+        '<h2>Your options, side by side</h2>'
+        '<p class="lead muted" style="margin-top:18px">Whether it’s a sale you’ve planned for years or one a '
+        'deadline has forced, KC lays these out with what each involves, roughly how long it takes and how he’s '
+        'paid on it.</p>'
         '<div class="quad">'
         '<div><h3>List it</h3><p>On the open market, or as a private sale handled discreetly and under NDA where '
         'appropriate.</p></div>'
-        '<div><h3>Auction it</h3><p>Sold on a date you pick. The terms are published before the first bid, so the '
-        'heirs see the same rules the buyers do.</p></div>'
+        '<div><h3>Auction it</h3><p>A target auction date set with you. The terms are published before the first '
+        'bid, so the owners and the buyers read the same rules.</p></div>'
         '<div><h3>Work it out</h3><p>When there’s a loan behind the property, a workout with the lender can come '
         'before any sale.</p></div>'
-        '<div><h3>Lease it</h3><p>If the estate can hold the building, a tenant can carry it while the family '
-        'decides.</p></div>'
+        '<div><h3>Lease it</h3><p>If you can hold the building, a tenant can carry it while you decide.</p></div>'
         '</div>')
-    one = split("One recommendation, in writing",
-                "You’ll get one recommendation, with the date it gets you to. Then you decide.",
+    one = split("You decide, with the facts in writing",
+                "KC gives you his honest view of each option. Then the decision is yours.",
                 promises(FOUR_LINES))
     qa = [
-        ("Whose side are you on?", "Yours. If we represent you, our job is your best outcome on price, terms and "
-         "timing, and we’ll put our recommendation in writing."),
+        ("Whose side are you on?", "Florida law lets a broker work with you as a transaction broker or as your "
+         "single agent, and the duties differ. KC explains which relationship you’d have, in writing, before you "
+         "sign anything."),
         ("Is a price range an appraisal?", BPO + " If the estate needs a formal appraisal, the estate’s lawyer or CPA can "
          "order one from a licensed appraiser."),
         ("Can the sale stay private?", "Yes. Off-market and private sales are handled discreetly, under NDA where "
          "appropriate."),
-        ("When does an auction make sense?", "When the property has to sell by a date, or when heirs or partners need "
-         "a price everyone can see. If listing it works better for you, KC will say so."),
+        ("When does an auction make sense?", "Often when there’s a deadline to plan around, or when heirs or "
+         "partners need a price everyone can see. KC walks you through how an auction compares with a listing for "
+         "your property, and how he’s paid on each."),
         ("Does my attorney stay involved?", "Yes. Your lawyer keeps the legal side. KC acts as the broker, and nothing he "
          "provides is legal or tax advice."),
     ]
@@ -570,9 +613,9 @@ def sell():
     body += section(exits) + section(one, "pale") + contact_block(
         title="Start with a price range", text="Send the address. KC’s office calls you back to talk it through.")
     body += section(split("Questions owners ask", "", faq(qa)))
-    return page("/sell/", "Selling Commercial Property in an Estate or Trust, Stuart FL | Daniel Commercial",
-                "Selling a commercial building in an estate, trust, partnership split or lender deadline on the Treasure "
-                "Coast. List it, auction it, work it out or lease it. A written price range and one recommendation from KC Daniel.",
+    return page("/sell/", "Selling Commercial Property, Stuart & Treasure Coast FL | Daniel Commercial",
+                "Selling a commercial building on the Treasure Coast, including estates, trusts and partnership splits. "
+                "KC Daniel puts a price range in writing and lays out your options: list, auction, work it out or lease.",
                 body, jsonld=[faq_ld])
 
 
@@ -662,21 +705,25 @@ def auctions():
     body = hero(
         "Auctions · Real estate",
         "Commercial property auction in Stuart, FL",
-        "Sold on a date you pick. The terms are published before the first bid, so every buyer reads the same rules.",
+        "A target sale date set with you, and terms published before the first bid, so every buyer reads the same "
+        "rules. Run by a second-generation auctioneer.",
         btn("Talk to KC about an auction", "tel:" + PHONE_TEL, "light", "hero") + btn("Get a price range first", "/sell/#price", "line"),
     )
-    fits = split("When an auction fits", "If listing it works better for you, KC will say so.", defs([
+    fits = split("When an auction can fit", "KC walks you through how an auction compares with a listing for your "
+                 "property.", defs([
         ("An estate", "The heirs want it sold, and they want a price everyone can see."),
         ("A partnership split", "A set date and published terms take the argument out of the price."),
-        ("A lender deadline", "The property has to be resolved by a date on the calendar."),
+        ("A lender deadline", "There’s a date on the calendar to plan around."),
         ("A business closing", "The real estate is sold, and the equipment and contents go to auction with it."),
     ]))
     how = split("How it works", "From the first call to closing.", steps([
-        ("Price range and recommendation", "KC prices the property and tells you in writing whether an auction or a "
-         "listing fits your deadline."),
-        ("Date and terms", "You pick the date. The terms of sale are agreed with you and published before marketing starts."),
+        ("Price range and options", "KC prices the property and explains in writing how an auction and a listing "
+         "compare for you, including how he’s paid on each."),
+        ("Date and terms", "You and KC set a target auction date around your deadlines. The terms of sale are agreed "
+         "with you and published before marketing starts."),
         ("Marketing and previews", "Buyers see the property, the terms and the documents ahead of the sale."),
-        ("Sale day", "KC calls the sale. The high bidder signs on the published terms and the sale moves to closing."),
+        ("Sale day and after", "KC calls the sale. A winning bidder signs on the published terms, and KC keeps you "
+         "informed through closing."),
     ]))
     who = split("Who calls the sale", "",
                 '<p class="measure">KC Daniel is a second-generation auctioneer and the 2010 Florida State Bid Calling '
@@ -687,7 +734,8 @@ def auctions():
                 f'<p>Leave your email and KC’s office will tell you when the next one is set.</p>{form}</div></div></div>')
     body += section(fits) + section(how, "on-navy") + section(who) + section(upcoming, "pale", "upcoming")
     return page("/auctions/", "Commercial Property Auction in Stuart, FL | KC Daniel, Daniel Commercial",
-                "Sell commercial property at auction on a date you pick, with terms published before the first bid. "
+                "Sell commercial property at auction with a target date set with you and terms published before the "
+                "first bid. "
                 "KC Daniel, 2010 Florida State Bid Calling Champion, Stuart, FL.", body)
 
 
@@ -703,12 +751,17 @@ def about():
     body = hero(
         "About KC Daniel",
         "Broker, auctioneer, J.D.",
-        "KC Daniel leads Daniel Commercial, a team at Chapman Commercial Real Estate in Stuart. Owners, attorneys and "
-        "lenders call him when a commercial property has to be priced, sold or leased.",
+        "KC Daniel leads Daniel Commercial, a team at Chapman Commercial Real Estate in Stuart. He works with "
+        "owners, buyers, tenants, investors, families and lenders, and starts every deal by listening.",
         btn("Call KC", "tel:" + PHONE_TEL, "light", "hero") + btn("Get a written price range", "/sell/#price", "line"),
         photo=(portrait(eager=True), " portrait"),
     )
+    if KC_STORY:
+        body += section(split("In KC’s words", "", f'<p class="measure">{e(KC_STORY)}</p>'), "pale")
     body += section(split("KC’s background", "", bio))
+    body += section(split("What working with KC is like", "Understand the situation, lay out the options, help you "
+                          "decide.", steps(WORKING_WITH_KC)), "pale")
+    body += stories_block()
     body += section(split("The record", "", defs([(e(k), e(v)) for k, v in RECORD])), "on-navy")
     body += section(towns_block(), "pale")
     body += section(split("Licenses", "", f'<p class="measure">{LICENSE_HTML}</p>'
@@ -739,9 +792,9 @@ def referral_form(p="rf", role_default=None):
 def attorneys():
     body = hero(
         "For attorneys, CPAs and lenders",
-        "When a client’s property has to sell by a date",
-        "Send KC the property and the deadline. Your client gets a written price range and one recommendation: list "
-        "it, auction it, work it out or lease it.",
+        "When a client’s property comes with a deadline",
+        "Send KC the property and the deadline. He’ll listen to your client, put a price range in writing and lay "
+        "out the options side by side: list it, auction it, work it out or lease it. Your client decides.",
         btn("Refer a client", "#refer", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
     )
     who = split("Who sends KC work", "", defs([
@@ -752,9 +805,10 @@ def attorneys():
     process = split("How a referral works", "", steps([
         ("Send the property and the deadline", f"Use the form below or call {tel(where='referral')}."),
         ("KC calls your client", "He confirms the facts, sees the property and asks what the deadline really is."),
-        ("Your client gets it in writing", "A price range and one recommendation, with the date it gets them to."),
-        ("The plan runs", "The property is listed, auctioned, worked out or leased, and you’re kept informed with "
-         "your client’s consent."),
+        ("Your client sees the options in writing", "A price range, each option with its likely timing, and how KC "
+         "is paid on each. KC gives his view; your client decides."),
+        ("KC stays with it", "The plan is built around the deadline, and you’re kept informed with your client’s "
+         "consent through closing."),
     ]))
     lunch = split("Lunch-and-learns", "",
                   '<p class="measure">KC can speak to your firm or bank team about selling commercial property in '
@@ -765,7 +819,7 @@ def attorneys():
         f'deadline are enough to start.</p></div><div>{referral_form()}</div></div>', "pale", "refer") + section(lunch)
     return page("/attorneys-lenders/", "For Attorneys, CPAs & Lenders | Commercial Property Referrals, Stuart FL | Daniel Commercial",
                 "Estate and trust attorneys, CPAs, fiduciaries and lenders: send KC Daniel the property and the deadline. "
-                "Your client gets a written price range and one recommendation.", body, partner=False)
+                "Your client gets a written price range and the options laid out side by side.", body, partner=False)
 
 
 def distressed():
@@ -773,7 +827,7 @@ def distressed():
         "Lenders and receivers",
         "Lender-owned and receivership property",
         "You have a loan that isn’t performing and a date you need it resolved by. A sale, a workout and an auction "
-        "each take a different amount of time. KC lays them side by side and puts his recommendation in writing.",
+        "each take a different amount of time. KC lays them side by side in writing and plans around your date.",
         btn("Send the asset", "#refer", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
         photo=(picture("loading-docks", "Loading docks on an industrial building", eager=True), ""),
     )
@@ -789,7 +843,7 @@ def distressed():
         "pale", "refer")
     return page("/distressed/", "REO, Receivership & Lender-Owned Commercial Property, Treasure Coast | Daniel Commercial",
                 "For lenders, special servicers and receivers: REO, receivership sales and non-performing loan "
-                "collateral on the Treasure Coast. A written recommendation from KC Daniel.", body)
+                "collateral on the Treasure Coast. Options laid out in writing by KC Daniel.", body)
 
 
 def listings():
@@ -1169,7 +1223,7 @@ def sale_lp():
          "buying works</a>."),
     ]))
     owners = split("Thinking of selling instead?", "", '<p class="measure">KC gives you a written price range first, '
-                   'then one recommendation: list it, sell it privately, or sell it at auction on a date you pick. '
+                   'then lays out your options: list it, sell it privately, or sell it at auction with a target date set with you. '
                    '<a href="/sell/#price">Get a price range</a>.</p>')
     faqs = [
         ("Does KC only show Chapman’s listings?", "No. He can show you any listed property, and he hears about "

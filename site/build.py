@@ -57,7 +57,7 @@ TRACKING = bool(GA4_ID or META_PIXEL_ID or GTM_ID)
 e = html.escape
 
 NAV = [
-    ("/sell/", "Sell"), ("/buy/", "Buy & Invest"), ("/lease/", "Lease"), ("/listings/", "Listings"), ("/auctions/", "Auctions"),
+    ("/sell/", "Sell"), ("/buy/", "Buy & Invest"), ("/lease/", "Lease"), ("/listings/", "Listings"), ("/investment-sales/", "Investors"), ("/auctions/", "Auctions"),
     ("/about/", "About KC"), ("/attorneys-lenders/", "For Attorneys & Lenders"), ("/contact/", "Contact"),
 ]
 
@@ -463,6 +463,14 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
         <li><a href="/commercial-property-for-sale-stuart-fl/">Commercial for sale</a></li>
         <li><a href="/auctions/">Auctions</a></li><li><a href="/distressed/">Lenders and receivers</a></li>
         <li><a href="/benefit-auctions/">Benefit auctions</a></li></ul></nav>
+      <nav aria-label="Who we help"><h2>Who KC helps</h2><ul>
+        <li><a href="/tenant-representation/">Tenants</a></li><li><a href="/landlord-leasing/">Landlords</a></li>
+        <li><a href="/investment-sales/">Investors</a></li><li><a href="/owner-users/">Owner-users</a></li></ul></nav>
+      <nav aria-label="Areas and tools"><h2>Areas &amp; tools</h2><ul>
+        <li><a href="/commercial-real-estate-stuart-fl/">Stuart</a></li><li><a href="/commercial-real-estate-palm-city-fl/">Palm City</a></li>
+        <li><a href="/commercial-real-estate-jensen-beach-fl/">Jensen Beach</a></li><li><a href="/commercial-real-estate-port-st-lucie-fl/">Port St. Lucie</a></li>
+        <li><a href="/market-report/">Market report</a></li><li><a href="/tools/cap-rate-calculator/">Cap rate calculator</a></li>
+        <li><a href="/tools/lease-cost-calculator/">Lease cost calculator</a></li><li><a href="/off-market/">Off-market list</a></li></ul></nav>
       <nav aria-label="About"><h2>Daniel Commercial</h2><ul>
         <li><a href="/about/">About KC</a></li><li><a href="/attorneys-lenders/">For Attorneys &amp; Lenders</a></li>
         <li><a href="/contact/">Contact</a></li></ul></nav>
@@ -524,6 +532,10 @@ KC_STORY = ""
 TOWNS = ["Stuart", "Palm City", "Port Salerno", "Jensen Beach", "Hutchinson Island"]
 
 
+TOWN_PAGES = {"Stuart": "/commercial-real-estate-stuart-fl/", "Palm City": "/commercial-real-estate-palm-city-fl/",
+              "Jensen Beach": "/commercial-real-estate-jensen-beach-fl/"}
+
+
 def stories_block():
     """Client stories section, or nothing until STORIES has a real, approved entry."""
     if not STORIES:
@@ -534,9 +546,10 @@ def stories_block():
 
 
 def towns_block():
-    t = "".join(f"<li>{e(x)}</li>" for x in TOWNS)
+    t = "".join(f'<li><a href="{TOWN_PAGES[x]}">{e(x)}</a></li>' if x in TOWN_PAGES else f"<li>{e(x)}</li>" for x in TOWNS)
     return (f'<h2>Where KC works</h2><ul class="towns">{t}</ul>'
-            '<p class="counties">Martin and St. Lucie counties first. Palm Beach, Broward and Miami-Dade when the '
+            '<p class="counties">Martin and St. Lucie counties first, including <a href="/commercial-real-estate-port-st-lucie-fl/">'
+            'Port St. Lucie</a>. Palm Beach, Broward and Miami-Dade when the '
             'property calls for it. KC has built relationships with owners, lenders, attorneys, '
             'builders and other brokers up and down the Treasure Coast. The office is on SW Albany Ave in downtown '
             'Stuart.</p>')
@@ -692,6 +705,9 @@ def buy():
     ]))
     body += section(what) + section(x1031, "pale") + section(types)
     body += section(find_space_block("Property for sale and lease now", "Current Chapman listings in Stuart and the Treasure Coast."))
+    body += section('<h2>More for buyers</h2><ul class="related"><li><a href="/investment-sales/">Investment property</a></li>'
+                    '<li><a href="/owner-users/">Buying for your own business</a></li><li><a href="/off-market/">Off-market list</a></li>'
+                    '<li><a href="/tools/cap-rate-calculator/">Cap rate calculator</a></li></ul>')
     body += section(f'<div class="split"><div><h2>Send your criteria</h2><p class="intro">KC reads every one '
                     f'and calls you about what fits. Or call {tel(where="criteria")}.</p></div><div>{form}</div></div>',
                     "pale", "criteria")
@@ -724,7 +740,9 @@ def lease():
     ]))
     body += section(sides)
     body += section('<h2>Space for lease now</h2><ul class="related"><li><a href="/office-space-for-lease-stuart-fl/">Office space for lease in Stuart</a></li>'
-                    '<li><a href="/warehouse-flex-space-for-lease-stuart-fl/">Warehouse and flex space for lease</a></li></ul>', "pale")
+                    '<li><a href="/warehouse-flex-space-for-lease-stuart-fl/">Warehouse and flex space for lease</a></li>'
+                    '<li><a href="/tenant-representation/">Tenant representation</a></li><li><a href="/landlord-leasing/">Landlord leasing</a></li>'
+                    '<li><a href="/tools/lease-cost-calculator/">Lease cost calculator</a></li></ul>', "pale")
     body += section(f'<div class="split"><div><h2>Ask about leasing</h2><p class="intro">Tell KC the space or what '
                     f'you need. Or call {tel(where="lease")}.</p></div><div>{form}</div></div>', "pale", "lease-form")
     return page("/lease/", "Tenant & Landlord Representation, Stuart FL | Daniel Commercial",
@@ -1294,6 +1312,675 @@ def sale_lp():
          ("/office-space-for-lease-stuart-fl/", "Office space for lease"), ("/warehouse-flex-space-for-lease-stuart-fl/", "Warehouse and flex space for lease")])
 
 
+# ---------------------------------------------------------------- service pages, market report, tools, areas
+# Added Dec 5, 2026. Same rules as the rest of the site: only verified facts, no invented numbers. Every outside
+# fact carries its source link. Market numbers come only from MARKET_REPORT below, which Alex/KC fill in.
+SOURCES = {
+    "rent_tax": ("https://www.hklaw.com/en/insights/publications/2025/07/florida-hb-7031-becomes-effective-oct-1-2025",
+                 "Holland & Knight on Florida HB 7031"),
+    "sba504": ("https://www.sba.gov/funding-programs/loans/504-loans", "SBA: 504 loans"),
+    "mc_cra": ("https://www.martin.fl.us/about-cra", "Martin County CRA"),
+}
+
+
+def src(key):
+    u, t = SOURCES[key]
+    return f'<a href="{u}" rel="noopener">{e(t)}</a>'
+
+
+PROVIDER = {"@type": "RealEstateAgent", "name": "Daniel Commercial", "url": SITE_URL + "/"}
+
+
+def _service_ld(path, name, desc, audience):
+    return {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc,
+            "serviceType": name, "url": SITE_URL + path, "provider": PROVIDER,
+            "audience": {"@type": "BusinessAudience", "audienceType": audience},
+            "areaServed": [{"@type": "AdministrativeArea", "name": "Martin County, FL"},
+                           {"@type": "AdministrativeArea", "name": "St. Lucie County, FL"}]}
+
+
+def _related(links, title="Related"):
+    li = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in links)
+    return f'<h2>{e(title)}</h2><ul class="related">{li}</ul>'
+
+
+def _ask(p, form_name, title, roles, ph, extra=""):
+    return lead_form(p, form_name, title,
+                     contact_fields(p)
+                     + _f(f"{p}-role", "role", "I am", "select", options=roles)
+                     + extra
+                     + _f(f"{p}-need", "message", "What you need", "textarea", wide=True, opt=True, ph=ph)
+                     + f'<input type="hidden" name="deal_type" value="{e(form_name)}">',
+                     "Send it to KC")
+
+
+def _ask_section(where, title, intro, form):
+    return section(f'<div class="split"><div><h2>{title}</h2><p class="intro">{intro} Or call '
+                   f'{tel(where=where)}.</p></div><div>{form}</div></div>', "pale", "ask")
+
+
+SERVICES = [("/tenant-representation/", "Tenants"), ("/landlord-leasing/", "Landlords"),
+            ("/investment-sales/", "Investors"), ("/owner-users/", "Owner-users")]
+AREAS = [("/commercial-real-estate-stuart-fl/", "Stuart"), ("/commercial-real-estate-palm-city-fl/", "Palm City"),
+         ("/commercial-real-estate-jensen-beach-fl/", "Jensen Beach"),
+         ("/commercial-real-estate-port-st-lucie-fl/", "Port St. Lucie")]
+TOOLS = [("/market-report/", "Treasure Coast market report"), ("/tools/cap-rate-calculator/", "Cap rate calculator"),
+         ("/tools/lease-cost-calculator/", "Lease cost calculator"), ("/off-market/", "Off-market deal list")]
+
+
+def tenant_rep():
+    faqs = [
+        ("Who pays KC when I’m the tenant?", "In most leases the landlord pays the leasing commission. KC tells you "
+         "how he’s paid, in writing, before you tour anything."),
+        ("How early should I start?", "Work back from the notice date in your current lease, not the end date. A "
+         "search, a negotiation and a build-out each take time, and the notice date is when you lose leverage on a renewal."),
+        ("Is the advertised rent what I’ll pay?", "Often not. A NNN rate leaves out your share of taxes, insurance "
+         "and common-area costs. Two spaces at the same base rent can cost very different amounts. The "
+         '<a href="/tools/lease-cost-calculator/">lease cost calculator</a> adds it up.'),
+        ("Is there still sales tax on commercial rent in Florida?", "No. Florida’s sales tax on commercial rent "
+         f"ended on October 1, 2025 (HB 7031). Source: {src('rent_tax')}. Check that your landlord stopped billing it."),
+        ("Does my attorney still review the lease?", "Yes. KC negotiates the business terms; your attorney reviews "
+         "the lease. Nothing KC provides is legal advice."),
+    ]
+    body = hero("Tenants · Office, industrial, retail", "Tenant representation in Stuart and the Treasure Coast",
+                "Looking for office, industrial or retail space? KC will help you understand your options, work out "
+                "what each space will really cost, and stay with you through the lease. How he’s paid is in writing "
+                "before you sign.",
+                btn("Tell KC what you need", "#ask", "light") + btn("Lease cost calculator", "/tools/lease-cost-calculator/", "line"),
+                photo=(picture("office-glass", "Glass-fronted commercial office building", eager=True), ""))
+    body += section(split("How a search runs", "From the first call to the keys.", steps([
+        ("What you need", "Use, size, area, budget, move-in date, and the notice date in your current lease."),
+        ("The search", "Listed space from every brokerage, plus space a landlord hasn’t listed yet. KC tours it with you."),
+        ("The comparison", "Each space priced on the full cost: base rent, NNN or CAM charges, yearly increases, "
+         "free rent and build-out, side by side."),
+        ("The negotiation", "Letters of intent to more than one landlord where it helps, so they compete for you."),
+        ("The lease", "Your attorney reviews it. KC keeps track of the dates that matter later: options, notices, increases."),
+    ])))
+    body += section(split("What gets negotiated", "Rent is one line of a lease. These are the others.", defs([
+        ("Yearly increases", "A fixed percentage or a set schedule, agreed up front."),
+        ("Free rent", "Months at the start with no base rent, often traded for a longer term."),
+        ("Build-out", "Who pays to fit the space to your use, and how much the landlord contributes."),
+        ("Renewal options", "Your right to stay, and how the rent is set when you do."),
+        ("Signage", "Building and road signage, which matters most for retail and medical."),
+        ("Assignment", "Whether you can sublease or hand the lease to a buyer if you sell the business."),
+        ("Exclusive use", "For retail: a promise the landlord won’t lease the next unit to your competitor."),
+    ])), "pale")
+    body += section(split("Already in a space?", "",
+                          '<p class="measure">A renewal is a negotiation too. Your landlord knows what it costs you to '
+                          'move. KC prices what else is available so you know what staying should cost, and starts '
+                          'before your notice date.</p>'))
+    body += section(split("Questions tenants ask", "", faq(faqs)), "pale")
+    body += _ask_section("tenant-rep", "Tell KC what you need", "Use, size, area and move-in date are enough to start.",
+                         _ask("tr", "Tenant representation", "Tell KC what you need",
+                              ["A tenant looking for space", "A tenant up for renewal", "Other"],
+                              "e.g. 2,500 SF office on Federal Hwy by June, current lease notice date March 1"))
+    body += section(_related([("/office-space-for-lease-stuart-fl/", "Office space for lease"),
+                              ("/warehouse-flex-space-for-lease-stuart-fl/", "Warehouse and flex space for lease"),
+                              ("/tools/lease-cost-calculator/", "Lease cost calculator"), ("/owner-users/", "Thinking of buying instead?")]))
+    desc = ("Tenant representation for office, industrial, flex, retail and medical space in Stuart, Martin County and "
+            "St. Lucie County. KC Daniel finds the space and negotiates the lease. The landlord usually pays.")
+    return page("/tenant-representation/", "Tenant Representation, Stuart & Treasure Coast FL | Daniel Commercial", desc,
+                body, jsonld=[_service_ld("/tenant-representation/", "Commercial tenant representation", desc,
+                                          "Businesses leasing commercial space"), _faq_ld(faqs)])
+
+
+def landlord_leasing():
+    faqs = [
+        ("How is KC paid?", "A leasing commission set out in writing in the listing agreement before any marketing "
+         "starts. You see the terms before you sign."),
+        ("Will my space be on LoopNet and Crexi?", "Yes. KC lists through Chapman Commercial Real Estate, and "
+         "Chapman’s listings run on LoopNet and Crexi as well as Chapman’s own site."),
+        ("Should I offer free rent or a build-out allowance?", "Sometimes. Both cut what you net, so KC prices them as "
+         "effective rent and compares them with holding out for a higher rate."),
+        ("Can I lease it now and sell later?", "Yes. A building with a signed lease often sells better than an empty "
+         "one. KC can price both paths so you can compare. <a href=\"/sell/\">How selling works</a>."),
+    ]
+    body = hero("Landlords · Office, industrial, retail", "Leasing your commercial space in Stuart and the Treasure Coast",
+                "Have space to lease? KC will look at what’s leasing nearby, lay out your pricing and terms options, "
+                "put the space in front of tenants and their brokers, and keep you informed through the lease.",
+                btn("Talk to KC about your space", "#ask", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
+                photo=(picture("loading-docks", "Warehouse loading docks with roll-up doors", eager=True), ""))
+    body += section(split("How a space gets leased", "", steps([
+        ("Price it", "Asking rent set against comparable leases, not just comparable asking rents."),
+        ("Get it ready", "What to fix before showing it, and what to leave for the tenant’s build-out."),
+        ("Market it", "Chapman’s site, LoopNet and Crexi, a sign on the property, and calls to tenant brokers "
+         "and local businesses that need space."),
+        ("Check the tenant", "Financials, the business, the use, and whether zoning allows it. Personal guarantees "
+         "where the credit calls for one."),
+        ("Negotiate the lease", "Rent, term, increases, expense recovery, build-out and renewal options. Your "
+         "attorney reviews the document."),
+    ])))
+    body += section(split("What KC watches for you", "", defs([
+        ("Effective rent", "What you net after free rent, build-out and commissions, which is the number to compare offers on."),
+        ("Credit", "A higher rent from a weak tenant can be worth less than a lower rent from a strong one."),
+        ("Use and zoning", "A use that zoning won’t allow, or that bothers your other tenants, costs you later."),
+        ("Expense recovery", "How taxes, insurance and common-area costs pass through, and how they’re reconciled each year."),
+    ])), "pale")
+    body += section(split("Questions landlords ask", "", faq(faqs)))
+    body += _ask_section("landlord", "Talk to KC about your space", "The address, the size and when it’s free are enough to start.",
+                         _ask("ll", "Landlord leasing", "Tell KC about the space",
+                              ["A landlord or owner", "A property manager", "Other"],
+                              "e.g. 3,000 SF flex unit on SW Enterprise Way, vacant January 1"))
+    body += section(_related([("/lease/", "Leasing overview"), ("/sell/", "Selling instead"),
+                              ("/market-report/", "Treasure Coast market report"), ("/listings/", "Current Chapman listings")]))
+    desc = ("Landlord leasing for office, industrial, flex and retail space in Stuart, Martin County and St. Lucie "
+            "County. Pricing, marketing, tenant screening and lease negotiation from KC Daniel.")
+    return page("/landlord-leasing/", "Landlord Leasing & Representation, Stuart FL | Daniel Commercial", desc, body,
+                jsonld=[_service_ld("/landlord-leasing/", "Commercial landlord leasing", desc,
+                                    "Owners of commercial property"), _faq_ld(faqs)])
+
+
+def investment_sales():
+    faqs = [
+        ("What is a cap rate?", "Net operating income divided by price. A building that nets $100,000 a year and "
+         "sells for $1,600,000 trades at a 6.25% cap rate. It ignores financing, lease term and condition, so it’s "
+         'a starting point. Try the <a href="/tools/cap-rate-calculator/">cap rate calculator</a>.'),
+        ("How does KC price an income property?", "From the leases and the expenses, not the asking price of the "
+         "building next door. You get the price range in writing, with the numbers behind it."),
+        ("Can the sale stay confidential?", "Yes. Tenants and staff often shouldn’t hear about a sale early. KC "
+         "markets it privately, under NDA where appropriate."),
+        ("Can you help with a 1031 exchange?", "Yes. You have 45 days after your sale to identify replacement property "
+         "and 180 days to close. KC builds the search around those dates. Your qualified intermediary and CPA run the "
+         "exchange itself; this isn’t tax advice."),
+    ]
+    body = hero("Investors · Income property", "Investment property sales on the Treasure Coast",
+                "For investors buying or selling income property in Martin and St. Lucie counties: retail centers, "
+                "flex and industrial, office and single-tenant buildings. KC underwrites the rent roll before anyone "
+                "talks about price.",
+                btn("Talk to KC", "#ask", "light") + btn("Join the off-market list", "/off-market/", "line"),
+                photo=(picture("marina-aerial", "Aerial view of a marina with boat slips and waterfront buildings", eager=True), ""))
+    body += section('<h2>Four ways KC works with investors</h2><div class="quad">'
+                    '<div><h3>Selling</h3><p>Priced from the leases and expenses, marketed to buyers who own this kind '
+                    'of property, openly or privately.</p></div>'
+                    '<div><h3>Buying</h3><p>Listed property from every brokerage, plus owners who will sell but won’t '
+                    'list. The numbers checked before you offer.</p></div>'
+                    '<div><h3>1031 exchanges</h3><p>Replacement property found inside your 45-day and 180-day windows, '
+                    'and a warning early when one won’t make it.</p></div>'
+                    '<div><h3>Off-market</h3><p>Owners who want a quiet sale. <a href="/off-market/">Tell KC what you '
+                    'buy</a> and he calls when one fits.</p></div></div>')
+    body += section(split("What gets underwritten", "The same list whether you’re buying or selling.", defs([
+        ("The rent roll", "Who pays what, and whether it matches the leases."),
+        ("The leases", "Term left, renewal options, increases, and who pays taxes, insurance and repairs."),
+        ("Expenses", "Taxes, insurance, maintenance, management and utilities the owner pays. In Florida, insurance "
+         "and roof age move this line more than most."),
+        ("Net operating income", "Income after vacancy and expenses, before debt."),
+        ("Cap rate", "Net operating income divided by price, checked against recent sales of similar property."),
+    ])), "pale")
+    links = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in TOOLS)
+    body += section(split("Investor tools", "Free. The calculators run in your browser.", f'<ul class="related">{links}</ul>'))
+    body += section(split("Questions investors ask", "", faq(faqs)), "pale")
+    body += _ask_section("investor", "Talk to KC", "Tell KC what you own or what you’re looking for.",
+                         _ask("iv", "Investment sales", "Tell KC about the deal",
+                              ["Selling an investment property", "Buying for income", "A 1031 buyer", "Other"],
+                              "e.g. selling a 4-tenant flex building in Stuart, or buying NNN retail up to $3M"))
+    desc = ("Investment property sales in Martin and St. Lucie counties: retail, flex, industrial, office and "
+            "single-tenant property. Underwriting, 1031 replacement property and off-market deals with KC Daniel.")
+    return page("/investment-sales/", "Investment Property Sales, Treasure Coast FL | Daniel Commercial", desc, body,
+                jsonld=[_service_ld("/investment-sales/", "Commercial investment property sales", desc,
+                                    "Real estate investors"), _faq_ld(faqs)])
+
+
+def owner_users():
+    faqs = [
+        ("Should my business buy or lease?", "It depends on how long you’ll stay, how much cash you want tied up, and "
+         "how much the building has to change. KC prices both for the same need so you can compare. Your CPA should "
+         "weigh in on the tax side."),
+        ("What is an SBA 504 loan?", "Long-term, fixed-rate financing for owner-occupied commercial real estate and "
+         "major equipment, made through a Certified Development Company. It can’t be used for rental property. "
+         f"Source: {src('sba504')}. Your lender sets the down payment and terms."),
+        ("Can I buy a building bigger than I need and lease the rest?", "Often, yes. Check the occupancy rules of the "
+         "loan you plan to use before you choose the building."),
+        ("What should I check before I buy?", "Zoning for your use, power, loading, parking, flood zone and "
+         "insurance cost. KC checks them before you make an offer."),
+    ]
+    body = hero("Owner-users · Buy or lease your own building", "Buying or leasing the building your business runs from",
+                "A contractor who needs a yard. A medical practice that wants its own office. A shop that needs "
+                "three-phase power. KC helps you decide whether to buy or lease, then finds the building and negotiates it.",
+                btn("Tell KC what you need", "#ask", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
+                photo=(picture("loading-docks", "Warehouse loading docks with roll-up doors", eager=True), ""))
+    body += section(split("Buy or lease", "KC prices both for the same need.", defs([
+        ("Buying", "You build equity, control the building, and can lock in a fixed payment with fixed-rate financing. "
+         "It ties up cash, and repairs are yours."),
+        ("Leasing", "Cash stays in the business, and moving or growing is easier. Rent goes up over time, and the "
+         "landlord decides what happens to the building."),
+        ("Both", "Some owners buy more building than they need and lease the rest to a tenant."),
+    ])))
+    body += section(split("Financing an owner-occupied building", "", defs([
+        ("SBA 504", f"Long-term, fixed-rate financing for owner-occupied real estate through a Certified Development "
+         f"Company; not for rental property. {src('sba504')}."),
+        ("Bank loans", "Conventional commercial mortgages from local and regional banks."),
+        ("Your lender", "Sets the down payment, rate and term. KC can introduce lenders he has worked with."),
+    ])), "pale")
+    body += section(split("What KC checks first", "Before you fall for a building.", defs([
+        ("Zoning", "Whether your use is allowed there, and who decides: the city or the county."),
+        ("Power", "Amps and phase. Equipment that needs three-phase power rules out a lot of buildings."),
+        ("Loading and parking", "Doors, truck access, and enough spaces for staff and customers."),
+        ("Flood zone", "The zone, the elevation, and what that does to insurance."),
+        ("Signage", "What the code allows on the building and the road."),
+    ])))
+    body += section(split("Questions owner-users ask", "", faq(faqs)), "pale")
+    body += _ask_section("owner-user", "Tell KC what you need", "The business, the size and the area are enough to start.",
+                         _ask("ou", "Owner-user inquiry", "Tell KC what you need",
+                              ["A business looking to buy", "A business looking to lease", "Not sure yet"],
+                              "e.g. HVAC contractor, 5,000 SF with a fenced yard, Stuart or Palm City"))
+    body += section(_related([("/commercial-property-for-sale-stuart-fl/", "Commercial property for sale"),
+                              ("/warehouse-flex-space-for-lease-stuart-fl/", "Warehouse and flex space for lease"),
+                              ("/tools/lease-cost-calculator/", "Lease cost calculator"), ("/tenant-representation/", "Tenant representation")]))
+    desc = ("Help for businesses buying or leasing their own building in Stuart, Martin County and St. Lucie County: "
+            "buy-or-lease comparison, SBA 504 basics, zoning and power checks. KC Daniel, Daniel Commercial.")
+    return page("/owner-users/", "Buy or Lease Your Business’s Building, Stuart FL | Daniel Commercial", desc, body,
+                jsonld=[_service_ld("/owner-users/", "Owner-user commercial real estate", desc,
+                                    "Businesses buying or leasing their own building"), _faq_ld(faqs)])
+
+
+# ---------------------------------------------------------------- market report
+# Fill in when an edition is ready. Every number needs a source; leave the list empty until then and the page says
+# the first edition is in preparation. Example:
+#   dict(quarter="Q1 2027", published="April 15, 2027", headline="...", points=[("Industrial", "...", "source url")])
+MARKET_REPORT = [
+    dict(quarter="December 2026", published="December 2026",
+         headline="St. Lucie County sales rose 30% in the first half of 2026 while Martin County sales fell by half, "
+                  "and Treasure Coast industrial leasing more than doubled.",
+         points=[
+             ("St. Lucie County sales", "$117.7M across 54 deals in January–June 2026, up 30% from $90.3M. "
+              "Multifamily led at $71M, up from $19M.", "https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/07/South-Florida-Commercial-Report_-MIAMI-Realtors_2026Q2.pdf"),
+             ("Martin County sales", "$31.8M across 37 deals in January–June 2026, down 50% from $64.2M. "
+              "Median office price per SF rose 8% to $229.", "https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/07/South-Florida-Commercial-Report_-MIAMI-Realtors_2026Q2.pdf"),
+             ("Industrial vacancy", "15.0% in Q3 2026, down from 15.7% at the end of 2025. Availability 18.5%.", "https://www.cbre.com/insights/figures/treasure-coast-industrial-figures-q3-2026"),
+             ("Industrial leasing", "516,212 SF leased through Q3 2026, against 208,579 SF a year earlier.", "https://www.cbre.com/insights/figures/treasure-coast-industrial-figures-q3-2026"),
+             ("Asking rents on Chapman listings", "Martin County office $20.00–$34.00/SF/yr; Treasure Coast "
+              "industrial and flex $16.00–$25.00/SF/yr (asking, checked Dec 5, 2026).", "/listings/"),
+         ]),
+]
+ROLES_REPORT = ["An owner", "An investor", "A tenant", "A broker", "An attorney or lender", "Other"]
+
+
+def market_report():
+    form = lead_form("mr", "Market report signup", "Get the quarterly report",
+                     contact_fields("mr", email_required=True)
+                     + _f("mr-role", "role", "I am", "select", options=ROLES_REPORT)
+                     + _f("mr-county", "county", "Most interested in", "select",
+                          options=["Martin County", "St. Lucie County", "Both"]),
+                     "Email me the report",
+                     "The report comes by email from Daniel Commercial. Unsubscribe any time.")
+    if MARKET_REPORT:
+        r = MARKET_REPORT[0]
+        latest = (f'<h2>{e(r["quarter"])} highlights</h2><p class="intro">Published {e(r["published"])}. '
+                  f'{e(r["headline"])}</p>' + defs([(e(k), f'{e(v)} <a href="{u}" rel="noopener">Source</a>')
+                                                    for k, v, u in r["points"]]))
+    else:
+        latest = ('<div class="empty"><h2>The first edition is in preparation</h2><p>Sign up and it comes to your '
+                  'inbox when it’s out. Every number in it will name its source.</p></div>')
+    faqs = [
+        ("Is it free?", "Yes."),
+        ("How often does it come out?", "Once a quarter, by email."),
+        ("Where do the numbers come from?", "Published market reports from MIAMI Realtors and CBRE, current "
+         "Chapman Commercial Real Estate listings, and public records. Each number names and links its source, "
+         "and asking rents are labeled as asking, not signed."),
+        ("Will you share my email?", "No. See the <a href=\"/privacy/\">privacy policy</a>."),
+    ]
+    body = hero("Market report · Quarterly", "Treasure Coast commercial real estate market report",
+                "A short quarterly read on commercial property in Martin and St. Lucie counties: what’s leasing, what’s "
+                "selling, and at what rents and prices. By email, free.",
+                btn("Get the report", "#get", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"))
+    body += section(latest)
+    body += section(split("What’s in each edition", "Short, and every number sourced.", defs([
+        ("Office", "Asking rents and space on the market along Federal Highway, Kanner Highway and in Port St. Lucie."),
+        ("Industrial and flex", "Space available near I-95, and what’s leasing."),
+        ("Retail", "Strip centers and storefronts: what’s open, what’s leasing, what’s being built."),
+        ("Sales", "Recorded commercial sales from public records, by property type."),
+        ("Land", "Commercial and development sites on the market in Martin and St. Lucie counties."),
+        ("What to watch", "Zoning changes, road projects and large developments that will move values."),
+    ])), "pale")
+    body += section(split("Get the report", "Name and email are enough.", form), id_="get")
+    body += section(split("Questions about the report", "", faq(faqs)), "pale")
+    body += section(_related([("/investment-sales/", "Investment sales"), ("/tools/cap-rate-calculator/", "Cap rate calculator"),
+                              ("/off-market/", "Off-market deal list"), ("/listings/", "Current Chapman listings")]))
+    desc = ("A free quarterly commercial real estate market report for Martin and St. Lucie counties: office, "
+            "industrial, retail, sales and land, with every number sourced. From KC Daniel, Daniel Commercial.")
+    return page("/market-report/", "Treasure Coast Commercial Market Report | Daniel Commercial", desc, body,
+                jsonld=[_faq_ld(faqs)])
+
+
+# ---------------------------------------------------------------- investor tools (client-side, /assets/tools.js)
+def _num(cid, label, unit="", value="", hint="", step="any", minv="0"):
+    h = f'<p class="hint" id="{cid}-h">{hint}</p>' if hint else ""
+    d = f' aria-describedby="{cid}-h"' if hint else ""
+    u = f'<span class="unit" aria-hidden="true">{e(unit)}</span>' if unit else ""
+    return (f'<div class="field"><label for="{cid}">{e(label)}</label><div class="num-in">{u}'
+            f'<input id="{cid}" name="{cid}" type="number" inputmode="decimal" step="{step}" min="{minv}" '
+            f'value="{value}"{d}></div>{h}</div>')
+
+
+def _tool_ld(path, name, desc):
+    return {"@context": "https://schema.org", "@type": "WebApplication", "name": name, "description": desc,
+            "url": SITE_URL + path, "applicationCategory": "FinanceApplication", "operatingSystem": "Any",
+            "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "provider": PROVIDER}
+
+
+TOOL_NOTE = ("Estimates only, for comparing options. Not an appraisal, a broker price opinion, or financial, legal or "
+             "tax advice. Nothing you type leaves your browser.")
+
+
+def cap_rate_tool():
+    calc = f"""<form class="calc" data-calc="cap" aria-labelledby="calc-h" novalidate>
+  <h2 id="calc-h" class="visually-hidden">Cap rate calculator</h2>
+  <div class="calc-in">
+  <fieldset><legend>Income and expenses</legend><div class="fields">
+    {_num("cr-rent", "Gross annual rent", "$", "120000", "All rent the leases call for in a year.")}
+    {_num("cr-other", "Other annual income", "$", "0", "Parking, storage, signage. Optional.")}
+    {_num("cr-vac", "Vacancy and credit loss", "%", "5", "Rent you expect to lose to empty space or late payers.", "0.1")}
+    {_num("cr-exp", "Annual operating expenses", "$", "30000", "Taxes, insurance, repairs, management and utilities the owner pays. Not the mortgage.")}
+  </div></fieldset>
+  <fieldset><legend>Price</legend><div class="fields">
+    {_num("cr-price", "Price", "$", "1400000", "Asking or offer price.")}
+    {_num("cr-target", "Target cap rate", "%", "7", "To see what price a cap rate implies.", "0.05")}
+  </div></fieldset>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <dl>
+      <div><dt>Effective gross income</dt><dd data-out="egi">–</dd></div>
+      <div><dt>Net operating income</dt><dd data-out="noi">–</dd></div>
+      <div class="big"><dt>Cap rate at this price</dt><dd data-out="cap">–</dd></div>
+      <div><dt>Price at the target cap rate</dt><dd data-out="val">–</dd></div>
+    </dl>
+    <p class="form-status bad" data-out="msg"></p>
+  </div>
+  <noscript><p class="disclaimer">The calculator needs JavaScript. The formula is below.</p></noscript>
+</form>"""
+    how = split("How it’s worked out", "", defs([
+        ("Effective gross income", "Gross rent plus other income, minus the vacancy and credit loss."),
+        ("Net operating income", "Effective gross income minus operating expenses. Debt payments, depreciation and "
+         "major capital work are left out."),
+        ("Cap rate", "Net operating income divided by price."),
+        ("Price at a cap rate", "Net operating income divided by the cap rate."),
+    ]))
+    limits = split("What a cap rate leaves out", "", '<p class="measure">Financing, how long the leases have left, '
+                   'whether the tenants pay their share of expenses, and the condition of the roof and systems. Two '
+                   'buildings at the same cap rate can be very different investments. KC can underwrite a specific '
+                   'property with you.</p>' + btn("Talk to KC about a property", "/investment-sales/#ask", "line"))
+    body = hero("Investor tools · Calculator", "Cap rate calculator",
+                "Work out a property’s cap rate from its income, expenses and price, or the price a cap rate implies. "
+                "It runs in your browser.")
+    body += section(calc + f'<p class="disclaimer">{TOOL_NOTE}</p>')
+    body += section(how, "pale") + section(limits)
+    body += section(_related([(h, t) for h, t in TOOLS if h != "/tools/cap-rate-calculator/"] + [("/investment-sales/", "Investment sales")],
+                             "More for investors"), "pale")
+    body += '<script src="/assets/tools.js" defer></script>'
+    desc = ("Free cap rate calculator for commercial property: net operating income, cap rate at a price, and the price "
+            "a target cap rate implies. From Daniel Commercial, Stuart, FL.")
+    return page("/tools/cap-rate-calculator/", "Cap Rate Calculator for Commercial Property | Daniel Commercial", desc,
+                body, jsonld=[_tool_ld("/tools/cap-rate-calculator/", "Cap rate calculator", desc)])
+
+
+def lease_cost_tool():
+    calc = f"""<form class="calc" data-calc="lease" aria-labelledby="calc-h" novalidate>
+  <h2 id="calc-h" class="visually-hidden">Lease cost calculator</h2>
+  <div class="calc-in">
+  <fieldset><legend>The space</legend><div class="fields">
+    {_num("lc-sf", "Size", "SF", "2500", "Rentable square feet.")}
+    {_num("lc-base", "Base rent", "$/SF/yr", "24", "The advertised rate.", "0.01")}
+    {_num("lc-nnn", "NNN or CAM charges", "$/SF/yr", "8", "Your share of taxes, insurance and common-area costs. Enter 0 for a gross lease.", "0.01")}
+  </div></fieldset>
+  <fieldset><legend>The terms</legend><div class="fields">
+    {_num("lc-term", "Term", "years", "5", "", "1", "1")}
+    {_num("lc-esc", "Yearly increase on base rent", "%", "3", "", "0.1")}
+    {_num("lc-free", "Free rent", "months", "0", "Months with no base rent at the start.", "1")}
+  </div></fieldset>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <dl>
+      <div class="big"><dt>Monthly cost, year 1</dt><dd data-out="m1">–</dd></div>
+      <div><dt>Cost per SF per year, year 1</dt><dd data-out="sf1">–</dd></div>
+      <div><dt>Total over the term</dt><dd data-out="total">–</dd></div>
+      <div><dt>Average per SF per year</dt><dd data-out="avg">–</dd></div>
+    </dl>
+    <p class="form-status bad" data-out="msg"></p>
+  </div>
+  <div class="calc-table" data-out="table"></div>
+  <noscript><p class="disclaimer">The calculator needs JavaScript. The method is below.</p></noscript>
+</form>"""
+    how = split("How it’s worked out", "", defs([
+        ("Base rent", "Size times the rate, increased each year by the percentage you enter."),
+        ("NNN or CAM", "Held flat at today’s estimate. In practice it changes each year with taxes and insurance, so "
+         "ask the landlord for the last two years’ actual charges."),
+        ("Free rent", "Removes base rent for the first months. NNN or CAM is usually still owed, so it stays in."),
+        ("Sales tax", f"None. Florida’s sales tax on commercial rent ended October 1, 2025. Source: {src('rent_tax')}."),
+    ]))
+    body = hero("Investor tools · Calculator", "Commercial lease cost calculator",
+                "Put two spaces on the same footing. Enter the size, the rent, the NNN charges and the terms, and see "
+                "what the lease costs per month, per year and over the term.")
+    body += section(calc + f'<p class="disclaimer">{TOOL_NOTE}</p>')
+    body += section(how, "pale")
+    body += section(split("Comparing real spaces?", "", '<p class="measure">KC can help you compare spaces on '
+                          'their full cost and talk through the options. How he’s paid is in writing before you sign.</p>'
+                          + btn("How tenant representation works", "/tenant-representation/", "line")))
+    body += section(_related([(h, t) for h, t in TOOLS if h != "/tools/lease-cost-calculator/"] +
+                             [("/office-space-for-lease-stuart-fl/", "Office space for lease")], "More tools"), "pale")
+    body += '<script src="/assets/tools.js" defer></script>'
+    desc = ("Free commercial lease cost calculator: monthly and total cost of an office, retail or industrial lease "
+            "with NNN charges, yearly increases and free rent. From Daniel Commercial, Stuart, FL.")
+    return page("/tools/lease-cost-calculator/", "Commercial Lease Cost Calculator (NNN) | Daniel Commercial", desc,
+                body, jsonld=[_tool_ld("/tools/lease-cost-calculator/", "Commercial lease cost calculator", desc)])
+
+
+def off_market():
+    form = lead_form("om", "Off-market list", "Tell KC what you buy",
+                     contact_fields("om", email_required=True)
+                     + _f("om-type", "property_type", "Property type", "select", options=TYPES)
+                     + _f("om-county", "county", "County", "select", options=COUNTIES)
+                     + _f("om-price", "price_range", "Price range", ph="e.g. $1M to $3M")
+                     + _f("om-1031", "exchange_1031", "Is this a 1031 exchange?", "select", options=["No", "Yes", "Not sure"])
+                     + _f("om-need", "message", "Anything else", "textarea", wide=True, opt=True,
+                          ph="e.g. NNN retail with 5+ years left on the lease, or a building I can occupy")
+                     + '<input type="hidden" name="role" value="Buyer or 1031 investor">',
+                     "Add me to the list")
+    faqs = [
+        ("How often will I hear from KC?", "Only when something fits what you sent. There may be weeks with nothing."),
+        ("Will I have to sign an NDA?", "Sometimes. Owners who sell privately often ask for one before they share "
+         "the rent roll or the address."),
+        ("Is there a fee to join?", "No."),
+    ]
+    body = hero("Investors · Off-market", "Off-market commercial property on the Treasure Coast",
+                "Some owners won’t put a building on LoopNet: an estate that wants privacy, a partner buyout, a lender "
+                "that wants it handled quietly. When one fits what you buy, KC calls you.",
+                btn("Tell KC what you buy", "#join", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"))
+    body += section(split("How it works", "", steps([
+        ("Send your criteria", "Type, area, price range, and whether it’s a 1031."),
+        ("KC matches it", "When an owner wants a private sale, KC calls the buyers whose criteria fit."),
+        ("NDA if asked", "Where the owner asks for one, you sign before you see the details."),
+        ("You decide", "You get the numbers and the property, and make an offer or pass."),
+    ])))
+    body += section(split("Tell KC what you buy", "KC reads each one himself.", form), "pale", "join")
+    body += section(split("Questions", "", faq(faqs)))
+    body += section(_related([("/investment-sales/", "Investment sales"), ("/buy/", "Buying and 1031 exchanges"),
+                              ("/market-report/", "Treasure Coast market report"), ("/listings/", "Listed property")]), "pale")
+    desc = ("Join KC Daniel’s off-market list for commercial property in Martin and St. Lucie counties. Private "
+            "sales, estates and quiet sales, matched to what you buy, under NDA where the owner asks.")
+    return page("/off-market/", "Off-Market Commercial Property, Treasure Coast FL | Daniel Commercial", desc, body,
+                jsonld=[_faq_ld(faqs)])
+
+
+# ---------------------------------------------------------------- area pages (one real town each, no town-swap copy)
+def _area_page(path, town, county, band, h1, lead, photo, rows, empty_note, places, rules, faqs, extra="", ph=""):
+    body = hero(band, h1, lead, btn("Talk to KC about " + town, "#ask", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
+                photo=photo)
+    body += section(split(f"Where the commercial property is in {town}", "", defs(places)))
+    where = f"area-{town.lower().replace(' ', '-').replace('.', '')}"
+    if rows:
+        note = ('<p class="lnote">Listings are Chapman Commercial Real Estate’s, shown with each listing agent. Prices, '
+                f'sizes and availability come from the listing and can change; confirm before relying on them. Last '
+                f'checked {UPDATED}.</p>')
+        body += section(f"<h2>Listed in {e(town)} now</h2>" + listing_grid(rows, where) + note, "pale", "available")
+    else:
+        body += section(f'<div class="empty"><h2>No Chapman listings in {e(town)} right now</h2><p>{empty_note}</p></div>',
+                        "pale", "available")
+    body += section(split("Zoning, permits and records", "Who you’ll deal with.", defs(rules)))
+    if extra:
+        body += section(extra, "pale")
+    body += section(split(f"Questions about {town}", "", faq(faqs)), "" if extra else "pale")
+    body += _ask_section(where, f"Buying, selling or leasing in {town}?", "Tell KC the property or what you need.",
+                         _ask(where[5:7] + "a", f"{town} inquiry", "Tell KC what you need",
+                              ["An owner", "A buyer or investor", "A tenant looking for space", "Other"], ph,
+                              f'<input type="hidden" name="area" value="{e(town)}">'))
+    others = [(h, f"Commercial real estate in {t}") for h, t in AREAS if h != path]
+    body += section(_related(others + [("/listings/", "All Chapman listings")], "Nearby"))
+    place = {"@context": "https://schema.org", "@type": "Place", "name": f"{town}, Florida",
+             "containedInPlace": {"@type": "AdministrativeArea", "name": county}}
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": f"Commercial real estate brokerage in {town}, FL",
+           "provider": PROVIDER, "areaServed": place, "url": SITE_URL + path}
+    return body, [svc, _faq_ld(faqs)]
+
+
+def area_stuart():
+    rows = [x for x in LISTINGS if x["city"] == "Stuart"]
+    places = [
+        ("Federal Highway (US-1)", "Stuart’s main office and retail corridor, with financial and medical office "
+         "buildings north and south of downtown."),
+        ("Downtown", "Small office and retail around Osceola Street and Flagler Avenue by the St. Lucie River. KC’s "
+         "office is on SW Albany Avenue."),
+        ("Kanner Highway and Central Parkway", "Office condos, professional plazas and medical space southwest of downtown."),
+        ("Indian Street and Willoughby Boulevard", "Flex and office condos, many owned by the businesses in them."),
+        ("Near I-95", "The industrial parks around SW Enterprise Way and SW Ellipse Way: warehouses with offices "
+         "and roll-up doors."),
+    ]
+    rules = [
+        ("City or county?", "A Stuart mailing address doesn’t always mean the City of Stuart. Much of the 34994, "
+         "34996 and 34997 area is unincorporated Martin County, where the county handles zoning and permits. KC "
+         "checks which one before you rely on a use."),
+        ("Downtown", "Downtown Stuart sits in the City of Stuart’s Community Redevelopment Area. Talk to the city "
+         "early if you plan to change a building’s use."),
+        ("Records", "Ownership, sales and assessed values are public through the Martin County Property Appraiser."),
+    ]
+    faqs = [
+        ("Is Stuart the county seat?", "Yes. Stuart is the county seat of Martin County, so the courthouse and many "
+         "county offices are here, along with the law firms and title companies around them."),
+        ("What kind of commercial property is in Stuart?", "Mostly small and mid-size: office and medical office "
+         "along US-1, retail along US-1 and Kanner, flex and warehouse near I-95, and waterfront and marine "
+         "property along the St. Lucie River."),
+        ("Does KC only work in Stuart?", "No. Martin and St. Lucie counties first, from Hobe Sound to Fort Pierce."),
+    ]
+    body, ld = _area_page(
+        "/commercial-real-estate-stuart-fl/", "Stuart", "Martin County, FL", "Areas · Stuart · Martin County",
+        "Commercial real estate in Stuart, FL",
+        "KC’s office is in downtown Stuart, the county seat of Martin County. Office on Federal Highway, flex "
+        "near I-95, retail on Kanner, and waterfront along the St. Lucie River: this is home turf.",
+        (picture("inlet-aerial", "Aerial view of a coastal inlet with boats and waterfront property", eager=True), ""),
+        rows, "", places, rules, faqs, ph="e.g. 2,000 SF office on US-1, or selling a flex building near I-95")
+    return page("/commercial-real-estate-stuart-fl/", "Commercial Real Estate in Stuart, FL | Daniel Commercial",
+                "Commercial real estate in Stuart, FL: office on Federal Highway, flex and warehouse near I-95, retail "
+                "and waterfront. Current Chapman listings and local help from KC Daniel, based downtown.", body, jsonld=ld)
+
+
+def area_palm_city():
+    places = [
+        ("SW Martin Highway (SR 714)", "The road that ties Palm City to I-95 and Florida’s Turnpike, with "
+         "industrial and flex buildings and contractors’ yards along it."),
+        ("Martin Downs", "Neighborhood shopping centers, professional offices and medical space around SW Martin "
+         "Downs Boulevard."),
+        ("Old Palm City", "The older center of Palm City near the St. Lucie River, with small offices, shops "
+         "and restaurants."),
+    ]
+    rules = [
+        ("Martin County", "Palm City is unincorporated, so Martin County handles zoning and permits, not a city."),
+        ("Old Palm City CRA", f"Old Palm City is one of Martin County’s six Community Redevelopment Areas, set up "
+         f"in 2002. Source: {src('mc_cra')}."),
+        ("Records", "Ownership, sales and assessed values are public through the Martin County Property Appraiser."),
+    ]
+    faqs = [
+        ("Is Palm City part of Stuart?", "No. Palm City is an unincorporated community in Martin County, across the "
+         "St. Lucie River from Stuart. Addresses can be close together and still fall under different rules."),
+        ("What kind of commercial property is in Palm City?", "Neighborhood retail and office in Martin Downs, small "
+         "commercial in Old Palm City, and industrial and flex along Martin Highway near I-95 and the Turnpike."),
+        ("Does KC have Palm City listings?", "Not at the moment. KC works Palm City for owners, buyers and tenants, "
+         "and hears about space before it’s listed."),
+    ]
+    body, ld = _area_page(
+        "/commercial-real-estate-palm-city-fl/", "Palm City", "Martin County, FL", "Areas · Palm City · Martin County",
+        "Commercial real estate in Palm City, FL",
+        "Across the St. Lucie River from KC’s Stuart office. Shopping centers and medical office in Martin Downs, "
+        "small commercial in Old Palm City, and industrial and flex out along Martin Highway.",
+        None, [], "KC can still find property here, including space that isn’t listed. Or see the "
+        '<a href="/commercial-real-estate-stuart-fl/">Stuart listings</a> next door.',
+        places, rules, faqs, ph="e.g. 4,000 SF flex with a yard near Martin Hwy")
+    return page("/commercial-real-estate-palm-city-fl/", "Commercial Real Estate in Palm City, FL | Daniel Commercial",
+                "Commercial real estate in Palm City, FL: Martin Downs retail and office, Old Palm City, and industrial "
+                "and flex along Martin Highway near I-95 and the Turnpike. KC Daniel, Daniel Commercial.", body, jsonld=ld)
+
+
+def area_jensen_beach():
+    places = [
+        ("US-1 between Stuart and Port St. Lucie", "Big-box and strip retail, restaurants and service businesses, "
+         "including Treasure Coast Square mall."),
+        ("Downtown Jensen Beach", "Small shops, restaurants and offices around Jensen Beach Boulevard near the "
+         "Indian River Lagoon."),
+        ("Indian River Drive", "The waterfront road along the lagoon: marinas, restaurants and mostly residential frontage."),
+    ]
+    rules = [
+        ("Martin County", "Jensen Beach is unincorporated, so Martin County handles zoning and permits."),
+        ("Jensen Beach CRA", f"Jensen Beach was one of Martin County’s first two Community Redevelopment Areas, set "
+         f"up in 1999. Source: {src('mc_cra')}."),
+        ("Records", "Ownership, sales and assessed values are public through the Martin County Property Appraiser."),
+    ]
+    faqs = [
+        ("Is Jensen Beach its own city?", "No. It’s an unincorporated community in Martin County, north of Stuart, so "
+         "the county’s zoning and permitting apply."),
+        ("What kind of commercial property is in Jensen Beach?", "Mostly retail and restaurants: big-box and strip "
+         "centers on US-1, small storefronts downtown, and marine businesses on the lagoon."),
+        ("Does KC have Jensen Beach listings?", "Not at the moment. KC works Jensen Beach for owners, buyers and "
+         "tenants, and hears about space before it’s listed."),
+    ]
+    body, ld = _area_page(
+        "/commercial-real-estate-jensen-beach-fl/", "Jensen Beach", "Martin County, FL",
+        "Areas · Jensen Beach · Martin County", "Commercial real estate in Jensen Beach, FL",
+        "North of Stuart on the Indian River Lagoon. Retail along US-1, small storefronts and restaurants "
+        "downtown, and marine businesses on the water.",
+        (picture("marina-aerial", "Aerial view of a marina with boat slips and waterfront buildings", eager=True), ""),
+        [], "KC can still find property here, including space that isn’t listed. Or see the "
+        '<a href="/commercial-real-estate-stuart-fl/">Stuart listings</a> just to the south.',
+        places, rules, faqs, ph="e.g. restaurant space on US-1, or selling a storefront downtown")
+    return page("/commercial-real-estate-jensen-beach-fl/", "Commercial Real Estate in Jensen Beach, FL | Daniel Commercial",
+                "Commercial real estate in Jensen Beach, FL: retail on US-1, downtown storefronts and waterfront "
+                "property on the Indian River Lagoon. Help from KC Daniel, Daniel Commercial, Stuart.", body, jsonld=ld)
+
+
+def area_port_st_lucie():
+    rows = [x for x in LISTINGS if x["city"] == "Port Saint Lucie"]
+    places = [
+        ("St. Lucie West", "Office, medical and flex around St. Lucie West Boulevard and NW University Boulevard, "
+         "next to I-95 and Clover Park, where the New York Mets hold spring training."),
+        ("Tradition", "The newer planned community west of I-95, with new flex, office and retail along Tradition "
+         "Parkway and SW Tom Mackie Boulevard."),
+        ("US-1", "The older retail and office corridor on the east side of the city."),
+        ("Port St. Lucie and Gatlin boulevards", "Shopping centers and service retail serving the neighborhoods in between."),
+    ]
+    rules = [
+        ("City of Port St. Lucie", "Inside city limits, the city’s planning and zoning department handles zoning and site plans."),
+        ("St. Lucie County", "Outside the city, St. Lucie County handles zoning and permits."),
+        ("Records", "Ownership, sales and assessed values are public through the St. Lucie County Property Appraiser."),
+    ]
+    faqs = [
+        ("Is Port St. Lucie the largest city on the Treasure Coast?", "Yes. It’s the largest city in St. Lucie County "
+         "and on the Treasure Coast."),
+        ("Where is new commercial space being built?", "Much of it is west of I-95, in Tradition and around St. Lucie "
+         "West. One current Chapman listing in Tradition was built in 2025."),
+        ("Does KC work in Port St. Lucie from Stuart?", "Yes. It’s a short drive up US-1 or I-95, and Chapman lists "
+         "property in Port St. Lucie."),
+    ]
+    body, ld = _area_page(
+        "/commercial-real-estate-port-st-lucie-fl/", "Port St. Lucie", "St. Lucie County, FL",
+        "Areas · Port St. Lucie · St. Lucie County", "Commercial real estate in Port St. Lucie, FL",
+        "The largest city on the Treasure Coast. Office and medical in St. Lucie West, new flex and retail in "
+        "Tradition, and older retail along US-1.",
+        (picture("office-glass", "Glass-fronted commercial office building", eager=True), ""),
+        rows, "", places, rules, faqs, ph="e.g. 3,000 SF flex in Tradition, or office near St. Lucie West Blvd")
+    return page("/commercial-real-estate-port-st-lucie-fl/",
+                "Commercial Real Estate in Port St. Lucie, FL | Daniel Commercial",
+                "Commercial real estate in Port St. Lucie, FL: office and medical in St. Lucie West, new flex and retail in "
+                "Tradition, retail on US-1. Current Chapman listings and help from KC Daniel.", body, jsonld=ld)
+
+
 PAGES = {
     "index.html": ("/", home, True),  # (path, builder, listed in sitemap)
     "sell/index.html": ("/sell/", sell, True),
@@ -1314,6 +2001,18 @@ PAGES = {
     "office-space-for-lease-stuart-fl/index.html": ("/office-space-for-lease-stuart-fl/", office_lease_lp, True),
     "warehouse-flex-space-for-lease-stuart-fl/index.html": ("/warehouse-flex-space-for-lease-stuart-fl/", warehouse_lease_lp, True),
     "commercial-property-for-sale-stuart-fl/index.html": ("/commercial-property-for-sale-stuart-fl/", sale_lp, True),
+    "tenant-representation/index.html": ("/tenant-representation/", tenant_rep, True),
+    "landlord-leasing/index.html": ("/landlord-leasing/", landlord_leasing, True),
+    "investment-sales/index.html": ("/investment-sales/", investment_sales, True),
+    "owner-users/index.html": ("/owner-users/", owner_users, True),
+    "market-report/index.html": ("/market-report/", market_report, True),
+    "tools/cap-rate-calculator/index.html": ("/tools/cap-rate-calculator/", cap_rate_tool, True),
+    "tools/lease-cost-calculator/index.html": ("/tools/lease-cost-calculator/", lease_cost_tool, True),
+    "off-market/index.html": ("/off-market/", off_market, True),
+    "commercial-real-estate-stuart-fl/index.html": ("/commercial-real-estate-stuart-fl/", area_stuart, True),
+    "commercial-real-estate-palm-city-fl/index.html": ("/commercial-real-estate-palm-city-fl/", area_palm_city, True),
+    "commercial-real-estate-jensen-beach-fl/index.html": ("/commercial-real-estate-jensen-beach-fl/", area_jensen_beach, True),
+    "commercial-real-estate-port-st-lucie-fl/index.html": ("/commercial-real-estate-port-st-lucie-fl/", area_port_st_lucie, True),
     "404.html": ("/404/", not_found, False),
 }
 
@@ -1399,7 +2098,7 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)
-    for f in ("site.css", "site.js"):
+    for f in ("site.css", "site.js", "tools.js"):
         shutil.copy(ROOT / "assets" / f, DIST / "assets" / f)
     shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
     shutil.copy(REPO / "concepts" / "og-image.jpg", DIST / "og-image.jpg")

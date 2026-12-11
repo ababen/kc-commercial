@@ -1344,8 +1344,9 @@ def tenant_rep():
          "the lease. Nothing KC provides is legal advice."),
     ]
     body = hero("Tenants · Office, industrial, retail", "Tenant representation in Stuart and the Treasure Coast",
-                "KC works for the tenant. He finds the space, works out what it will really cost, and negotiates the "
-                "lease before you sign. In most leases the landlord pays his commission.",
+                "Looking for office, industrial or retail space? KC will help you understand your options, work out "
+                "what each space will really cost, and stay with you through the lease. How he’s paid is in writing "
+                "before you sign.",
                 btn("Tell KC what you need", "#ask", "light") + btn("Lease cost calculator", "/tools/lease-cost-calculator/", "line"),
                 photo=(picture("office-glass", "Glass-fronted commercial office building", eager=True), ""))
     body += section(split("How a search runs", "From the first call to the keys.", steps([
@@ -1396,8 +1397,8 @@ def landlord_leasing():
          "one. KC can price both paths so you can compare. <a href=\"/sell/\">How selling works</a>."),
     ]
     body = hero("Landlords · Office, industrial, retail", "Leasing your commercial space in Stuart and the Treasure Coast",
-                "Every empty month is rent you don’t get back. KC prices the space against what’s actually leasing, "
-                "puts it in front of tenants and their brokers, checks them out, and negotiates the lease.",
+                "Have space to lease? KC will look at what’s leasing nearby, lay out your pricing and terms options, "
+                "put the space in front of tenants and their brokers, and keep you informed through the lease.",
                 btn("Talk to KC about your space", "#ask", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
                 photo=(picture("loading-docks", "Warehouse loading docks with roll-up doors", eager=True), ""))
     body += section(split("How a space gets leased", "", steps([
@@ -1713,8 +1714,8 @@ def lease_cost_tool():
                 "what the lease costs per month, per year and over the term.")
     body += section(calc + f'<p class="disclaimer">{TOOL_NOTE}</p>')
     body += section(how, "pale")
-    body += section(split("Comparing real spaces?", "", '<p class="measure">KC prices spaces on the full cost and '
-                          'negotiates the lease for the tenant. In most leases the landlord pays his commission.</p>'
+    body += section(split("Comparing real spaces?", "", '<p class="measure">KC can help you compare spaces on '
+                          'their full cost and talk through the options. How he’s paid is in writing before you sign.</p>'
                           + btn("How tenant representation works", "/tenant-representation/", "line")))
     body += section(_related([(h, t) for h, t in TOOLS if h != "/tools/lease-cost-calculator/"] +
                              [("/office-space-for-lease-stuart-fl/", "Office space for lease")], "More tools"), "pale")

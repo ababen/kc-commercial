@@ -401,6 +401,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Montserrat:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 {ld_tags}<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body data-phone="{PHONE}" data-tel="{PHONE_TEL}" data-ga="{GA4_ID}" data-pixel="{META_PIXEL_ID}" data-gtm="{GTM_ID}">
 <a class="skip" href="#main">Skip to content</a>

@@ -8,4 +8,5 @@ Version D "Coastal podium" brand (`/brand/`). Rules: `plans/codex-buildout-plan.
 - Static files: `static/` is copied to the site root (headshot, favicons from the monogram, section photos in `static/img/`).
 - Forms post JSON to `/api/lead/` (`api/lead.js`) with `form`, `role`, a separate unchecked `sms_consent`, and the `company_website` honeypot. Do not send test submissions to production.
 - Build: `python3 site/build.py` → `site/dist/` (committed). Preview: `cd site/dist && python3 -m http.server 8000`.
-- Launch switches in `build.py`: `NOINDEX`, `DRAFT`, `SITE_URL`. Leave them until Alex gives the go-ahead.
+- Launch switches in `build.py`: `NOINDEX` (off since Dec 21, 2026, on Alex's go-ahead), `DRAFT`, `SITE_URL`. Don't change them without Alex.
+- IndexNow key: `static/7c6e57aa370fa7b20476c570adee9348.txt`. It must stay at the site root.

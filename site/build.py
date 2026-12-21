@@ -29,11 +29,14 @@ STREET = "100 SW Albany Ave, Suite 300"
 CITY_LINE = "Stuart, FL 34994"
 ADDRESS = f"{STREET}, {CITY_LINE}"
 LICENSE_LINE = ("Chapman Commercial Real Estate, Inc., licensed Florida real estate brokerage, CQ1067433. "
-                "Daniel Commercial is a team at Chapman Commercial Real Estate. KC Daniel, Broker Associate, BK3435557.")
+                "Daniel Commercial is a team at Chapman Commercial Real Estate. KC Daniel, Broker Associate, BK3435557; Florida Auctioneer, AU3602.")
 # Same line with the broker linked to Chapman's site, for the footer, About and Listings.
 LICENSE_HTML = ('Broker: <a href="https://chapmancresfl.com/" rel="noopener">Chapman Commercial Real Estate, Inc.</a>, '
                 "licensed Florida real estate brokerage, CQ1067433. Daniel Commercial is a team at Chapman Commercial "
-                "Real Estate. KC Daniel, Broker Associate, BK3435557.")
+                "Real Estate. KC Daniel, Broker Associate, BK3435557; Florida Auctioneer, AU3602.")
+# Florida auction ads must show the auctioneer's name and license number, and the auction business's (s. 468.388(11), F.S.).
+# KC has no active auction business (AB) license as of Dec 21, 2026: never print an AB number until he has a current one.
+AUCTIONEER_LINE = "Auctioneer: KC Daniel, Florida license AU3602."
 BPO = ("A written price range is a broker price opinion of value. It is not an appraisal and was not prepared "
        "by a licensed appraiser.")
 UPDATED = "December 5, 2026"
@@ -41,8 +44,9 @@ UPDATED = "December 5, 2026"
 # INDEXING SWITCH. True: every page is noindex, nofollow (meta tag here, X-Robots-Tag header in vercel.json),
 # robots.txt blocks AI crawlers and lets search engines crawl only so they can see the noindex and drop pages.
 # False: robots.txt allows crawling and points to sitemap.xml, and listed pages become indexable.
-# Dec 5: Alex turned indexing off until KC sets tone, language and promises. Also remove the vercel.json header.
-NOINDEX = True
+# Off since Dec 21, 2026 (Alex). To hide the site again, set True and restore the "/(.*)" X-Robots-Tag header in vercel.json.
+# IndexNow (Bing and others, not Google): the key file is site/static/<key>.txt and must stay at the site root.
+NOINDEX = False
 # Keep the "Draft · Do not advertise" banner on every page until Alex says to remove it.
 DRAFT = False
 # Absolute base URL for canonical, Open Graph and the sitemap. Change when DanielCommercial.com is live.
@@ -768,7 +772,7 @@ def auctions():
         ("An estate", "The heirs want it sold, and they want a price everyone can see."),
         ("A partnership split", "A set date and published terms take the argument out of the price."),
         ("A lender deadline", "There’s a date on the calendar to plan around."),
-        ("A business closing", "The real estate is sold, and the equipment and contents go to auction with it."),
+        ("A business closing", "The real estate goes to auction, with the equipment and contents included in the same sale."),
     ]))
     how = split("How it works", "From the first call to closing.", steps([
         ("Price range and options", "KC prices the property and explains in writing how an auction and a listing "
@@ -782,6 +786,7 @@ def auctions():
     who = split("Who calls the sale", "",
                 '<p class="measure">KC Daniel is a second-generation auctioneer and the 2010 Florida State Bid Calling '
                 'Champion. He sits on the board of the Florida Auctioneers Association.</p>'
+                f'<p class="measure muted">{AUCTIONEER_LINE}</p>'
                 + btn("About KC", "/about/", "line"))
     upcoming = (f'<div class="split"><div><h2>Upcoming auctions</h2></div><div><div class="empty">'
                 f'<h3 style="margin-bottom:10px">No auction is scheduled right now</h3>'
@@ -953,7 +958,7 @@ def benefit():
         ("Before", "Helps you order the lots and set opening bids."),
         ("On stage", "Calls the live auction and the paddle raise."),
         ("With your team", "Works with your emcee and event staff on timing."),
-    ])))
+    ]) + f'<p class="measure muted" style="margin-top:18px">{AUCTIONEER_LINE}</p>'))
     body += section(f'<div class="split"><div><h2>Check a date</h2></div><div>{form}</div></div>', "pale", "book")
     return page("/benefit-auctions/", "Benefit Auctioneer for Galas, Treasure Coast | KC Daniel",
                 "KC Daniel calls live auctions and paddle raises for nonprofit galas and fundraisers on the Treasure Coast.",
@@ -2060,7 +2065,7 @@ def llms_txt():
 
 Key facts:
 - Broker of record: Chapman Commercial Real Estate, Inc., licensed Florida real estate brokerage, CQ1067433 ({"https://chapmancresfl.com/"}). Daniel Commercial is a team at Chapman, not a separate brokerage.
-- KC Daniel, Broker Associate, BK3435557. 2010 Florida State Bid Calling Champion; second-generation auctioneer; board member, Florida Auctioneers Association; former Special Magistrate; J.D., Nova Southeastern University; taught law at Indian River State College.
+- KC Daniel, Broker Associate, BK3435557; Florida Auctioneer, AU3602. 2010 Florida State Bid Calling Champion; second-generation auctioneer; board member, Florida Auctioneers Association; former Special Magistrate; J.D., Nova Southeastern University; taught law at Indian River State College.
 - Office: {ADDRESS}. Phone: {COMMERCIAL_PHONE[0]}. For an auction, use the contact details on the auctions page.
 - Towns: {", ".join(TOWNS)}. Counties: Martin and St. Lucie first; Palm Beach, Broward and Miami-Dade when the property calls for it.
 - Property types: office, industrial and flex, waterfront and marinas, retail, land, and 1031 replacement property.

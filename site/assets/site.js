@@ -147,4 +147,36 @@
         });
     });
   });
+
+  // "Where KC works" slideshow: loads the other photos once the section is near, then fades every 6 seconds.
+  // Visitors who ask for reduced motion start on a still photo and can press Play.
+  document.querySelectorAll("[data-slides]").forEach(function (box) {
+    var band = box.parentNode, imgs = Array.prototype.slice.call(box.querySelectorAll("img"));
+    var place = band.querySelector("[data-slide-place]"), toggle = band.querySelector("[data-slide-toggle]");
+    if (imgs.length < 2 || !toggle || !("IntersectionObserver" in window)) return;
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var at = 0, playing = !calm, near = false, timer = null;
+    function load(img) {
+      if (!img.hasAttribute("data-src")) return;
+      img.srcset = img.getAttribute("data-srcset"); img.src = img.getAttribute("data-src");
+      img.removeAttribute("data-src"); img.removeAttribute("data-srcset");
+    }
+    function next() {
+      var to = (at + 1) % imgs.length, img = imgs[to];
+      load(img);
+      if (!img.complete || !img.naturalWidth) return; // not ready yet: keep this photo and try again next time
+      imgs[at].classList.remove("is-on"); img.classList.add("is-on"); at = to;
+      place.textContent = img.getAttribute("data-place");
+      load(imgs[(at + 1) % imgs.length]);
+    }
+    function sync() {
+      clearInterval(timer); timer = null;
+      if (playing && near) { load(imgs[(at + 1) % imgs.length]); timer = setInterval(next, 6000); }
+      toggle.textContent = playing ? "Pause slideshow" : "Play slideshow";
+    }
+    toggle.hidden = false;
+    toggle.addEventListener("click", function () { playing = !playing; sync(); });
+    new IntersectionObserver(function (en) { near = en[en.length - 1].isIntersecting; sync(); }, { rootMargin: "200px" }).observe(band);
+    sync();
+  });
 })();

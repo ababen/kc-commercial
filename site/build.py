@@ -560,6 +560,8 @@ def stories_block():
 # Every photo was checked against its source page for the place and the license. CC BY-SA asks for the credit,
 # the license link and a note of changes, so keep the credits line whenever a photo is added or swapped.
 CC4 = ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/")
+BY2 = ("CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/")
+BYSA2 = ("CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/")
 PD = ("public domain", "")
 PIXABAY = ("Pixabay Content License", "https://pixabay.com/service/license-summary/")
 COMMONS = "https://commons.wikimedia.org/wiki/File:"
@@ -567,6 +569,10 @@ TOWN_PHOTOS = [
     ("old-roosevelt-bridge", "Old Roosevelt Bridge, Stuart", "Ragestrike", *PD,
      COMMONS + "OldRooseveltBridge10-19-2014.jpg"),
     ("stuart-downtown", "Downtown Stuart", "JonathanPuello", *CC4, COMMONS + "Stuart,_FL._Downtown.jpg"),
+    ("palm-city-canal", "Canal at dusk, Palm City", "luvjnx", *BY2,
+     "https://www.flickr.com/photos/jpck/2800663914/"),
+    ("manatee-pocket-sunrise", "Sunrise off Manatee Pocket, Port Salerno", "WIDTTF", *BYSA2,
+     "https://www.flickr.com/photos/widttf/8645427817/"),
     ("jensen-causeway-sunrise", "Jensen Beach Causeway", "Taimesmom", *PIXABAY,
      "https://pixabay.com/photos/sunrise-causeway-jensen-beach-1709951/"),
     ("house-of-refuge", "House of Refuge, Hutchinson Island", "RobertNCloutier", *CC4,

@@ -556,14 +556,64 @@ def stories_block():
     return section(f'<h2>Client stories</h2><ul class="promises">{items}</ul>', "pale")
 
 
+# Photos behind "Where KC works": (file, place shown, photographer, license, license link, source page).
+# Every photo was checked against its source page for the place and the license. CC BY-SA asks for the credit,
+# the license link and a note of changes, so keep the credits line whenever a photo is added or swapped.
+CC4 = ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/")
+PD = ("public domain", "")
+PIXABAY = ("Pixabay Content License", "https://pixabay.com/service/license-summary/")
+COMMONS = "https://commons.wikimedia.org/wiki/File:"
+TOWN_PHOTOS = [
+    ("old-roosevelt-bridge", "Old Roosevelt Bridge, Stuart", "Ragestrike", *PD,
+     COMMONS + "OldRooseveltBridge10-19-2014.jpg"),
+    ("stuart-downtown", "Downtown Stuart", "JonathanPuello", *CC4, COMMONS + "Stuart,_FL._Downtown.jpg"),
+    ("jensen-causeway-sunrise", "Jensen Beach Causeway", "Taimesmom", *PIXABAY,
+     "https://pixabay.com/photos/sunrise-causeway-jensen-beach-1709951/"),
+    ("house-of-refuge", "House of Refuge, Hutchinson Island", "RobertNCloutier", *CC4,
+     COMMONS + "Giilbert%27s_Bar_House_of_Refuge.jpg"),
+    ("anchorage-marina", "Anchorage Marina, Stuart", "Daniel Di Palma", *CC4,
+     COMMONS + "Stuart_-_Anchorage_Marina_boats.jpg"),
+    ("lyons-bridge", "Ernest Lyons Bridge, Hutchinson Island", "Tamanoeconomico", *CC4,
+     COMMONS + "Ernest_Lyons_Bridge.jpg"),
+    ("st-lucie-inlet", "St. Lucie Inlet", "Tony Santana, U.S. Army Corps of Engineers", *PD,
+     COMMONS + "St_Lucie_Inlet_aerial_view.jpg"),
+]
+
+
+def towns_slides():
+    """Background slideshow. The first photo is in the page; site.js loads and rotates the rest."""
+    out = []
+    for i, (f, place, *_rest) in enumerate(TOWN_PHOTOS):
+        srcset = f"/img/towns/{f}-800.webp 800w, /img/towns/{f}-1500.webp 1500w"
+        src = (f'src="/img/towns/{f}-1500.webp" srcset="{srcset}" loading="lazy" class="is-on"' if i == 0
+               else f'data-src="/img/towns/{f}-1500.webp" data-srcset="{srcset}"')
+        out.append(f'<img {src} sizes="100vw" alt="" decoding="async" data-place="{e(place)}">')
+    return f'<div class="slides" data-slides aria-hidden="true">{"".join(out)}</div>'
+
+
+def towns_credits():
+    def one(p):
+        _f, place, who, lic, lic_url, page_url = p
+        name = f'<a href="{lic_url}" rel="noopener">{e(lic)}</a>' if lic_url else e(lic)
+        return f'<li><a href="{page_url}" rel="noopener">{e(place)}</a> by {e(who)}, {name}</li>'
+    return ('<details class="photo-credits"><summary>Photo credits</summary>'
+            f'<ul>{"".join(one(p) for p in TOWN_PHOTOS)}</ul>'
+            '<p>Photos are cropped, resized and shown under a color tint. The cropped CC BY-SA photos are shared under '
+            'the same license.</p></details>')
+
+
 def towns_block():
     t = "".join(f'<li><a href="{TOWN_PAGES[x]}">{e(x)}</a></li>' if x in TOWN_PAGES else f"<li>{e(x)}</li>" for x in TOWNS)
-    return (f'<h2>Where KC works</h2><ul class="towns">{t}</ul>'
+    inner = (f'<h2>Where KC works</h2><ul class="towns">{t}</ul>'
             '<p class="counties">Martin and St. Lucie counties first, including <a href="/commercial-real-estate-port-st-lucie-fl/">'
             'Port St. Lucie</a>. Palm Beach, Broward and Miami-Dade when the '
             'property calls for it. KC has built relationships with owners, lenders, attorneys, '
             'builders and other brokers up and down the Treasure Coast. The office is on SW Albany Ave in downtown '
-            'Stuart.</p>')
+            'Stuart.</p>'
+            f'<div class="slide-bar"><p class="slide-place" data-slide-place>{e(TOWN_PHOTOS[0][1])}</p>'
+            '<button type="button" class="slide-toggle" data-slide-toggle hidden>Pause slideshow</button></div>'
+            + towns_credits())
+    return f'<section class="section on-navy towns-band">{towns_slides()}<div class="wrap">{inner}</div></section>'
 
 
 def home():
@@ -612,7 +662,7 @@ def home():
                     "decide.", steps(WORKING_WITH_KC))
     how = split("What KC commits to", "", promises(FOUR_LINES))
     body += (section(work) + section(working, "pale") + section(calls) + section(record, "on-navy") + section(how)
-             + stories_block() + section(towns_block(), "pale"))
+             + stories_block() + towns_block())
     body += section(find_space_block("Find space in Stuart", "Current Chapman listings by property type."))
     kc = [x for x in LISTINGS if x["agent"] == KC]
     body += section(f'<div class="split"><div><h2>KC’s current listings</h2><p class="intro">Listed by KC through '
@@ -828,7 +878,7 @@ def about():
                           "decide.", steps(WORKING_WITH_KC)), "pale")
     body += stories_block()
     body += section(split("The record", "", defs([(e(k), e(v)) for k, v in RECORD])), "on-navy")
-    body += section(towns_block(), "pale")
+    body += towns_block()
     body += section(split("Licenses", "", f'<p class="measure">{LICENSE_HTML}</p>'
                           f'<p class="measure muted">Office: {e(ADDRESS)}.</p>'))
     person = {"@context": "https://schema.org", "@type": "Person", "name": "KC Daniel", "jobTitle": "Broker Associate",

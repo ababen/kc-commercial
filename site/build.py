@@ -44,8 +44,9 @@ UPDATED = "December 5, 2026"
 # INDEXING SWITCH. True: every page is noindex, nofollow (meta tag here, X-Robots-Tag header in vercel.json),
 # robots.txt blocks AI crawlers and lets search engines crawl only so they can see the noindex and drop pages.
 # False: robots.txt allows crawling and points to sitemap.xml, and listed pages become indexable.
-# Dec 5: Alex turned indexing off until KC sets tone, language and promises. Also remove the vercel.json header.
-NOINDEX = True
+# Off since Dec 21, 2026 (Alex). To hide the site again, set True and restore the "/(.*)" X-Robots-Tag header in vercel.json.
+# IndexNow (Bing and others, not Google): the key file is site/static/<key>.txt and must stay at the site root.
+NOINDEX = False
 # Keep the "Draft · Do not advertise" banner on every page until Alex says to remove it.
 DRAFT = False
 # Absolute base URL for canonical, Open Graph and the sitemap. Change when DanielCommercial.com is live.

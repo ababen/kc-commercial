@@ -772,7 +772,7 @@ def auctions():
         ("An estate", "The heirs want it sold, and they want a price everyone can see."),
         ("A partnership split", "A set date and published terms take the argument out of the price."),
         ("A lender deadline", "There’s a date on the calendar to plan around."),
-        ("A business closing", "The real estate goes to auction, with the equipment and contents included in the same sale."),
+        ("A business closing", "The owner is winding down and wants the building sold on published terms."),
     ]))
     how = split("How it works", "From the first call to closing.", steps([
         ("Price range and options", "KC prices the property and explains in writing how an auction and a listing "

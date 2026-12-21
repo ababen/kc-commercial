@@ -286,6 +286,9 @@ LISTINGS = [
          kind="Flex / industrial", size="752–17,232 SF · 9 spaces", built="2026", price="$18.00 SF/YR", agent="Janine Landolina"),
     dict(deal="lease", id="41707784", slug="215-Coastal-Ln-West-Melbourne-FL", name="I-95 & US 192 build-to-suit", street="215 Coastal Ln", city="West Melbourne", zip="32904",
          kind="Industrial", size="50,000 SF build-to-suit on 6 AC", built="", price="Price upon request", agent="Janine Landolina"),
+    # Not on LoopNet yet: no slug, so the card links to KC's phone instead. Add the LoopNet id and slug once it is.
+    dict(deal="lease", id="heritage-3475", slug="", name="Heritage Square Industrial Park", street="3475 SW Palm City School Ave", city="Palm City", zip="34990",
+         kind="Industrial", size="About 7,500 SF warehouse and office · 2-year terms and up", built="", price="$18.00–$20.00 SF/YR NNN", agent=KC),
 ]
 
 
@@ -313,6 +316,7 @@ GEO = {
     "42529506": (27.146149, -80.199027),
     "43027678": (27.17322, -80.246811),
     "43284479": (27.162612, -80.235804),
+    "heritage-3475": (27.161799, -80.278561),
 }
 # Same listing on Crexi (Chapman's Crexi profiles, checked Dec 4, 2026). Crexi redirects /lease/properties/<id>.
 CREXI = {"41364399": "lease/1223535", "40803010": "lease/1198357", "4207720": "lease/1161100",
@@ -335,7 +339,9 @@ def map_tiles(lat, lon, z):
 
 def listing_card(x, where="listings"):
     is_kc = x["agent"] == KC
-    url = f'https://www.loopnet.com/Listing/{x["slug"]}/{x["id"]}/'
+    details = (f'<a href="https://www.loopnet.com/Listing/{x["slug"]}/{x["id"]}/" rel="noopener" target="_blank" '
+               f'data-where="{where}">Full details on LoopNet</a>') if x["slug"] else (
+               f'<a href="tel:{PHONE_TEL}" data-where="{where}">Call KC about this space</a>')
     photo_file = ROOT / "static" / "listings" / f'{x["id"]}.jpg'
     q = f'{x["street"]}, {x["city"]}, FL {x["zip"]}'.strip()
     gmaps = "https://www.google.com/maps/search/?api=1&query=" + q.replace(" ", "+").replace(",", "%2C")
@@ -367,7 +373,7 @@ def listing_card(x, where="listings"):
     <p class="lc-price">{e(x['price'])}</p>
     <p class="lc-size">{e(x['size'])}{built}</p>
     <p class="lc-agent">Listing agent: {agent}<br>Listed by <a href="{CHAPMAN_URL}" rel="noopener">Chapman Commercial Real Estate</a></p>
-    <p class="lc-links"><a href="{url}" rel="noopener" target="_blank" data-where="{where}">Full details on LoopNet</a>{crexi}</p>
+    <p class="lc-links">{details}{crexi}</p>
   </div>
 </li>"""
 
@@ -1235,6 +1241,7 @@ def warehouse_lease_lp():
         ("Stuart, near I-95", "The industrial parks around SW Enterprise Way and SW Ellipse Way."),
         ("Port St. Lucie", "Newer flex space in Tradition."),
         ("Fort Pierce", "Larger industrial buildings around Bell Ave and Oleander Ave."),
+        ("Palm City", "Heritage Square Industrial Park on SW Palm City School Ave."),
     ]))
     check = split("What to check before you sign", "KC walks every space with these in hand.", defs([
         ("Loading", "Dock-high or grade-level doors, how many, and how big. Can a box truck or a semi get in?"),
@@ -1880,6 +1887,7 @@ def area_stuart():
 
 
 def area_palm_city():
+    rows = [x for x in LISTINGS if x["city"] == "Palm City"]
     places = [
         ("SW Martin Highway (SR 714)", "The road that ties Palm City to I-95 and Florida’s Turnpike, with "
          "industrial and flex buildings and contractors’ yards along it."),
@@ -1899,15 +1907,15 @@ def area_palm_city():
          "St. Lucie River from Stuart. Addresses can be close together and still fall under different rules."),
         ("What kind of commercial property is in Palm City?", "Neighborhood retail and office in Martin Downs, small "
          "commercial in Old Palm City, and industrial and flex along Martin Highway near I-95 and the Turnpike."),
-        ("Does KC have Palm City listings?", "Not at the moment. KC works Palm City for owners, buyers and tenants, "
-         "and hears about space before it’s listed."),
+        ("Does KC have Palm City listings?", "Yes. KC is leasing warehouse and office space at Heritage Square "
+         "Industrial Park on SW Palm City School Ave. He also hears about space before it’s listed."),
     ]
     body, ld = _area_page(
         "/commercial-real-estate-palm-city-fl/", "Palm City", "Martin County, FL", "Areas · Palm City · Martin County",
         "Commercial real estate in Palm City, FL",
         "Across the St. Lucie River from KC’s Stuart office. Shopping centers and medical office in Martin Downs, "
         "small commercial in Old Palm City, and industrial and flex out along Martin Highway.",
-        None, [], "KC can still find property here, including space that isn’t listed. Or see the "
+        None, rows, "KC can still find property here, including space that isn’t listed. Or see the "
         '<a href="/commercial-real-estate-stuart-fl/">Stuart listings</a> next door.',
         places, rules, faqs, ph="e.g. 4,000 SF flex with a yard near Martin Hwy")
     return page("/commercial-real-estate-palm-city-fl/", "Commercial Real Estate in Palm City, FL | Daniel Commercial",

@@ -817,7 +817,7 @@ def sell():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
     body += section(exits) + section(one, "pale") + contact_block(
         title="Start with a price range", text="Send the address. KC’s office calls you back to talk it through.")
-    body += section(split("Questions owners ask", "", faq(qa), photo="flex-doors"))
+    body += section(split("Questions owners ask", "", faq(qa), photo="office-glass"))
     return page("/sell/", "Selling Commercial Property in Stuart, FL | Daniel Commercial",
                 "Selling a commercial building on the Treasure Coast, including estates, trusts and partnership splits. "
                 "KC Daniel puts a price range in writing and lays out your options: list, auction, work it out or lease.",
@@ -926,7 +926,7 @@ def auctions():
         ("A partnership split", "A set date and published terms take the argument out of the price."),
         ("A lender deadline", "There’s a date on the calendar to plan around."),
         ("A business closing", "The owner is winding down and wants the building sold on published terms."),
-    ]), photo="stuart-downtown")
+    ]), photo="office-gray")
     how = split("How it works", "From the first call to closing.", steps([
         ("Price range and options", "KC prices the property and explains in writing how an auction and a listing "
          "compare for you, including how he’s paid on each."),
@@ -972,7 +972,7 @@ def about():
         body += section(split("In KC’s words", "", f'<p class="measure">{e(KC_STORY)}</p>'), "pale")
     body += section(split("KC’s background", "", bio, photo="law-books"))
     body += section(split("What working with KC is like", "Understand the situation, lay out the options, help you "
-                          "decide.", steps(WORKING_WITH_KC), photo="floor-plan"), "pale")
+                          "decide.", steps(WORKING_WITH_KC), photo="meeting-room"), "pale")
     body += stories_block()
     body += section(split("The record", "", defs([(e(k), e(v)) for k, v in RECORD])), "on-navy")
     body += towns_block()
@@ -1795,7 +1795,7 @@ def market_report():
         ("Sales", "Recorded commercial sales from public records, by property type."),
         ("Land", "Commercial and development sites on the market in Martin and St. Lucie counties."),
         ("What to watch", "Zoning changes, road projects and large developments that will move values."),
-    ]), photo="stuart-downtown"), "pale")
+    ]), photo="veterans-park"), "pale")
     body += section(split("Get the report", "Name and email are enough.", form), id_="get")
     body += section(split("Questions about the report", "", faq(faqs)), "pale")
     body += section(_related([("/investment-sales/", "Investment sales"), ("/tools/cap-rate-calculator/", "Cap rate calculator"),

@@ -97,10 +97,107 @@ def btn(label, href, kind="", where=None):
     return f'<a class="{cls}" href="{href}"{w}>{e(label)}</a>'
 
 
-def picture(name, alt, sizes="(min-width: 900px) 44vw, 100vw", eager=False):
+# ---------------------------------------------------------------- site photos
+# Every photo was checked on its source page for the license. CC BY and CC BY-SA ask for the credit, the license link
+# and a note of changes: page() lists the credits for each photo a page uses, so keep the source fields filled in.
+# Only a photo whose source names the place gets a caption. The others are general pictures and never name a place.
+CC4 = ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/")
+BY2 = ("CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/")
+BYSA2 = ("CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/")
+PD = ("public domain", "")
+PIXABAY = ("Pixabay Content License", "https://pixabay.com/service/license-summary/")
+COMMONS = "https://commons.wikimedia.org/wiki/File:"
+_PX = "https://pixabay.com/photos/"
+_FL = "https://www.flickr.com/photos/"
+# name: (alt, caption, focus point, source or None). source = (photographer, license, license link, photo page)
+PHOTOS = {
+    "inlet-aerial": ("Aerial view of a coastal inlet with boats and waterfront property", "", "", None),
+    "marina-aerial": ("Aerial view of a marina with boat slips and waterfront buildings", "", "", None),
+    "office-glass": ("Glass-fronted commercial office building", "", "", None),
+    "office-gray": ("Two-story office building with tall windows and trees in front", "", "", None),
+    "loading-docks": ("Warehouse loading docks with roll-up doors", "", "", None),
+    "warehouse-aisle": ("Warehouse aisle between tall racks of boxes and pallets", "", "",
+                        ("tianya1223", *PIXABAY, _PX + "store-stacks-shelves-stock-5619201/")),
+    "flex-doors": ("Two rows of metal units with green roll-up doors along a paved drive", "", "",
+                   ("paulbr75", *PIXABAY, _PX + "storage-warehouse-storage-warehouse-1553550/")),
+    "meeting-room": ("Bright, empty meeting room with a white table and tall windows", "", "",
+                     ("Pexels", *PIXABAY, _PX + "chairs-table-contemporary-furniture-2181960/")),
+    "pasture": ("Green pasture behind a black board fence in Florida", "", "",
+                ("babylass", *PIXABAY, _PX + "country-countryside-rural-fence-404309/")),
+    "gavel": ("Wooden gavel resting on its block", "", "45% 50%",
+              ("MiamiAccidentLawyer", *PIXABAY, _PX + "law-lawyer-attorney-justice-judge-4617873/")),
+    "gala-table": ("Banquet table set with white linens, glasses and flowers", "", "35% 50%",
+                   ("itusers", *PIXABAY, _PX + "gala-dinner-linens-gastronomy-hotel-3884732/")),
+    "law-books": ("Shelf of bound law volumes", "", "",
+                  ("a Pixabay contributor", *PIXABAY, _PX + "law-books-legal-books-library-blue-291687/")),
+    "calculator": ("Pen and calculator on a page of figures", "", "70% 50%",
+                   ("Edar", *PIXABAY, _PX + "business-calculator-calculation-861325/")),
+    "floor-plan": ("Ruler lying across a building floor plan", "", "",
+                   ("WOKANDAPIX", *PIXABAY, _PX + "blueprint-ruler-architecture-964630/")),
+    "veterans-park": ("Flagpole and plaza at Veterans Memorial Park in Port St. Lucie",
+                      "Veterans Memorial Park, Port St. Lucie", "", ("Phil Galdys", *BY2, _FL + "philgaldys/16170352187/")),
+    "stuart-arch": ("Stuart Welcome Arch over NE Dixie Highway", "Stuart Welcome Arch, NE Dixie Highway", "48% 50%",
+                    ("lsmadison", *BYSA2, _FL + "lashanley/9878985315/")),
+    "riverside-park": ("White mansion above a terraced lawn at Indian Riverside Park in Jensen Beach",
+                       "Indian Riverside Park, Jensen Beach", "60% 50%", ("lsmadison", *BYSA2, _FL + "lashanley/9878982245/")),
+}
+PHOTO_ALTS = {
+    "old-roosevelt-bridge": ("Old Roosevelt Bridge over the St. Lucie River in Stuart", "85% 50%"),
+    "stuart-downtown": ("Aerial view of downtown Stuart and its water tower", "28% 50%"),
+    "palm-city-canal": ("Homes and docks along a Palm City canal at dusk", "70% 50%"),
+    "manatee-pocket-sunrise": ("Sunrise over the water off Manatee Pocket in Port Salerno", "62% 50%"),
+    "jensen-causeway-sunrise": ("Jensen Beach Causeway against a red sunrise", "35% 50%"),
+    "lyons-bridge": ("Pier and open water near the Ernest Lyons Bridge on Hutchinson Island", "75% 50%"),
+    "st-lucie-inlet": ("Aerial view of the St. Lucie Inlet and its jetty", "40% 50%"),
+}
+
+
+def photo_info(name):
+    """(alt, caption, focus, source) for a site photo or one of the town photos."""
+    if name in PHOTOS:
+        return PHOTOS[name]
+    _f, place, *source = next(p for p in TOWN_PHOTOS if p[0] == name)
+    alt, focus = PHOTO_ALTS[name]
+    return alt, place, focus, tuple(source)
+
+
+def site_photo(name, sizes="(min-width: 900px) 44vw, 100vw", eager=False):
+    alt, _cap, focus, _src = photo_info(name)
+    town = name not in PHOTOS
+    base, small, big = (f"/img/towns/{name}", 800, 1500) if town else (f"/img/{name}", 720, 1200)
     load = ' fetchpriority="high"' if eager else ' loading="lazy"'
-    return (f'<picture><source type="image/webp" srcset="/img/{name}-720.webp 720w, /img/{name}-1200.webp 1200w" '
-            f'sizes="{sizes}"><img src="/img/{name}-1200.webp" alt="{e(alt)}" width="1200" height="900"{load}></picture>')
+    pos = f' style="object-position:{focus}"' if focus else ""
+    return (f'<img src="{base}-{big}.webp" srcset="{base}-{small}.webp {small}w, {base}-{big}.webp {big}w" sizes="{sizes}" '
+            f'alt="{e(alt)}" width="{big}" height="{big * 2 // 3}" decoding="async" data-photo="{name}"{pos}{load}>')
+
+
+def hero_photo(name):
+    return site_photo(name, eager=True), ""
+
+
+def side_photo(name):
+    """Photo under the heading in the left column of split()."""
+    cap = photo_info(name)[1]
+    c = f'<figcaption class="figure-note">{e(cap)}</figcaption>' if cap else ""
+    return (f'<figure class="side-photo"><div class="cutphoto">{site_photo(name, "(min-width: 900px) 38vw, 100vw")}</div>'
+            f'{c}</figure>')
+
+
+def page_credits(body):
+    """Credits for the photos on this page, in the order they appear. The slideshow keeps its own list."""
+    items = []
+    for name in dict.fromkeys(re.findall(r'data-photo="([^"]+)"', body)):
+        alt, cap, _focus, source = photo_info(name)
+        if not source:
+            continue
+        who, lic, lic_url, url = source
+        lic_ = f'<a href="{lic_url}" rel="noopener">{e(lic)}</a>' if lic_url else e(lic)
+        items.append(f'<li><a href="{url}" rel="noopener">{e(cap or alt)}</a> by {e(who)}, {lic_}</li>')
+    if not items:
+        return ""
+    return ('<div class="page-credits"><div class="wrap"><details class="photo-credits"><summary>Photo credits</summary>'
+            f'<ul>{"".join(items)}</ul><p>Photos are cropped and resized. Cropped CC BY-SA photos are shared under the same '
+            'license.</p></details></div></div>')
 
 
 def portrait(eager=False, sizes="(min-width: 900px) 44vw, 100vw"):
@@ -134,9 +231,10 @@ def section(inner, cls="", id_=None):
     return f'<section class="{c}"{i}><div class="wrap">{inner}</div></section>'
 
 
-def split(title, intro, body, h="h2"):
+def split(title, intro, body, h="h2", photo=None):
     it = f'<p class="intro">{intro}</p>' if intro else ""
-    return f'<div class="split"><div><{h}>{title}</{h}>{it}</div><div>{body}</div></div>'
+    ph = side_photo(photo) if photo else ""
+    return f'<div class="split"><div><{h}>{title}</{h}>{it}{ph}</div><div>{body}</div></div>'
 
 
 def defs(rows):
@@ -457,7 +555,7 @@ def page(path, title, description, body, partner=True, index=True, jsonld=None):
   <div class="sheet" id="sheet" hidden><ul>{nav}<li><a href="/sell/#price">Get a price range</a></li><li>{tel("Call " + PHONE, where="menu")}</li></ul></div>
 </header>
 <main id="main">
-{body}
+{body}{page_credits(body)}
 </main>
 {PARTNER if partner else ""}
 <footer class="footer">
@@ -557,14 +655,7 @@ def stories_block():
 
 
 # Photos behind "Where KC works": (file, place shown, photographer, license, license link, source page).
-# Every photo was checked against its source page for the place and the license. CC BY-SA asks for the credit,
-# the license link and a note of changes, so keep the credits line whenever a photo is added or swapped.
-CC4 = ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/")
-BY2 = ("CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/")
-BYSA2 = ("CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/")
-PD = ("public domain", "")
-PIXABAY = ("Pixabay Content License", "https://pixabay.com/service/license-summary/")
-COMMONS = "https://commons.wikimedia.org/wiki/File:"
+# Every photo was checked against its source page for the place and the license (see PHOTOS for the rules).
 TOWN_PHOTOS = [
     ("old-roosevelt-bridge", "Old Roosevelt Bridge, Stuart", "Ragestrike", *PD,
      COMMONS + "OldRooseveltBridge10-19-2014.jpg"),
@@ -660,13 +751,13 @@ def home():
             ('<a href="/distressed/">Lenders and estates</a>', "REO, receivership, loan workouts, probate and trusts."),
             ('<a href="/lease/">Leasing it</a>', "Landlord and tenant representation."),
             ('<a href="/buy/">Buying</a>', "Including replacement property for a 1031 exchange."),
-        ]))
+        ]), photo="stuart-arch")
     record = split("Earned at the auction podium and in the hearing room",
                    "A legal background means the terms get the same scrutiny as the price.",
                    defs([(e(k), e(v)) for k, v in RECORD]))
     working = split("What working with KC is like", "Understand the situation, lay out the options, help you "
                     "decide.", steps(WORKING_WITH_KC))
-    how = split("What KC commits to", "", promises(FOUR_LINES))
+    how = split("What KC commits to", "", promises(FOUR_LINES), photo="marina-aerial")
     body += (section(work) + section(working, "pale") + section(calls) + section(record, "on-navy") + section(how)
              + stories_block() + towns_block())
     body += section(find_space_block("Find space in Stuart", "Current Chapman listings by property type."))
@@ -689,7 +780,7 @@ def sell():
         "starts with a conversation. KC listens first, puts a price range in writing and lays out your options "
         "before you sign anything with him.",
         btn("Get a written price range", "#price", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
-        photo=(picture("inlet-aerial", "Aerial view of a coastal inlet with boats and waterfront property", eager=True), ""),
+        photo=hero_photo("inlet-aerial"),
     )
     exits = (
         '<h2>Your options, side by side</h2>'
@@ -707,7 +798,7 @@ def sell():
         '</div>')
     one = split("You decide, with the facts in writing",
                 "KC gives you his honest view of each option. Then the decision is yours.",
-                promises(FOUR_LINES))
+                promises(FOUR_LINES), photo="floor-plan")
     qa = [
         ("Whose side are you on?", "Florida law lets a broker work with you as a transaction broker or as your "
          "single agent, and the duties differ. KC explains which relationship you’d have, in writing, before you "
@@ -726,7 +817,7 @@ def sell():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
     body += section(exits) + section(one, "pale") + contact_block(
         title="Start with a price range", text="Send the address. KC’s office calls you back to talk it through.")
-    body += section(split("Questions owners ask", "", faq(qa)))
+    body += section(split("Questions owners ask", "", faq(qa), photo="office-glass"))
     return page("/sell/", "Selling Commercial Property in Stuart, FL | Daniel Commercial",
                 "Selling a commercial building on the Treasure Coast, including estates, trusts and partnership splits. "
                 "KC Daniel puts a price range in writing and lays out your options: list, auction, work it out or lease.",
@@ -750,14 +841,14 @@ def buy():
         "Representing you means negotiating for you, not just opening doors. Tell KC the county, the size, the price "
         "range and whether it’s a 1031, and he’ll tell you what fits.",
         btn("Send your criteria", "#criteria", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
-        photo=(picture("marina-aerial", "Aerial view of a marina with boat slips and waterfront buildings", eager=True), ""),
+        photo=hero_photo("marina-aerial"),
     )
     what = split("What buyer representation covers", "", defs([
         ("The search", "Listed property, plus private sales that never reach the market, handled under NDA where appropriate."),
         ("The numbers", "Rents, expenses and comparable sales gathered before you make an offer."),
         ("The offer", "Price, deposit, due-diligence period and closing date negotiated for you."),
         ("Auctions", "If a property is headed to auction, KC walks you through the published terms before you bid."),
-    ]))
+    ]), photo="office-gray")
     x1031 = split("Buying for a 1031 exchange", "",
                   '<p class="measure">Two dates run a 1031 exchange. You have 45 days from the sale of the property '
                   'you’re giving up to identify replacement property in writing, and 180 days to close on it. KC '
@@ -769,7 +860,7 @@ def buy():
         ("Marinas and waterfront", "Working waterfront, boatyards and marine retail."),
         ("Land", "Acreage and development sites."),
         ("Retail and office", "Storefronts, strip centers and small office buildings."),
-    ]))
+    ]), photo="pasture")
     body += section(what) + section(x1031, "pale") + section(types)
     body += section(find_space_block("Property for sale and lease now", "Current Chapman listings in Stuart and the Treasure Coast."))
     body += section('<h2>More for buyers</h2><ul class="related"><li><a href="/investment-sales/">Investment property</a></li>'
@@ -796,7 +887,7 @@ def lease():
         "Landlords get the space priced, marketed and leased. Tenants get space found and terms negotiated before "
         "they sign. Industrial, flex, office and retail across Martin and St. Lucie counties.",
         btn("Ask about leasing", "#lease-form", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
-        photo=(picture("office-glass", "Glass-fronted commercial office building", eager=True), ""),
+        photo=hero_photo("office-glass"),
     )
     sides = split("Two sides of a lease", "", defs([
         ("For landlords", "Asking rent set against the market, the space marketed, tenants screened and the lease "
@@ -804,7 +895,7 @@ def lease():
         ("For tenants", "Space found to fit the use, the size and the budget, and the rent, term and build-out "
          "negotiated before you sign."),
         ("Lease or sell", "Holding a building you may sell later? KC can price both paths so you can compare them."),
-    ]))
+    ]), photo="meeting-room")
     body += section(sides)
     body += section('<h2>Space for lease now</h2><ul class="related"><li><a href="/office-space-for-lease-stuart-fl/">Office space for lease in Stuart</a></li>'
                     '<li><a href="/warehouse-flex-space-for-lease-stuart-fl/">Warehouse and flex space for lease</a></li>'
@@ -828,14 +919,14 @@ def auctions():
         "A target sale date set with you, and terms published before the first bid, so every buyer reads the same "
         "rules. Run by a second-generation auctioneer.",
         btn("Talk to KC about an auction", "tel:" + PHONE_TEL, "light", "hero") + btn("Get a price range first", "/sell/#price", "line"),
-    )
+                photo=hero_photo("gavel"))
     fits = split("When an auction can fit", "KC walks you through how an auction compares with a listing for your "
                  "property.", defs([
         ("An estate", "The heirs want it sold, and they want a price everyone can see."),
         ("A partnership split", "A set date and published terms take the argument out of the price."),
         ("A lender deadline", "There’s a date on the calendar to plan around."),
         ("A business closing", "The owner is winding down and wants the building sold on published terms."),
-    ]))
+    ]), photo="office-gray")
     how = split("How it works", "From the first call to closing.", steps([
         ("Price range and options", "KC prices the property and explains in writing how an auction and a listing "
          "compare for you, including how he’s paid on each."),
@@ -879,9 +970,9 @@ def about():
     )
     if KC_STORY:
         body += section(split("In KC’s words", "", f'<p class="measure">{e(KC_STORY)}</p>'), "pale")
-    body += section(split("KC’s background", "", bio))
+    body += section(split("KC’s background", "", bio, photo="law-books"))
     body += section(split("What working with KC is like", "Understand the situation, lay out the options, help you "
-                          "decide.", steps(WORKING_WITH_KC)), "pale")
+                          "decide.", steps(WORKING_WITH_KC), photo="meeting-room"), "pale")
     body += stories_block()
     body += section(split("The record", "", defs([(e(k), e(v)) for k, v in RECORD])), "on-navy")
     body += towns_block()
@@ -921,12 +1012,12 @@ def attorneys():
         "Send KC the property and the deadline. He’ll listen to your client, put a price range in writing and lay "
         "out the options side by side: list it, auction it, work it out or lease it. Your client decides.",
         btn("Refer a client", "#refer", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
-    )
+                photo=hero_photo("law-books"))
     who = split("Who sends KC work", "", defs([
         ("Estate and trust attorneys", "A building in the estate, heirs who want a number, a closing date to hit."),
         ("CPAs and fiduciaries", "A client selling, splitting with a partner or buying for a 1031."),
         ("Lenders and receivers", '<a href="/distressed/">REO, receivership and non-performing loans</a>.'),
-    ]))
+    ]), photo="stuart-downtown")
     process = split("How a referral works", "", steps([
         ("Send the property and the deadline", f"Use the form below or call {tel(where='referral')}."),
         ("KC calls your client", "He confirms the facts, sees the property and asks what the deadline really is."),
@@ -938,7 +1029,7 @@ def attorneys():
     lunch = split("Lunch-and-learns", "",
                   '<p class="measure">KC can speak to your firm or bank team about selling commercial property in '
                   'estates, trusts and workouts. Call to set a date.</p>'
-                  + btn("Call to book a lunch-and-learn", "tel:" + PHONE_TEL, "", "lunch-and-learn"))
+                  + btn("Call to book a lunch-and-learn", "tel:" + PHONE_TEL, "", "lunch-and-learn"), photo="meeting-room")
     body += section(who) + section(process, "on-navy") + section(
         f'<div class="split"><div><h2>Refer a client</h2><p class="intro">The property and the '
         f'deadline are enough to start.</p></div><div>{referral_form()}</div></div>', "pale", "refer") + section(lunch)
@@ -954,14 +1045,14 @@ def distressed():
         "You have a loan that isn’t performing and a date you need it resolved by. A sale, a workout and an auction "
         "each take a different amount of time. KC lays them side by side in writing and plans around your date.",
         btn("Send the asset", "#refer", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
-        photo=(picture("loading-docks", "Loading docks on an industrial building", eager=True), ""),
+        photo=hero_photo("loading-docks"),
     )
     what = split("What KC handles", "", defs([
         ("REO", "Bank-owned commercial property, priced, marketed and sold."),
         ("Receivership", "Property under a court-appointed receiver, sold on the receiver’s timeline."),
         ("Non-performing loans", "The collateral priced so you can weigh a workout against a sale."),
         ("Price opinions", BPO),
-    ]))
+    ]), photo="office-gray")
     body += section(what) + section(
         f'<div class="split"><div><h2>Send the asset</h2><p class="intro">The address and the date you need it '
         f'resolved by are enough to start.</p></div><div>{referral_form("ln", "Lender or special servicer")}</div></div>',
@@ -979,7 +1070,8 @@ def listings():
     body = hero("Listings", "Commercial property for sale and lease",
                 f"{len(sale)} properties for sale and {len(lease)} for lease from Chapman Commercial Real Estate, "
                 "KC’s brokerage, from Hobe Sound to Fort Pierce. KC’s own listings are marked.",
-                btn("For sale", "#sale", "light") + btn("For lease", "#lease", "line"))
+                btn("For sale", "#sale", "light") + btn("For lease", "#lease", "line"),
+                photo=hero_photo("st-lucie-inlet"))
     filt = (f'<div class="lfilter" data-lfilter role="group" aria-label="Filter by property type">'
             f'<button type="button" data-kind="" aria-pressed="true">All types</button>{chips}</div>')
     note = (f'<p class="lnote">Listings are Chapman Commercial Real Estate’s, shown with each listing agent. Prices, sizes '
@@ -1015,7 +1107,8 @@ def benefit():
                      + '<input type="hidden" name="role" value="Nonprofit or event planner">',
                      "Check the date")
     body = hero("Benefit auctions", "Benefit auctioneer for galas and fundraisers",
-                "KC calls live auctions and paddle raises for nonprofit events on the Treasure Coast.")
+                "KC calls live auctions and paddle raises for nonprofit events on the Treasure Coast.",
+                photo=hero_photo("gala-table"))
     body += section(split("What KC does on the night", "", defs([
         ("Before", "Helps you order the lots and set opening bids."),
         ("On stage", "Calls the live auction and the paddle raise."),
@@ -1035,7 +1128,8 @@ def contact():
                      "Send it to KC")
     body = hero("Contact", "Call KC",
                 f"The fastest way to reach KC is the phone. For a price range, send the address with the "
-                f'<a href="/sell/#price" style="color:#fff">price range form</a>.')
+                f'<a href="/sell/#price" style="color:#fff">price range form</a>.',
+                photo=hero_photo("stuart-arch"))
     body += contact_block("message", "Call KC", "Daniel Commercial is a team at Chapman Commercial Real Estate.", form)
     return page("/contact/", "Contact KC Daniel | Daniel Commercial, Stuart FL",
                 f"Call KC Daniel at {PHONE}. Daniel Commercial at Chapman Commercial Real Estate, {ADDRESS}.", body)
@@ -1247,7 +1341,7 @@ def office_lease_lp():
         ("Federal Highway", "The main office corridor through Stuart, with visible buildings that clients find easily."),
         ("Central Parkway and Kanner Highway", "Professional plazas and office condos south and west of downtown."),
         ("Downtown Stuart", "Smaller suites close to the courthouse and the waterfront."),
-    ]))
+    ]), photo="stuart-downtown")
     what = split("What KC does for a tenant", "You tell KC the use, the size and the budget. He does the rest.", defs([
         ("The search", "Listed space from every brokerage, not just Chapman, plus space a landlord hasn’t listed yet."),
         ("The real cost", "Base rent, plus the taxes, insurance and common-area charges (CAM) that come with it, so "
@@ -1256,7 +1350,7 @@ def office_lease_lp():
     ]))
     landlord = split("Own office space in Martin County?", "", '<p class="measure">KC prices the space against what’s '
                      'leasing now, markets it, screens tenants and negotiates the lease. <a href="/lease/">How landlord '
-                     'representation works</a>.</p>')
+                     'representation works</a>.</p>', photo="meeting-room")
     faqs = [
         ("Who pays KC when I’m the tenant?", "Usually the landlord pays the leasing commission. KC tells you how he’s "
          "paid, in writing, before you tour anything."),
@@ -1280,7 +1374,7 @@ def office_lease_lp():
         "Lease · Office", "Office space for lease in Stuart, FL",
         "Office and medical office space in Stuart and Martin County, listed by Chapman Commercial Real Estate. "
         "Tell KC the size and the budget and he’ll find it, including space that isn’t listed yet.",
-        (picture("office-glass", "Glass-fronted commercial office building", eager=True), ""),
+        hero_photo("office-gray"),
         rows, f"{len(rows)} office listings available now", rates.strip(),
         [corridors, what, landlord], faqs, form, "Tell KC what you need",
         "Size, area, budget and move-in date are enough to start.",
@@ -1298,14 +1392,14 @@ def warehouse_lease_lp():
         ("Port St. Lucie", "Newer flex space in Tradition."),
         ("Fort Pierce", "Larger industrial buildings around Bell Ave and Oleander Ave."),
         ("Palm City", "Heritage Square Industrial Park on SW Palm City School Ave."),
-    ]))
+    ]), photo="flex-doors")
     check = split("What to check before you sign", "KC walks every space with these in hand.", defs([
         ("Loading", "Dock-high or grade-level doors, how many, and how big. Can a box truck or a semi get in?"),
         ("Clear height", "The usable height inside, which decides how high you can stack."),
         ("Power", "Amps and phase. Equipment that needs three-phase power rules out a lot of buildings."),
         ("Zoning", "Whether your use is allowed there, before you sign, not after."),
         ("Office share", "How much of the space is finished office, and whether you need more or less."),
-    ]))
+    ]), photo="warehouse-aisle")
     landlord = split("Own warehouse or flex space?", "", '<p class="measure">KC prices the space against what’s '
                      'leasing now, markets it to local and out-of-area users, and negotiates the lease. '
                      '<a href="/lease/">How landlord representation works</a>.</p>')
@@ -1330,7 +1424,7 @@ def warehouse_lease_lp():
         "Lease · Warehouse and flex", "Warehouse and flex space for lease in Stuart and the Treasure Coast",
         "Warehouse, industrial and flex space in Martin and St. Lucie counties, listed by Chapman Commercial Real "
         "Estate. Tell KC the size, the doors and the power you need.",
-        (picture("loading-docks", "Warehouse loading docks with roll-up doors", eager=True), ""),
+        hero_photo("loading-docks"),
         rows, f"{len(rows)} warehouse and flex listings available now", rates.strip(),
         [areas, check, landlord], faqs, form, "Tell KC what you need",
         "Size, doors, power and area are enough to start.",
@@ -1347,10 +1441,10 @@ def sale_lp():
         ("The offer", "Price, deposit, due-diligence period and closing date negotiated for you."),
         ("1031 buyers", "The search built around your 45-day and 180-day dates. <a href=\"/buy/\">How 1031 "
          "buying works</a>."),
-    ]))
+    ]), photo="office-glass")
     owners = split("Thinking of selling instead?", "", '<p class="measure">KC gives you a written price range first, '
                    'then lays out your options: list it, sell it privately, or sell it at auction with a target date set with you. '
-                   '<a href="/sell/#price">Get a price range</a>.</p>')
+                   '<a href="/sell/#price">Get a price range</a>.</p>', photo="flex-doors")
     faqs = [
         ("Does KC only show Chapman’s listings?", "No. He can show you any listed property, and he hears about "
          "private sales that aren’t advertised."),
@@ -1373,7 +1467,7 @@ def sale_lp():
         "Buy · Commercial property", "Commercial property for sale in Stuart and the Treasure Coast",
         "Office, industrial, flex and land for sale in Martin and St. Lucie counties, listed by Chapman Commercial "
         "Real Estate. Send KC your criteria and he’ll tell you what fits, listed or not.",
-        (picture("marina-aerial", "Aerial view of a marina with boat slips and waterfront buildings", eager=True), ""),
+        hero_photo("pasture"),
         rows, f"{len(rows)} properties for sale now", "",
         [what, owners], faqs, form, "Send KC your criteria",
         "Type, area, price range and whether it’s a 1031 are enough to start.",
@@ -1456,7 +1550,7 @@ def tenant_rep():
                 "what each space will really cost, and stay with you through the lease. How he’s paid is in writing "
                 "before you sign.",
                 btn("Tell KC what you need", "#ask", "light") + btn("Lease cost calculator", "/tools/lease-cost-calculator/", "line"),
-                photo=(picture("office-glass", "Glass-fronted commercial office building", eager=True), ""))
+                photo=hero_photo("meeting-room"))
     body += section(split("How a search runs", "From the first call to the keys.", steps([
         ("What you need", "Use, size, area, budget, move-in date, and the notice date in your current lease."),
         ("The search", "Listed space from every brokerage, plus space a landlord hasn’t listed yet. KC tours it with you."),
@@ -1473,11 +1567,11 @@ def tenant_rep():
         ("Signage", "Building and road signage, which matters most for retail and medical."),
         ("Assignment", "Whether you can sublease or hand the lease to a buyer if you sell the business."),
         ("Exclusive use", "For retail: a promise the landlord won’t lease the next unit to your competitor."),
-    ])), "pale")
+    ]), photo="floor-plan"), "pale")
     body += section(split("Already in a space?", "",
                           '<p class="measure">A renewal is a negotiation too. Your landlord knows what it costs you to '
                           'move. KC prices what else is available so you know what staying should cost, and starts '
-                          'before your notice date.</p>'))
+                          'before your notice date.</p>', photo="office-gray"))
     body += section(split("Questions tenants ask", "", faq(faqs)), "pale")
     body += _ask_section("tenant-rep", "Tell KC what you need", "Use, size, area and move-in date are enough to start.",
                          _ask("tr", "Tenant representation", "Tell KC what you need",
@@ -1508,7 +1602,7 @@ def landlord_leasing():
                 "Have space to lease? KC will look at what’s leasing nearby, lay out your pricing and terms options, "
                 "put the space in front of tenants and their brokers, and keep you informed through the lease.",
                 btn("Talk to KC about your space", "#ask", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
-                photo=(picture("loading-docks", "Warehouse loading docks with roll-up doors", eager=True), ""))
+                photo=hero_photo("flex-doors"))
     body += section(split("How a space gets leased", "", steps([
         ("Price it", "Asking rent set against comparable leases, not just comparable asking rents."),
         ("Get it ready", "What to fix before showing it, and what to leave for the tenant’s build-out."),
@@ -1524,7 +1618,7 @@ def landlord_leasing():
         ("Credit", "A higher rent from a weak tenant can be worth less than a lower rent from a strong one."),
         ("Use and zoning", "A use that zoning won’t allow, or that bothers your other tenants, costs you later."),
         ("Expense recovery", "How taxes, insurance and common-area costs pass through, and how they’re reconciled each year."),
-    ])), "pale")
+    ]), photo="office-glass"), "pale")
     body += section(split("Questions landlords ask", "", faq(faqs)))
     body += _ask_section("landlord", "Talk to KC about your space", "The address, the size and when it’s free are enough to start.",
                          _ask("ll", "Landlord leasing", "Tell KC about the space",
@@ -1557,7 +1651,7 @@ def investment_sales():
                 "flex and industrial, office and single-tenant buildings. KC underwrites the rent roll before anyone "
                 "talks about price.",
                 btn("Talk to KC", "#ask", "light") + btn("Join the off-market list", "/off-market/", "line"),
-                photo=(picture("marina-aerial", "Aerial view of a marina with boat slips and waterfront buildings", eager=True), ""))
+                photo=hero_photo("old-roosevelt-bridge"))
     body += section('<h2>Four ways KC works with investors</h2><div class="quad">'
                     '<div><h3>Selling</h3><p>Priced from the leases and expenses, marketed to buyers who own this kind '
                     'of property, openly or privately.</p></div>'
@@ -1574,7 +1668,7 @@ def investment_sales():
          "and roof age move this line more than most."),
         ("Net operating income", "Income after vacancy and expenses, before debt."),
         ("Cap rate", "Net operating income divided by price, checked against recent sales of similar property."),
-    ])), "pale")
+    ]), photo="calculator"), "pale")
     links = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in TOOLS)
     body += section(split("Investor tools", "Free. The calculators run in your browser.", f'<ul class="related">{links}</ul>'))
     body += section(split("Questions investors ask", "", faq(faqs)), "pale")
@@ -1606,14 +1700,14 @@ def owner_users():
                 "A contractor who needs a yard. A medical practice that wants its own office. A shop that needs "
                 "three-phase power. KC helps you decide whether to buy or lease, then finds the building and negotiates it.",
                 btn("Tell KC what you need", "#ask", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
-                photo=(picture("loading-docks", "Warehouse loading docks with roll-up doors", eager=True), ""))
+                photo=hero_photo("warehouse-aisle"))
     body += section(split("Buy or lease", "KC prices both for the same need.", defs([
         ("Buying", "You build equity, control the building, and can lock in a fixed payment with fixed-rate financing. "
          "It ties up cash, and repairs are yours."),
         ("Leasing", "Cash stays in the business, and moving or growing is easier. Rent goes up over time, and the "
          "landlord decides what happens to the building."),
         ("Both", "Some owners buy more building than they need and lease the rest to a tenant."),
-    ])))
+    ]), photo="floor-plan"))
     body += section(split("Financing an owner-occupied building", "", defs([
         ("SBA 504", f"Long-term, fixed-rate financing for owner-occupied real estate through a Certified Development "
          f"Company; not for rental property. {src('sba504')}."),
@@ -1626,7 +1720,7 @@ def owner_users():
         ("Loading and parking", "Doors, truck access, and enough spaces for staff and customers."),
         ("Flood zone", "The zone, the elevation, and what that does to insurance."),
         ("Signage", "What the code allows on the building and the road."),
-    ])))
+    ]), photo="flex-doors"))
     body += section(split("Questions owner-users ask", "", faq(faqs)), "pale")
     body += _ask_section("owner-user", "Tell KC what you need", "The business, the size and the area are enough to start.",
                          _ask("ou", "Owner-user inquiry", "Tell KC what you need",
@@ -1691,7 +1785,8 @@ def market_report():
     body = hero("Market report · Quarterly", "Treasure Coast commercial real estate market report",
                 "A short quarterly read on commercial property in Martin and St. Lucie counties: what’s leasing, what’s "
                 "selling, and at what rents and prices. By email, free.",
-                btn("Get the report", "#get", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"))
+                btn("Get the report", "#get", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
+                photo=hero_photo("lyons-bridge"))
     body += section(latest)
     body += section(split("What’s in each edition", "Short, and every number sourced.", defs([
         ("Office", "Asking rents and space on the market along Federal Highway, Kanner Highway and in Port St. Lucie."),
@@ -1700,7 +1795,7 @@ def market_report():
         ("Sales", "Recorded commercial sales from public records, by property type."),
         ("Land", "Commercial and development sites on the market in Martin and St. Lucie counties."),
         ("What to watch", "Zoning changes, road projects and large developments that will move values."),
-    ])), "pale")
+    ]), photo="veterans-park"), "pale")
     body += section(split("Get the report", "Name and email are enough.", form), id_="get")
     body += section(split("Questions about the report", "", faq(faqs)), "pale")
     body += section(_related([("/investment-sales/", "Investment sales"), ("/tools/cap-rate-calculator/", "Cap rate calculator"),
@@ -1771,7 +1866,8 @@ def cap_rate_tool():
                    'property with you.</p>' + btn("Talk to KC about a property", "/investment-sales/#ask", "line"))
     body = hero("Investor tools · Calculator", "Cap rate calculator",
                 "Work out a property’s cap rate from its income, expenses and price, or the price a cap rate implies. "
-                "It runs in your browser.")
+                "It runs in your browser.",
+                photo=hero_photo("calculator"))
     body += section(calc + f'<p class="disclaimer">{TOOL_NOTE}</p>')
     body += section(how, "pale") + section(limits)
     body += section(_related([(h, t) for h, t in TOOLS if h != "/tools/cap-rate-calculator/"] + [("/investment-sales/", "Investment sales")],
@@ -1819,7 +1915,8 @@ def lease_cost_tool():
     ]))
     body = hero("Investor tools · Calculator", "Commercial lease cost calculator",
                 "Put two spaces on the same footing. Enter the size, the rent, the NNN charges and the terms, and see "
-                "what the lease costs per month, per year and over the term.")
+                "what the lease costs per month, per year and over the term.",
+                photo=hero_photo("floor-plan"))
     body += section(calc + f'<p class="disclaimer">{TOOL_NOTE}</p>')
     body += section(how, "pale")
     body += section(split("Comparing real spaces?", "", '<p class="measure">KC can help you compare spaces on '
@@ -1854,13 +1951,14 @@ def off_market():
     body = hero("Investors · Off-market", "Off-market commercial property on the Treasure Coast",
                 "Some owners won’t put a building on LoopNet: an estate that wants privacy, a partner buyout, a lender "
                 "that wants it handled quietly. When one fits what you buy, KC calls you.",
-                btn("Tell KC what you buy", "#join", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"))
+                btn("Tell KC what you buy", "#join", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
+                photo=hero_photo("manatee-pocket-sunrise"))
     body += section(split("How it works", "", steps([
         ("Send your criteria", "Type, area, price range, and whether it’s a 1031."),
         ("KC matches it", "When an owner wants a private sale, KC calls the buyers whose criteria fit."),
         ("NDA if asked", "Where the owner asks for one, you sign before you see the details."),
         ("You decide", "You get the numbers and the property, and make an offer or pass."),
-    ])))
+    ]), photo="pasture"))
     body += section(split("Tell KC what you buy", "KC reads each one himself.", form), "pale", "join")
     body += section(split("Questions", "", faq(faqs)))
     body += section(_related([("/investment-sales/", "Investment sales"), ("/buy/", "Buying and 1031 exchanges"),
@@ -1872,10 +1970,10 @@ def off_market():
 
 
 # ---------------------------------------------------------------- area pages (one real town each, no town-swap copy)
-def _area_page(path, town, county, band, h1, lead, photo, rows, empty_note, places, rules, faqs, extra="", ph=""):
+def _area_page(path, town, county, band, h1, lead, photo, rows, empty_note, places, rules, faqs, extra="", ph="", side=None):
     body = hero(band, h1, lead, btn("Talk to KC about " + town, "#ask", "light") + btn("Call KC", "tel:" + PHONE_TEL, "line", "hero"),
                 photo=photo)
-    body += section(split(f"Where the commercial property is in {town}", "", defs(places)))
+    body += section(split(f"Where the commercial property is in {town}", "", defs(places), photo=side))
     where = f"area-{town.lower().replace(' ', '-').replace('.', '')}"
     if rows:
         note = ('<p class="lnote">Listings are Chapman Commercial Real Estate’s, shown with each listing agent. Prices, '
@@ -1935,8 +2033,9 @@ def area_stuart():
         "Commercial real estate in Stuart, FL",
         "KC’s office is in downtown Stuart, the county seat of Martin County. Office on Federal Highway, flex "
         "near I-95, retail on Kanner, and waterfront along the St. Lucie River: this is home turf.",
-        (picture("inlet-aerial", "Aerial view of a coastal inlet with boats and waterfront property", eager=True), ""),
-        rows, "", places, rules, faqs, ph="e.g. 2,000 SF office on US-1, or selling a flex building near I-95")
+        hero_photo("stuart-downtown"),
+        rows, "", places, rules, faqs, ph="e.g. 2,000 SF office on US-1, or selling a flex building near I-95",
+        side="old-roosevelt-bridge")
     return page("/commercial-real-estate-stuart-fl/", "Commercial Real Estate in Stuart, FL | Daniel Commercial",
                 "Commercial real estate in Stuart, FL: office on Federal Highway, flex and warehouse near I-95, retail "
                 "and waterfront. Current Chapman listings and local help from KC Daniel, based downtown.", body, jsonld=ld)
@@ -1971,7 +2070,7 @@ def area_palm_city():
         "Commercial real estate in Palm City, FL",
         "Across the St. Lucie River from KC’s Stuart office. Shopping centers and medical office in Martin Downs, "
         "small commercial in Old Palm City, and industrial and flex out along Martin Highway.",
-        None, rows, "KC can still find property here, including space that isn’t listed. Or see the "
+        hero_photo("palm-city-canal"), rows, "KC can still find property here, including space that isn’t listed. Or see the "
         '<a href="/commercial-real-estate-stuart-fl/">Stuart listings</a> next door.',
         places, rules, faqs, ph="e.g. 4,000 SF flex with a yard near Martin Hwy")
     return page("/commercial-real-estate-palm-city-fl/", "Commercial Real Estate in Palm City, FL | Daniel Commercial",
@@ -2006,10 +2105,11 @@ def area_jensen_beach():
         "Areas · Jensen Beach · Martin County", "Commercial real estate in Jensen Beach, FL",
         "North of Stuart on the Indian River Lagoon. Retail along US-1, small storefronts and restaurants "
         "downtown, and marine businesses on the water.",
-        (picture("marina-aerial", "Aerial view of a marina with boat slips and waterfront buildings", eager=True), ""),
+        hero_photo("jensen-causeway-sunrise"),
         [], "KC can still find property here, including space that isn’t listed. Or see the "
         '<a href="/commercial-real-estate-stuart-fl/">Stuart listings</a> just to the south.',
-        places, rules, faqs, ph="e.g. restaurant space on US-1, or selling a storefront downtown")
+        places, rules, faqs, ph="e.g. restaurant space on US-1, or selling a storefront downtown",
+        side="riverside-park")
     return page("/commercial-real-estate-jensen-beach-fl/", "Commercial Real Estate in Jensen Beach, FL | Daniel Commercial",
                 "Commercial real estate in Jensen Beach, FL: retail on US-1, downtown storefronts and waterfront "
                 "property on the Indian River Lagoon. Help from KC Daniel, Daniel Commercial, Stuart.", body, jsonld=ld)
@@ -2043,7 +2143,7 @@ def area_port_st_lucie():
         "Areas · Port St. Lucie · St. Lucie County", "Commercial real estate in Port St. Lucie, FL",
         "The largest city on the Treasure Coast. Office and medical in St. Lucie West, new flex and retail in "
         "Tradition, and older retail along US-1.",
-        (picture("office-glass", "Glass-fronted commercial office building", eager=True), ""),
+        hero_photo("veterans-park"),
         rows, "", places, rules, faqs, ph="e.g. 3,000 SF flex in Tradition, or office near St. Lucie West Blvd")
     return page("/commercial-real-estate-port-st-lucie-fl/",
                 "Commercial Real Estate in Port St. Lucie, FL | Daniel Commercial",
